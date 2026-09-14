@@ -1,0 +1,67 @@
+%%
+%% main.tex -- example document for the mathnotes class
+%%
+%% Compile with pdfLaTeX, twice (Overleaf does this for you).
+%%
+
+\documentclass[11pt,letterpaper,oneside]{mathnotes}
+
+%% ---------------------------------------------------------------------------
+%% Class options you might want instead of the ones above
+%% ---------------------------------------------------------------------------
+%%   twoside, openright   a printed book: mirrored margins, chapters on recto
+%%   a4paper              A4 instead of US Letter
+%%   italic               italic theorem/lemma/proposition/... bodies
+%%   parskip              blank line between paragraphs, no indent
+%%   mathscr              a calligraphic \mathscr alphabet
+%%   hidelinks            black links, for printing
+%%   nofont               skip Libertinus and use the LaTeX default fonts
+%%
+%% Recolouring is one line per family:
+%%   \colorlet{mnResult}{Maroon}         % theorem, lemma, proposition, ...
+%%   \colorlet{mnAccent}{Maroon}         % headings, numbers, links
+%% Resizing is one line too:
+%%   \setlength{\mnbarwidth}{3pt}
+%%   \setlength{\mnbarsep}{14pt}
+
+%% ---------------------------------------------------------------------------
+%% Your own macros
+%% ---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\diam}{diam}
+
+%% A new environment of your own, on the same shared counter:
+%%   \newmnthm{principle}{Principle}{mnResult}
+%%   \newmnthm[plural=Heuristics]{heuristic}{Heuristic}{mnRemark}
+%% An unnumbered one:
+%%   \newmnthm*{aside}{Aside}{mnRemark}
+%% One whose optional argument replaces the name, like proof:
+%%   \newmnproof{scholium}{Scholium}{mnRemark}
+
+%% ---------------------------------------------------------------------------
+
+\title{Positivity and Genericity in Combinatorics}
+\subtitle{Course Notes, Fall 2026}
+\course{MATH 8500}
+\author{Jimmy Vineyard}
+\institution{Course taught by Eric Katz}
+\date{\today}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\tableofcontents
+
+\mainmatter
+
+%% One file per chapter.  \include starts each on a new page and lets you
+%% use \includeonly below to recompile just the chapter you are editing.
+% \includeonly{chapters/02-completeness}
+
+\include{chapters/ch-01}
+
+\end{document}

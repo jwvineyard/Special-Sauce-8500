@@ -1,0 +1,285 @@
+%%
+%% mathnotes-envs.sty -- colour-coded theorem environments
+%% ---------------------------------------------------------------------------
+%% Every numbered environment shares ONE counter, numbered [chapter].[n], so
+%% Theorem 2.1 may be followed by Definition 2.2, Remark 2.3, and so on.
+%%
+%% Each environment is set with a coloured rule down the left-hand side; its
+%% name ("Theorem", "Proof", ...) is set in the same colour one shade deeper,
+%% in bold sans.  Proofs carry NO automatic QED symbol -- put \mnqed wherever
+%% you want one.
+%%
+%% Loaded automatically by mathnotes.cls, but it also works on its own on top
+%% of book, report or article.
+%%
+%% Package options
+%% ---------------
+%%   chapter / section    parent counter for the numbering  (default: chapter
+%%                        if the class has chapters, else section)
+%%   italic               italic bodies for theorem/lemma/proposition/
+%%                        corollary/claim/fact/conjecture  (default: upright)
+%%   nonumber             make every environment unnumbered
+%%   nocleveref           do not load cleveref; you load it yourself and then
+%%                        call \mncrefnames at the end of your preamble
+%%
+%% Version 1.0, 2026/09/14.
+%%
+
+\NeedsTeXFormat{LaTeX2e}[2020/10/01]
+\ProvidesPackage{mathnotes-envs}[2026/09/14 v1.0 Colour-coded theorem environments]
+
+\RequirePackage{etoolbox}
+\RequirePackage{keyval}
+\RequirePackage{xcolor}
+\RequirePackage{amsmath}
+\RequirePackage{amsthm}
+\RequirePackage[most]{tcolorbox}
+
+% ---------------------------------------------------------------------------
+% 1.  Options
+% ---------------------------------------------------------------------------
+
+\newif\ifmn@italic   \mn@italicfalse
+\newif\ifmn@nonumber \mn@nonumberfalse
+\newif\ifmn@cleveref \mn@clevereftrue
+\def\mn@parent{@auto}
+
+\DeclareOption{italic}{\mn@italictrue}
+\DeclareOption{upright}{\mn@italicfalse}
+\DeclareOption{nonumber}{\mn@nonumbertrue}
+\DeclareOption{nocleveref}{\mn@clevereffalse}
+\DeclareOption{chapter}{\def\mn@parent{chapter}}
+\DeclareOption{section}{\def\mn@parent{section}}
+\DeclareOption*{}
+\ProcessOptions\relax
+
+\ifdefstring{\mn@parent}{@auto}{%
+  \@ifundefined{c@chapter}{\def\mn@parent{section}}{\def\mn@parent{chapter}}%
+}{}
+\@ifundefined{c@\mn@parent}{%
+  \PackageWarningNoLine{mathnotes-envs}{%
+    Counter `\mn@parent' does not exist; numbering within `section' instead}%
+  \def\mn@parent{section}%
+}{}
+
+% Body font for the "result"-flavoured environments.
+\ifmn@italic \def\mn@resultbody{\itshape}\else \def\mn@resultbody{}\fi
+
+% ---------------------------------------------------------------------------
+% 2.  The palette
+% ---------------------------------------------------------------------------
+% Eight muted families.  Recolour a whole family with one line in your
+% preamble, e.g.   \colorlet{mnResult}{Maroon}
+% An environment's name is drawn in <family>!92!black -- the same hue, one
+% shade deeper than its rule, so the word reads a little bolder.
+
+\definecolor{mnResult}{HTML}{1F5AA6}      % azure       theorem, lemma, ...
+\definecolor{mnDefn}{HTML}{0E7C66}        % teal        definition, notation
+\definecolor{mnExample}{HTML}{B45309}     % amber       example
+\definecolor{mnExercise}{HTML}{4D7C0F}    % moss        exercise, problem
+\definecolor{mnConjecture}{HTML}{6B46C1}  % violet      conjecture, question
+\definecolor{mnRemark}{HTML}{475569}      % slate       remark, observation
+\definecolor{mnProof}{HTML}{8A94A3}       % pale slate  proof, sketch
+\definecolor{mnWarning}{HTML}{B42318}     % red         warning
+
+% ---------------------------------------------------------------------------
+% 3.  Metrics -- adjust with \setlength in your preamble
+% ---------------------------------------------------------------------------
+
+\newlength{\mnbarwidth}  \setlength{\mnbarwidth}{2.2pt}  % width of the rule
+\newlength{\mnbarsep}    \setlength{\mnbarsep}{11pt}     % rule-to-text gap
+\newlength{\mnenvskip}   \setlength{\mnenvskip}{10pt}    % space around a box
+\newlength{\mnenvtop}    \setlength{\mnenvtop}{2pt}      % padding, top
+\newlength{\mnenvbot}    \setlength{\mnenvbot}{2pt}      % padding, bottom
+
+\newcommand{\mnheadstyle}{\sffamily\bfseries}             % how the name is set
+\newcommand{\mnnotestyle}{\normalfont\sffamily\mdseries}  % the (optional note)
+
+% To let the rule hang in the margin instead of indenting the block, add
+%   \tcbset{mn@extra/.style={grow to left by=\mnbarsep}}
+% to your preamble.
+\tcbset{mn@extra/.style={}}
+
+\tcbset{
+  mn@env/.style={
+    blanker, breakable, parbox=false,
+    borderline west={\mnbarwidth}{0pt}{#1},
+    left=\mnbarsep, right=0pt, top=\mnenvtop, bottom=\mnenvbot,
+    before skip=\mnenvskip, after skip=\mnenvskip,
+    pad at break*=5pt,
+    mn@extra,
+  },
+}
+
+% ---------------------------------------------------------------------------
+% 4.  Machinery
+% ---------------------------------------------------------------------------
+
+% The one counter shared by every numbered environment.
+\newcounter{mnthm}[\mn@parent]
+\renewcommand{\themnthm}{\csname the\mn@parent\endcsname.\arabic{mnthm}}
+
+% \mn@makestyle{<style name>}{<colour expression>}{<body font>}
+% The colour expression is inserted verbatim, so it stays live: a \colorlet
+% on mnResult later still repaints every theorem.
+\newcommand{\mn@makestyle}[3]{%
+  \newtheoremstyle{#1}%
+    {0pt}                                  % space above (the box handles it)
+    {0pt}                                  % space below
+    {\normalfont#3}                        % body font
+    {0pt}                                  % first-line indent
+    {\mnheadstyle\color{#2}}               % head font
+    {.}                                    % punctuation after the head
+    {0.55em}                               % space after the head
+    {\thmname{##1}\thmnumber{ ##2}%
+     \thmnote{\ {\mnnotestyle\color{#2}(##3)}}}%
+}
+
+% cleveref has to be loaded after hyperref, amsthm and every \newtheorem, so
+% the names collected here are handed to it at the very end of the preamble.
+\newcommand{\mn@crefnames}{}
+\newcommand{\mncrefnames}{\mn@crefnames}  % public alias for `nocleveref' users
+\def\mn@@cref#1#2#3{\crefname{#1}{#2}{#3}\Crefname{#1}{#2}{#3}}
+\newcommand{\mn@addcref}[3]{% {<plural>}{<type>}{<singular>}
+  \gappto\mn@crefnames{\mn@@cref{#2}{#3}{#1}}%
+}
+\ifmn@cleveref
+  \AtEndPreamble{%
+    \@ifpackageloaded{cleveref}{}{%
+      \RequirePackage[nameinlink,noabbrev,capitalise]{cleveref}}%
+    \mn@crefnames
+  }%
+\fi
+
+\define@key{mnthm}{plural}{\def\mn@k@plural{#1}}
+\define@key{mnthm}{body}{\def\mn@k@body{#1}}
+
+%% \newmnthm[<keys>]{<env>}{<Name>}{<colour>}
+%% \newmnthm*[<keys>]{<env>}{<Name>}{<colour>}     (unnumbered)
+%%
+%%   keys:  plural=<plural name, for \cref>   (default: <Name>s)
+%%          body=<font commands>              (default: upright)
+%%
+%% The numbered form also creates an unnumbered twin, e.g.
+%%   \begin{theorem*}[Zorn's lemma] ... \end{theorem*}
+\NewDocumentCommand{\newmnthm}{s O{} m m m}{%
+  \def\mn@k@plural{}%
+  \def\mn@k@body{}%
+  \setkeys{mnthm}{#2}%
+  \ifdefempty{\mn@k@plural}{\def\mn@k@plural{#4s}}{}%
+  \expandafter\let\csname mn@body@#3\endcsname\mn@k@body
+  \mn@makestyle{mn@st@#3}{#5!92!black}{\@nameuse{mn@body@#3}}%
+  \theoremstyle{mn@st@#3}%
+  \IfBooleanTF{#1}{%
+    \newtheorem*{#3}{#4}%
+  }{%
+    \ifmn@nonumber
+      \newtheorem*{#3}{#4}%
+    \else
+      \newtheorem{#3}[mnthm]{#4}%
+      % Everything shares one counter, so cleveref needs to be told which name
+      % to print for a label made inside this particular environment.
+      % \crefalias is local to the group that the environment opens.
+      \AtBeginEnvironment{#3}{\crefalias{mnthm}{#3}}%
+      \expandafter\mn@addcref\expandafter{\mn@k@plural}{#3}{#4}%
+    \fi
+    \newtheorem*{#3*}{#4}%
+    \tcolorboxenvironment{#3*}{mn@env=#5}%
+  }%
+  \tcolorboxenvironment{#3}{mn@env=#5}%
+}
+
+%% \newmnproof{<env>}{<default head>}{<colour>}
+%% As \newmnthm*, except that the optional argument REPLACES the name rather
+%% than being appended as a note:  \begin{proof}[Proof of \cref{thm:bw}]
+\newcommand{\newmnproof}[3]{%
+  \@ifundefined{#1}{}{%
+    \expandafter\let\csname #1\endcsname\relax
+    \expandafter\let\csname end#1\endcsname\relax}%
+  \newenvironment{#1}[1][#2]{%
+    \par\pushQED{\relax}\normalfont
+    \noindent{\mnheadstyle\color{#3!92!black}##1.}\hskip0.55em\ignorespaces
+  }{%
+    \popQED\par
+  }%
+  \tcolorboxenvironment{#1}{mn@env=#3}%
+}
+
+% ---------------------------------------------------------------------------
+% 5.  End-of-proof marks -- never automatic, place them yourself
+% ---------------------------------------------------------------------------
+
+\newcommand{\mnqedsymbol}{\ensuremath{\square}}
+\newcommand{\mnqedsymbolfilled}{\ensuremath{\blacksquare}}
+
+% Fall back to drawn boxes if no symbol font provides them.
+\AtBeginDocument{%
+  \@ifundefined{square}{%
+    \renewcommand{\mnqedsymbol}{%
+      \leavevmode{\fboxsep=0pt\fboxrule=0.4pt
+        \fbox{\rule{0pt}{0.52em}\rule{0.52em}{0pt}}}}%
+    \renewcommand{\mnqedsymbolfilled}{%
+      \leavevmode\rule[-0.03em]{0.55em}{0.55em}}%
+  }{}%
+}
+
+\DeclareRobustCommand{\mnqed}{%
+  \leavevmode\unskip\penalty9999 \hbox{}\nobreak\hfill
+  \quad\hbox{\color{mnProof!92!black}\mnqedsymbol}%
+}
+\DeclareRobustCommand{\mnqedfilled}{%
+  \leavevmode\unskip\penalty9999 \hbox{}\nobreak\hfill
+  \quad\hbox{\color{mnProof!92!black}\mnqedsymbolfilled}%
+}
+\let\qed\mnqed                       % the familiar spelling; same thing
+\renewcommand{\qedsymbol}{\mnqedsymbol}
+
+% ---------------------------------------------------------------------------
+% 6.  The environments
+% ---------------------------------------------------------------------------
+% All of these sit on the same counter.  Add your own with \newmnthm.
+
+% -- results ----------------------------------------------------------------
+\newmnthm[body=\mn@resultbody]{theorem}{Theorem}{mnResult}
+\newmnthm[body=\mn@resultbody]{lemma}{Lemma}{mnResult}
+\newmnthm[body=\mn@resultbody]{proposition}{Proposition}{mnResult}
+\newmnthm[plural=Corollaries,body=\mn@resultbody]{corollary}{Corollary}{mnResult}
+\newmnthm[body=\mn@resultbody]{claim}{Claim}{mnResult}
+\newmnthm[body=\mn@resultbody]{fact}{Fact}{mnResult}
+
+% -- definitions ------------------------------------------------------------
+\newmnthm{definition}{Definition}{mnDefn}
+\newmnthm{notation}{Notation}{mnDefn}
+\newmnthm{convention}{Convention}{mnDefn}
+\newmnthm{axiom}{Axiom}{mnDefn}
+\newmnthm[plural=Terminology]{terminology}{Terminology}{mnDefn}
+
+% -- examples and exercises -------------------------------------------------
+\newmnthm{example}{Example}{mnExample}
+\newmnthm{exercise}{Exercise}{mnExercise}
+\newmnthm{problem}{Problem}{mnExercise}
+
+% -- commentary -------------------------------------------------------------
+\newmnthm{remark}{Remark}{mnRemark}
+\newmnthm{observation}{Observation}{mnRemark}
+\newmnthm{note}{Note}{mnRemark}
+\newmnthm[plural=Motivation]{motivation}{Motivation}{mnRemark}
+
+% -- speculation ------------------------------------------------------------
+\newmnthm[body=\mn@resultbody]{conjecture}{Conjecture}{mnConjecture}
+\newmnthm{question}{Question}{mnConjecture}
+\newmnthm[plural=Open Problems]{openproblem}{Open Problem}{mnConjecture}
+
+% -- warnings ---------------------------------------------------------------
+\newmnthm{warning}{Warning}{mnWarning}
+
+% -- head-replacing environments -------------------------------------------
+\newcommand{\mnproofname}{Proof}
+\newcommand{\mnsketchname}{Sketch of proof}
+\newcommand{\mnsolutionname}{Solution}
+
+\newmnproof{proof}{\mnproofname}{mnProof}
+\newmnproof{sketch}{\mnsketchname}{mnProof}
+\newmnproof{solution}{\mnsolutionname}{mnExercise}
+
+\endinput
