@@ -1,2 +1,1253 @@
+% !TEX root = ../main.tex
 \chapter{The K\"ahler Package}
 \label{ch:kahler}
+\section{Log Concavity}
+
+\begin{definition} \label{def:concave}
+A sequence of real numbers $a_0, a_1, \dots, a_m$ is \emph{concave} if $a_i \ge \frac{a_{i-1} + a_{i+1}}{2}$ for $1\leq i\leq m-1$.
+\end{definition}
+
+\begin{definition} \label{def:log-concave}
+A positive sequence $a_0,a_1,\dots,a_m$ is \emph{log-concave} if $\log(a_0),\log(a_1),\dots,\log(a_m)$ is a concave sequence.
+\end{definition}
+
+\begin{remark} \label{rem:log-concave-props}
+A positive sequence $a_0, a_1, \dots, a_m$ is log-concave if and only if, for every $1\leq i\leq m-1$,
+    $$\log(a_i) \ge \frac{\log(a_{i-1}) + \log(a_{i+1})}{2}$$
+    $$\iff \log(a_i^2) \ge \log(a_{i-1}a_{i+1}) \iff a_i^2 \ge a_{i-1}a_{i+1}.$$
+\end{remark}
+
+\begin{observation}
+    A positive log-concave sequence $a_0, a_1, \dots, a_m$ is unimodal, since the differences $\log(a_i)-\log(a_{i-1})$ are nonincreasing, so once the sequence starts decreasing, it cannot increase again.
+\end{observation}
+
+\begin{definition}
+    A polynomial $f(t) = \sum_{i=0}^m a_i t^i$ is log-concave if its coefficient sequence $a_0, a_1, \dots, a_m$ is log-concave. For nonnegative coefficients, we use the inequalities $a_i^2\geq a_{i-1}a_{i+1}$ and require no internal zeros. 
+\end{definition}
+
+
+\begin{theorem}[Weak Mason's Conjecture, 1970] \label{thm:mason}
+    Let $A \subset k^r$ be a finite spanning set. Let $f_i(A)$ be the number of independent subsets of $A$ of size $i$. Then the sequence $f_0(A),\dots,f_r(A)$ is log-concave. This extends to matroids and can be sharpened.
+\end{theorem}
+
+
+\begin{lemma}\label{lem:log-concave-lambda}
+    Let $f(t) = \sum_{i=0}^m a_it^i$ have positive, log-concave coefficients and $\lambda > 0$. Then, $(1+\lambda t)f(t)$ is also log-concave.
+\end{lemma}
+\begin{proof}
+Set $a_i=0$ outside $0\leq i\leq m$. We claim that for $1\leq i\leq m$, $a_{i-1}a_i\geq a_{i-2}a_{i+1}$. Observe that
+    \begin{align*}
+        a_{i-1}a_i^2 - a_{i-2}a_ia_{i+1} &\geq a_{i-1}^2a_{i+1}-a_{i-2}a_ia_{i+1} \\
+        &= a_{i+1}(a_{i-1}^2-a_{i-2}a_i) \\
+        &\geq 0
+    \end{align*}
+Dividing by $a_i>0$ proves the claim. Now,
+    \begin{align*}
+        (1+\lambda t)f(t) &= \sum_{i=0}^{m+1}(a_i+\lambda a_{i-1})t^i,
+    \end{align*}
+and for $1\leq i\leq m$,
+    \begin{align*}
+        & (a_i+\lambda a_{i-1})^2 -(a_{i-1}+\lambda a_{i-2})(a_{i+1}+\lambda a_i) \\
+        &\qquad = (a_i^2-a_{i-1}a_{i+1})
+        +\lambda(a_{i-1}a_i-a_{i-2}a_{i+1}) \\
+        &\qquad\quad +\lambda^2(a_{i-1}^2-a_{i-2}a_i) \geq 0.
+    \end{align*}
+The first and last terms are nonnegative by log-concavity, and the middle term is nonnegative by the claim at the beginning of the proof.\qed 
+\end{proof}
+\begin{corollary}\label{cor:real-rooted-log-concave}
+    Any real rooted polynomial with positive coefficients is log-concave.
+\end{corollary}
+\begin{proof}
+    Since $f(t)>0$ for $t\geq 0$, its real roots $r_1,\dots,r_d$ are all negative. Let $\lambda_i = -r_i^{-1}$. Then, $f(t) = a_0(1+\lambda_1t)\cdots(1+\lambda_dt)$. Apply Lemma \ref{lem:log-concave-lambda} repeatedly, starting with the constant polynomial $a_0$. \qed
+\end{proof}
+
+\begin{remark}
+    If all roots of $f(t)$ are positive and its leading coefficient is positive, then $g(t):=(-1)^{\deg f}f(-t)$ has negative roots and positive coefficients. Thus, the coefficients of $f$ alternate in sign and their absolute values are log-concave by Corollary \ref{cor:real-rooted-log-concave}.
+\end{remark}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagebreak
+
+\section{The 3 components of the K\"ahler package}
+
+
+Let $A^*=A^0\oplus A^1\oplus A^2 \oplus \cdots$ be a commutative graded $k$-algebra, with $A^iA^j\subseteq A^{i+j}$. All gradings here are nonnegative, and multiplication is commutative without graded signs. $A^*$ can encode combinatorial data:
+\begin{definition} \label{def:numbers-from-A}$~$
+    \begin{enumerate}
+        
+        \item The \textbf{graded ranks} of $A^*$ are
+              \[ h_i \;=\; \dim_k A^i . \]
+        \item Suppose there is an isomorphism $\Vol : A^d \to k$.  Given
+              $\alpha, \beta \in A^1$, the \textbf{mixed degrees} (or
+              \emph{intersection numbers}) are
+              \[ \mu_i \;=\; \Vol\bigl(\beta^i \alpha^{\,d-i}\bigr),
+                 \qquad 0 \le i \le d. \]
+    \end{enumerate}
+\end{definition}
+The K\"ahler package has 3 properties:
+\begin{enumerate}
+    \item Poincar\'e Duality,
+    \item Hard Lefschetz,
+    \item Hodge-Riemann relations.
+\end{enumerate}
+
+\begin{definition}[Poincar\'e duality] \label{def:PD}
+    Let $A^*$ be a finite-dimensional graded $k$-algebra.  We say $A^*$
+    \textbf{satisfies Poincar\'e duality of dimension $d$}, or is a
+    \textbf{Poincar\'e duality algebra (PDA)} of dimension $d$, if
+    \begin{enumerate}
+        \item $A^0 \cong k$, and there is an isomorphism
+              $\Vol : A^d \xrightarrow{\cong} k$;
+        \item $A^i = 0$ for all $i > d$;
+        \item for all $0 \le i \le d$, the pairing
+              \[
+                A^i \times A^{d-i} \longrightarrow A^d
+                \xrightarrow{\ \Vol\ } k,
+                \qquad (x,y) \longmapsto \Vol(xy)
+              \]
+              is \emph{perfect}: the induced map
+              $A^i \to \Hom_k(A^{d-i}, k)$,
+              $x \mapsto [\, y \mapsto \Vol(xy) \,]$, is an isomorphism.  In
+              particular $\dim_k A^i = \dim_k A^{d-i}$.
+    \end{enumerate}
+\end{definition}
+
+From now on, $A^*$ is a PDA of dimension $d$ with a fixed volume map $\Vol$.
+
+
+\begin{definition}[Hard Lefschetz] \label{def:HL}
+    Let $\ell \in A^1$, let $i$ be an integer with $0\leq i\leq d/2$. We have a Lefschetz operator
+    $$L_\ell^i: A^i \to A^{d-i}, \quad a\mapsto \ell^{d-2i}a.$$
+    We say $\ell$ has the \emph{Hard Lefschetz Property} if $L_\ell^i$ is an isomorphism for all $0\leq i\leq d/2$. We denote this by $HL(\ell)$.
+\end{definition}
+
+\begin{proposition} \label{prop:HL-injective}
+    Suppose $A^*$ satisfies $HL(\ell)$.  Then for $i < d/2$ the multiplication
+    map $\ell\ \cdot : A^i \to A^{i+1}$ is injective.  Consequently
+    \[
+        \dim A^0 \le \dim A^1 \le \dots \le \dim A^{\lfloor d/2 \rfloor}.
+    \]
+\end{proposition}
+ 
+\begin{proof}
+    Let $a \in A^i$ with $\ell a = 0$.  Since $i < d/2$ we have
+    $d - 2i \ge 1$, so $L^i_\ell(a) = \ell^{\,d-2i}a = \ell^{\,d-2i-1}(\ell a)
+    = 0$.  As $L^i_\ell$ is injective, $a = 0$. \qed
+\end{proof}
+
+% \subsection{Lefschetz Decomposition}
+\begin{definition}[Primitive subspace] \label{def:primitive}
+    The \emph{primitive subspace} of $A^i$ with respect to $\ell$ is
+    $$ P^i_\ell \;:=\; \bigl\{\, a \in A^i \ :\ \ell^{\,d-2i+1} a = 0 \,\bigr\} \;=\; \bigl\{\, a \in A^i \ :\ \ell \cdot L^i_\ell(a) = 0 \,\bigr\} . $$
+\end{definition}
+ 
+\begin{remark}\label{rem:primitive-meaning}
+    Under $HL(\ell)$ we know that $a \ne 0 \implies \ell^{\,d-2i}a \ne 0$.  So
+    ``$a$ is primitive'' says: apply $\ell$ one more time and you get $0$.  Pictorially, each primitive class starts a ``string'' which is carried across the algebra by multiplication by $\ell$ and dies as soon as possible:
+    $$
+    \begin{array}{ccccccccccc}
+      A^0 & \ & A^1 & \ & A^2 & \cdots & A^{d-2} & \ & A^{d-1} & \ & A^d \\[2pt]
+      P^0 & \to & \ell P^0 & \to & \ell^2 P^0 & \cdots & \ell^{d-2}P^0
+          & \to & \ell^{d-1}P^0 & \to & \ell^{d}P^0 \\[2pt]
+          &     & P^1 & \to & \ell P^1 & \cdots & \ell^{d-3}P^1
+          & \to & \ell^{d-2}P^1 & & \\[2pt]
+          &     &     &     & P^2 & \cdots & \ell^{d-4}P^2 & & & &
+    \end{array}
+    $$
+    The string starting in $P^i$ has length $d - 2i + 1$: it occupies degrees
+    $i, i+1, \dots, d-i$.
+\end{remark}
+
+\begin{example}
+    $P_\ell^0 = A^0=k\cdot 1$ because $\ell^{d+1}\in A^{d+1}=0$. Assuming $HL(\ell)$, a nonzero primitive element $a\in P_\ell^i$ satisfies $\ell^{d-2i}a\neq 0$ but $\ell^{d-2i+1}a=0$.
+
+    What is primitive in degree 1? When $d\geq2$, its string is $$P_\ell^1 \xrightarrow{\ell} \ell P_\ell^1 \xrightarrow{\ell} \cdots \xrightarrow{\ell} \ell^{d-2}P_\ell^1.$$
+    What about $P_\ell^2$? When $d\geq4$ and $P_\ell^2\ne0$, its last nonzero power is $\ell^{d-4}P_\ell^2$, in degree $d-2$.
+\end{example}
+
+\begin{proposition}[Lefschetz decomposition] \label{prop:lefschetz-decomp-stmt}
+    If $A^*$ is a PDA of dimension $d$ satisfying $\HL(\ell)$, then for every
+    $0\leq i \le d/2$,
+    $$ A^i \;=\; P^i_\ell \oplus \ell P^{i-1}_\ell \oplus \cdots \oplus \ell^{\,i-1} P^1_\ell \oplus \ell^{\,i} P^0_\ell.$$
+\end{proposition}
+ 
+\noindent
+We prove this in Section \ref{sec:HL-HR}.
+
+\begin{definition}[Hodge--Riemann form]\label{def:HR-form}
+    For $0\leq i\leq d/2$, the \emph{Hodge--Riemann form} with respect to $\ell$ is the symmetric bilinear form
+    $$Q_\ell^i: A^i\times A^i \to k, \qquad (a_1,a_2) \mapsto (-1)^i\Vol(a_1\ell^{d-2i}a_2).$$
+\end{definition}
+
+\begin{lemma} \label{lem:HL-iff-nondeg-stmt}\label{prop:HL-iff-nondeg}
+    Suppose $A^*$ is a PDA of dimension $d$. Then $HL(\ell)$ is equivalent to the nondegeneracy of $Q_\ell^i$ for every $0\leq i\leq d/2$.
+\end{lemma}
+We prove this in Section \ref{subsec:HR-form}.
+
+\begin{lemma} \label{lem:decomp-orthogonal-stmt}\label{prop:lefschetz-orthogonal}
+    Assuming $HL(\ell)$, the Lefschetz decomposition of $A^i$ is orthogonal with respect to $Q^i_\ell$: that is, $Q^i_\ell\bigl(\ell^{\,i-j_1}P^{j_1}_\ell,\ \ell^{\,i-j_2}P^{j_2}_\ell\bigr) = 0$ whenever $0\leq j_1,j_2\leq i\leq d/2$ and $j_1 \ne j_2$.
+\end{lemma}
+We prove this in Section \ref{subsec:HR-form}.
+
+\begin{definition}[Hodge--Riemann property] \label{def:HR}
+    Let $k=\R$. Then $A^*$ satisfies the Hodge--Riemann property with respect to $\ell$ if it satisfies $HL(\ell)$ and $Q^i_\ell$ is positive definite on $P^i_\ell$ for every $0\leq i\leq d/2$. We denote this by $HR(\ell).$
+\end{definition}
+
+%Why might we care? The ring $A^*$ might encode interesting numbers. If $A^*$ is generated in degree 1, Macaulay's theorem constrains the graded ranks $h_i=\dim_k A^i$, while PD and HL make them symmetric and unimodal. Under suitable further hypotheses, the Hodge-Riemann relations give log-concavity of the mixed degrees $\mu_i=\Vol(\beta^i\alpha^{d-i})$.
+
+\pagebreak
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Hodge Index Theorem}
+
+Throughout this section, $A^*$ is a real PDA of dimension $d\geq2$. Let $\mathcal K \subseteq A^1$ be a set of elements such that for all $\ell \in \mathcal K$, $A^*$ satisfies $HL(\ell)$ and $HR(\ell)$.
+
+We first record what the package says in the lowest two degrees. By Proposition \ref{prop:lefschetz-decomp-stmt},
+$$A^0 = P^0_\ell, \qquad A^1 = P^1_\ell \oplus \ell P^0_\ell = P^1_\ell \oplus \R\ell .$$
+
+\begin{lemma} \label{lem:vol-ell-d-positive}
+For $\ell \in \mathcal K$ we have $\Vol(\ell^{\,d}) > 0$.
+\end{lemma}
+
+\begin{proof}
+$A^0 = P^0_\ell$ is spanned by $1$, and $HR(\ell)$ says $Q^0_\ell$ is positive definite on $P^0_\ell$. Hence $0 < Q^0_\ell(1,1) = (-1)^0 \Vol(1 \cdot \ell^{\,d} \cdot 1) = \Vol(\ell^{\,d})$. \qed
+\end{proof}
+
+\begin{proposition}
+    \label{prop:lorentzian}
+Let $\ell \in \mathcal K$ and $r = \dim_\R A^1$. Then the symmetric bilinear form
+    $$-Q^1_\ell : A^1 \times A^1 \to \R, \qquad (x,y) \mapsto \Vol\bigl(\ell^{\,d-2} x y\bigr)$$
+is nondegenerate with inertia $(1, r-1)$ (one positive and $r-1$ negative eigenvalues). In particular, it is positive definite on the line $\R\ell$ and negative definite on $P^1_\ell$. In a suitable basis adapted to $A^1 = \R\ell \oplus P^1_\ell$ it has gram matrix $\diag(+1, -1, \dots, -1)$.
+\end{proposition}
+
+\begin{proof}
+First, $Q^1_\ell(a_1,a_2) = -\Vol(\ell^{\,d-2}a_1a_2)$ by definition, so $-Q^1_\ell(x,y) = \Vol(\ell^{\,d-2}xy)$ as claimed.
+
+On the line $\R \ell$: taking $\ell \cdot 1 \in \ell P^0_\ell$,
+    $$Q^1_\ell(\ell,\ell) = -\Vol\bigl(\ell^{\,d-2}\cdot \ell\cdot\ell\bigr) = -\Vol(\ell^{\,d}) < 0$$
+by Lemma \ref{lem:vol-ell-d-positive}. So $-Q^1_\ell$ is positive on $\R\ell$.
+
+On $P^1_\ell$: $HR(\ell)$ says $Q^1_\ell$ is positive definite there, so $-Q^1_\ell$ is negative definite there.
+
+The two pieces are orthogonal: for $a \in P^1_\ell$,
+    $$Q^1_\ell(a, \ell) = -\Vol\bigl(\ell^{\,d-2}\, a\, \ell\bigr) = -\Vol\bigl(\ell^{\,d-1} a\bigr) = 0$$
+by primitivity, since $d - 1 = d - 2\cdot 1 + 1$ and $a \in P^1_\ell$ means $\ell^{\,d-1}a = 0$. (This is also a special case of Lemma \ref{lem:decomp-orthogonal-stmt}.)
+
+Since $A^1 = \R\ell \oplus P^1_\ell$ and the decomposition is orthogonal with one positive and $r-1$ negative directions, the inertia is $(1, r-1)$; in particular the form is nondegenerate, as it must be by Lemma \ref{lem:HL-iff-nondeg-stmt}. \qed
+\end{proof}
+
+
+\begin{theorem}[Hodge index theorem]\label{thm:hodge-index}
+Let $\beta \in \mathcal K$ and $\alpha \in A^1$. Then
+    $$\Vol\bigl(\beta^{\,d-2}\alpha^2\bigr)\,\Vol\bigl(\beta^{\,d}\bigr) \ \le\ \Vol\bigl(\beta^{\,d-1}\alpha\bigr)^2 ,$$
+with equality if and only if $\alpha \in \R\beta$.
+\end{theorem}
+
+\begin{proof}
+If $\alpha = c\beta$ then both sides equal $c^2\Vol(\beta^d)^2$, so assume $\alpha$ and $\beta$ are linearly independent and set $V = \mathrm{Span}(\alpha, \beta) \subseteq A^1$, a $2$-dimensional subspace. We show $\det\bigl(-Q^1_\beta|_V\bigr) < 0$ and compute this determinant in the basis $\{\alpha, \beta\}$.
+
+\emph{Step 1: $-Q^1_\beta|_V$ is indefinite.} By Proposition \ref{prop:lorentzian}, $-Q^1_\beta(\beta,\beta) > 0$. Also $A^1 = P^1_\beta \oplus \R\beta$, so there is $t \in \R$ with $\alpha - t\beta \in P^1_\beta$, and $\alpha - t\beta \ne 0$ because $\alpha \notin \R\beta$. Thus $\{\beta,\ \alpha - t\beta\}$ is a basis of $V$, and in this basis $-Q^1_\beta|_V$ is $\left[\begin{smallmatrix} + & 0 \\ 0 & - \end{smallmatrix}\right]$: the off-diagonal entries vanish by the orthogonality in Proposition \ref{prop:lorentzian}, the first entry is positive, and the second is negative since $-Q^1_\beta$ is negative definite on $P^1_\beta$. In particular the determinant in this basis is negative.
+
+\emph{Step 2: the determinant in the basis $\{\alpha, \beta\}$.} Changing basis by a matrix $S$ multiplies the Gram matrix determinant by $(\det S)^2 > 0$, so the sign of the determinant is basis-independent, and it is again negative. Its Gram matrix in this basis is
+    $$ \begin{bmatrix} -Q^1_\beta(\alpha,\alpha) & -Q^1_\beta(\alpha,\beta) \\ -Q^1_\beta(\beta,\alpha) & -Q^1_\beta(\beta,\beta) \end{bmatrix} = \begin{bmatrix} \Vol(\beta^{\,d-2}\alpha^2) & \Vol(\beta^{\,d-1}\alpha) \\ \Vol(\beta^{\,d-1}\alpha) & \Vol(\beta^{\,d}) \end{bmatrix},$$
+whose determinant is $\Vol(\beta^{\,d-2}\alpha^2)\Vol(\beta^{\,d}) - \Vol(\beta^{\,d-1}\alpha)^2 < 0$. This is the claimed inequality, strict when $\alpha \notin \R\beta$. \qed
+\end{proof}
+
+\begin{corollary} \label{cor:top-log-concavity}
+With $\mu_i = \Vol(\beta^{\,i}\alpha^{\,d-i})$ as in Definition \ref{def:numbers-from-A}, and $\beta \in \mathcal K$,
+    $$\mu_{d-2}\,\mu_{d} \ \le\ \mu_{d-1}^2 .$$
+By continuity of both sides in $\beta$, the inequality persists for $\beta$ in the closure $\overline{\mathcal K}$.
+\end{corollary}
+
+\pagebreak
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Poincare Duality Algebras}
+
+
+Recall Definition \ref{def:PD}. We may write it in the following equivalent form, which is sometimes more convenient because it avoids choosing $\Vol$ up front.
+ 
+\begin{definition*}[Def \ref{def:PD}, alternate form]
+    Let $A^*$ be a finite-dimensional graded $k$-algebra.  $A^*$ satisfies
+    Poincar\'e duality of dimension $d$ if
+    \begin{enumerate}
+        \item there is an isomorphism $\Vol : A^d \xrightarrow{\cong} k$;
+        \item $A^q = 0$ for every integer $q > d$;
+        \item for every $q \le d$ the map
+              \[
+                A^{d-q} \longrightarrow \Hom_k\bigl(A^q, A^d\bigr),
+                \qquad x \longmapsto [\, y \mapsto xy \,]
+              \]
+              is an isomorphism.
+    \end{enumerate}
+\end{definition*}
+ 
+\begin{remark} \label{rem:PD-consequences}
+    Condition (iii) says $A^{d-q} \cong (A^q)^{\vee}$ once $A^d$ is identified
+    with $k$ via $\Vol$; in particular, taking $q = d$,
+    \[
+        A^0 \cong \bigl(A^d\bigr)^{\vee} \cong k .
+    \]
+    Condition (iii) also says exactly that the symmetric bilinear form
+    \[
+        A^* \otimes A^* \longrightarrow k,
+        \qquad x \otimes y \longmapsto \Vol(xy)
+    \]
+    is nondegenerate.  So in Definition \ref{def:PD} one may replace ``the
+    pairing $A^i \times A^{d-i} \to k$ is perfect'' by ``the pairing
+    $A^*\otimes A^* \to k$ is nondegenerate,'' and the two agree because the form
+    pairs $A^i$ with $A^{d-i}$ and kills $A^i \otimes A^j$ for $i + j \ne d$.
+\end{remark}
+ 
+ 
+\begin{lemma} \label{lem:PD-working}
+    Let $A^*$ be a PDA of dimension $d$ and let $x \in A^i$ be nonzero.  Then
+    there exists $y \in A^{d-i}$ with $\Vol(xy) \ne 0$.
+\end{lemma}
+ 
+\begin{proof}
+    If $\Vol(xy) = 0$ for every $y \in A^{d-i}$, then $x$ maps to the zero
+    functional under $A^i \to \Hom_k(A^{d-i},k)$, contradicting injectivity
+    of that map.\qed
+\end{proof}
+
+
+\begin{example} \label{ex:truncated}
+    Let $A^* := k[x]/(x^{d+1})$, graded so that $A^q = k\cdot x^q$ for $0 \le q \le d$ and $A^q = 0$ otherwise. Set $\Vol : A^d \to k$, $x^d \mapsto 1$. Then $A^*$ is a PDA of dimension $d$: conditions (i) and (ii) of Definition \ref{def:PD} are immediate, and for (iii) the pairing $A^q \times A^{d-q} \to k$ sends $(cx^q, c'x^{d-q}) \mapsto cc'$, which is perfect between two one-dimensional spaces.
+\end{example}
+
+\begin{lemma} \label{lem:tensor-PDA}
+    Let $A_1^*$ and $A_2^*$ be Poincar\'e duality algebras of dimensions $d_1$ and $d_2$ respectively. Then $A_1^* \otimes_k A_2^*$ is a PDA of dimension $d_1 + d_2$, with product volume map $\Vol_A(x\otimes y)=\Vol_{A_1}(x)\Vol_{A_2}(y)$ for $x\in A_1^{d_1}$ and $y\in A_2^{d_2}$.
+\end{lemma}
+ 
+\begin{proof}
+    Set $A^* := A_1^* \otimes A_2^*$, graded by
+    \[
+        A^p \;\cong\; \bigl(A_1^p \otimes A_2^0\bigr)
+        \oplus \bigl(A_1^{p-1}\otimes A_2^1\bigr) \oplus \cdots
+        \oplus \bigl(A_1^0 \otimes A_2^p\bigr)
+        \;=\; \bigoplus_{j} A_1^{j}\otimes A_2^{\,p-j} .
+    \]
+ 
+    A summand $A_1^j \otimes A_2^{p-j}$ is
+    nonzero only if $j \le d_1$ and $p - j \le d_2$, hence only if $p \le d_1 + d_2$.  So $A^p = 0$ for $p > d_1 + d_2$, and condition (ii) is satisfied.
+ 
+    In degree $p = d_1 + d_2$ the only surviving
+    summand is $j = d_1$, so
+    \[
+        A^{d_1+d_2} \cong A_1^{d_1}\otimes A_2^{d_2} \cong k\otimes k
+        \cong k,
+    \]
+    and similarly $A^0 \cong A_1^0 \otimes A_2^0 \cong k$.  Define
+    \[
+        \Vol_A : A^{d_1+d_2}\to k,
+        \qquad \Vol_A(x\otimes y) = \Vol_{A_1}(x)\,\Vol_{A_2}(y).
+    \]
+    It follows that $\Vol_A$ satisfies condition (i). It remains to show condition (iii): the pairing is perfect.
+ 
+    For $x_1 \in A_1^{p_1}$,
+    $y_1 \in A_1^{q_1}$, $x_2 \in A_2^{p_2}$, $y_2 \in A_2^{q_2}$,
+    \[
+        \Vol_A\bigl((x_1\otimes x_2)(y_1\otimes y_2)\bigr)
+        = \Vol_{A_1}(x_1y_1)\,\Vol_{A_2}(x_2y_2).
+    \]
+    Suppose $p_1+p_2+q_1+q_2 = d_1+d_2$.  Then this is nonzero \emph{only if}
+    $p_1 + q_1 = d_1$ and $p_2 + q_2 = d_2$.  Indeed, if
+    $p_1 + q_1 > d_1$ then $x_1y_1 \in A_1^{p_1+q_1} = 0$; and if
+    $p_1 + q_1 < d_1$ then $p_2 + q_2 > d_2$ and $x_2 y_2 = 0$.
+ 
+    Consequently the pairing between $A^p$ and $A^{d_1+d_2-p}$ is block
+    diagonal: the summand $A_1^{p_1}\otimes A_2^{p_2}$ (with $p_1+p_2 = p$)
+    pairs trivially with every summand of $A^{d_1+d_2-p}$ except
+    $A_1^{d_1-p_1}\otimes A_2^{d_2-p_2}$, which is a summand of
+    $A^{d_1+d_2-p}$ since $(d_1-p_1)+(d_2-p_2) = d_1+d_2-p$.  On that block the
+    pairing is the tensor product of the perfect pairings for $A_1^*$ and
+    $A_2^*$, hence perfect.  A block-diagonal form whose blocks are perfect and
+    which matches the summands of $A^p$ bijectively with those of
+    $A^{d_1+d_2-p}$ is itself perfect. \qed
+\end{proof}
+
+\begin{proposition} \label{prop:surjection-iso}
+    Let $A_1^*$ and $A_2^*$ be Poincar\'e duality algebras of the same
+    dimension $d$, and let $h : A_1^* \to A_2^*$ be a surjective homomorphism
+    of graded rings.  Then $h$ is an isomorphism.
+\end{proposition}
+ 
+\begin{proof}
+    The standard trick: multiply up to the top dimension.
+ 
+    Since $h$ is graded and surjective, $h : A_1^d \to A_2^d$ is a surjection
+    between one-dimensional vector spaces, hence an isomorphism.  Replacing
+    $\Vol_{A_2}$ by a nonzero scalar multiple, we may assume the triangle
+    
+    $$\begin{tikzcd}[cramped]
+        {A_1^d} \arrow[r, "h"] \arrow[dr, "\Vol_{A_1}"'] & {A_2^d}
+            \arrow[d, "\Vol_{A_2}"] \\
+        & k
+    \end{tikzcd}$$
+    commutes.
+ 
+    Suppose $h$ is not injective.  Since $h$ is graded, $\ker h$ is a graded
+    ideal, so it contains a nonzero homogeneous element $x \in A_1^i$.
+    By Lemma \ref{lem:PD-working} there is $y \in A_1^{d-i}$ with
+    $\Vol_{A_1}(xy) \ne 0$.  But then
+    \[
+        0 \ne \Vol_{A_1}(xy) = \Vol_{A_2}\bigl(h(xy)\bigr)
+          = \Vol_{A_2}\bigl(h(x)h(y)\bigr) = \Vol_{A_2}(0) = 0,
+    \]
+    a contradiction.  Hence $h$ is injective, and being surjective, it is an isomorphism. \qed
+\end{proof}
+
+
+\begin{remark} \label{rem:ann-homogeneous}
+    For $x \in A^i$, the annihilator
+    $$\ann(x) = \{\, y \in A^* : xy = 0 \,\}$$
+    is a homogeneous (graded) ideal. Indeed, it is clearly an ideal; and if $y = \sum_j y_j$ with $y_j \in A^j$ satisfies $xy = 0$, then $\sum_j x y_j = 0$ with $xy_j \in A^{i+j}$ lying in pairwise distinct graded pieces, so each $xy_j = 0$.
+
+\end{remark}
+ 
+Consider multiplication by $x$,
+$$A^* \xrightarrow{\ x\cdot\ } A^* .$$
+Its image is isomorphic to $A^*/\ann(x)$ as an $A^*$-module, with the grading shifted by $i = \deg x$. The following proposition says that this quotient inherits Poincar\'e duality.
+
+ 
+\begin{proposition} \label{prop:quotient-PDA}
+    Let $A^*$ be a PDA of dimension $d$, let $0 \le i \le d$, and let
+    $x \in A^i$ be nonzero.  Then $B^* := A^*/\ann(x)$ is a Poincar\'e duality
+    algebra of dimension $d - i$, with volume form
+    \[
+        \Vol_B : B^{\,d-i} \longrightarrow k,
+        \qquad y \longmapsto \Vol_A(xy).
+    \]
+\end{proposition}
+ 
+\begin{proof}
+    By Remark \ref{rem:ann-homogeneous} the quotient $B^*$ is graded, with $B^p = A^p/\ann(x)^p$, and $\Vol_B$ is well defined because we have quotiented by $\ann(x)$. %We use the same symbol for an element of $B^*$ and a chosen representative in $A^*$.
+
+    We first show $B^p = 0$ for $p > d-i$. If $y \in A^p$ with $p > d - i$, then $xy \in A^{p+i}$ and $p + i > d$, so $xy = 0$ and $y \in \ann(x)$.
+
+    We now show $\Vol_B$ is an isomorphism $B^{d-i} \to k$. For injectivity: if $y \in B^{d-i}$ is nonzero, then its representative satisfies $xy \ne 0$, then $xy$ is a nonzero element of $A^d$, and $\Vol_A$ is injective on $A^d$, so $\Vol_B(y) = \Vol_A(xy) \ne 0$. For surjectivity: since $x \ne 0$, Lemma \ref{lem:PD-working} provides $y \in A^{d-i}$ with $\Vol_A(xy) \ne 0$; so $\Vol_B$ is a nonzero linear map into the one-dimensional space $k$, hence onto.
+
+    We finish by showing the pairing is nondegenerate. Let $y_1 \in B^p$ be nonzero, so its representative satisfies $x y_1 \ne 0$ in $A^{p+i}$. By Lemma \ref{lem:PD-working} applied to $xy_1$, there is $y_2 \in A^{\,d-p-i}$ with $\Vol_A(xy_1y_2) \ne 0$. The class of $y_2$ lies in $B^{\,d-i-p}$, and
+    $$\Vol_B(y_1 y_2) = \Vol_A(x y_1 y_2) \ne 0 .$$
+    So the pairing $B^p \times B^{\,(d-i)-p} \to k$ is nondegenerate; since this holds for all $p$ and all the spaces are finite-dimensional, the pairings are perfect. Together with $B^0 \cong k$ (since $x\ne0$ implies $\ann(x)^0=0$), this is exactly Definition \ref{def:PD} for $B^*$ in dimension $d-i$. \qed
+\end{proof}
+\pagebreak
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Hard Lefschetz and Hodge Riemann}\label{sec:HL-HR}
+
+
+Throughout this section $A^*$ is a $d$-dimensional Poincar\'e duality algebra over $k$ and $\ell \in A^1$.  Recall from Definition \ref{def:HL} that for $0 \le q \le d/2$,
+
+   $$ L^q_\ell : A^q \longrightarrow A^{d-q}, \qquad a \longmapsto \ell^{\,d-2q}a,$$
+
+and that $\HL(\ell)$ says every $L^q_\ell$ is an isomorphism.  Note that
+$L^q_\ell$ factors as
+
+    $$A^q \xrightarrow{\ \ell\ } A^{q+1} \xrightarrow{\ \ell\ } \cdots \xrightarrow{\ \ell\ } A^{d-q},$$
+
+so under $HL(\ell)$ the first arrow is injective for every $q<d/2$, as in Proposition \ref{prop:HL-injective}, giving $\dim A^q \le \dim A^{q+1}$ for $q < d/2$, and dually $\dim A^{d-q-1}\ge \dim A^{d-q}$. Together with Poincar\'e duality, the dimension sequence $h_0, \dots, h_d$ is symmetric and unimodal.
+
+Unless stated otherwise, the arguments in this section work over an arbitrary field $k$. Whenever positive definiteness is involved, we assume $k=\R$.
+
+
+Recall $P^q_\ell = \{ a \in A^q : \ell^{\,d-2q+1}a = 0\}$
+(Definition \ref{def:primitive}).
+ 
+\begin{lemma} \label{lem:primitive-splitting}
+    If $L^q_\ell$ is an isomorphism, then
+    \[
+        A^{q+1} = P^{q+1}_\ell \oplus \ell A^{q}.
+    \]
+\end{lemma}
+ 
+\begin{proof}
+    Let $x \in P^{q+1}_\ell \cap \ell A^q$.
+    Primitivity in degree $q+1$ says $\ell^{\,d-2(q+1)+1}x = \ell^{\,d-2q-1}x = 0$.
+    Write $x = \ell y$ with $y \in A^q$.  Then
+    \[
+        0 = \ell^{\,d-2q-1}x = \ell^{\,d-2q-1}\ell y = \ell^{\,d-2q}y
+          = L^q_\ell(y),
+    \]
+    and since $L^q_\ell$ is injective, $y = 0$, hence $x = 0$. Thus, the sum is direct.
+ 
+    Let $x \in A^{q+1}$.  Then
+    $\ell^{\,d-2q-1}x \in A^{q+1 + d-2q-1} = A^{d-q}$, and $L^q_\ell$ is
+    surjective onto $A^{d-q}$, so there exists $y \in A^q$ with
+    \[
+        \ell^{\,d-2q}y = \ell^{\,d-2q-1}x .
+    \]
+    Therefore $\ell^{\,d-2q-1}(x - \ell y) = 0$, i.e.\
+    $x - \ell y \in P^{q+1}_\ell$, and
+    \[
+        x = \underbrace{(x - \ell y)}_{\in\, P^{q+1}_\ell}
+          + \underbrace{\ell y}_{\in\, \ell A^q}. \qedhere
+    \] \qed
+\end{proof}
+ 
+\begin{proposition*}[\ref{prop:lefschetz-decomp-stmt}, Lefschetz decomposition] \label{prop:lefschetz-decomp}
+    Suppose $A^*$ satisfies $\HL(\ell)$.  Then for every $q \le d/2$,
+    \[
+        A^q \;=\; P^q_\ell \oplus \ell P^{q-1}_\ell \oplus \cdots
+        \oplus \ell^{\,q}P^0_\ell
+        \;=\; \bigoplus_{p=0}^{q} \ell^{\,q-p} P^p_\ell .
+    \]
+\end{proposition*}
+ 
+\begin{proof}
+    Induction on $q$.  For $q = 0$ we must check $A^0 = P^0_\ell$: indeed
+    $\ell^{\,d+1}a \in A^{d+1} = 0$ for every $a \in A^0$, so all of $A^0$ is
+    primitive.
+ 
+    Assume $A^{q} = \bigoplus_{p=0}^{q}\ell^{\,q-p}P^p_\ell$ with
+    $q + 1 \le d/2$.  Lemma \ref{lem:primitive-splitting} gives
+    $A^{q+1} = P^{q+1}_\ell \oplus \ell A^q$, and multiplying the inductive
+    hypothesis by $\ell$,
+    \[
+        \ell A^q = \sum_{p=0}^{q}\ell^{\,q+1-p}P^p_\ell .
+    \]
+    This sum is again direct: multiplication by $\ell$ is injective on $A^q$
+    because $q < d/2$ (Proposition \ref{prop:HL-injective}), so it carries a
+    direct sum decomposition to a direct sum decomposition.  Hence
+    $A^{q+1} = \bigoplus_{p=0}^{q+1}\ell^{\,q+1-p}P^p_\ell$.\qed
+\end{proof}
+ 
+\begin{corollary} \label{cor:dim-primitive}
+    Under $HL(\ell)$, for $0\leq q \le d/2$,
+    $$\dim_k P^q_\ell = \dim_k A^q - \dim_k A^{q-1}$$
+    (with $A^{-1} = 0$).
+\end{corollary}
+ 
+\begin{proof}
+    For $q=0$, the formula follows from $P_\ell^0=A^0$ and $A^{-1}=0$. Now assume $q\geq1$. By Lemma \ref{lem:primitive-splitting} (applied with $q-1$ in place of $q$), $A^q = P^q_\ell \oplus \ell A^{q-1}$, and multiplication by $\ell$ is injective on $A^{q-1}$ since $q - 1 < d/2$. So $\dim A^q = \dim P^q_\ell + \dim A^{q-1}$. \qed
+\end{proof}
+
+
+\subsection{The string decomposition}
+
+Fix $\ell$ with $HL(\ell)$, and for each $0\leq i \le d/2$ set $m_i = \dim P^i_\ell$. Choose a basis $x_{i,1}, \dots, x_{i,m_i}$ of each $P^i_\ell$. When $k=\R$, choose these bases to be $Q^i_\ell$-orthogonal.
+ 
+\begin{lemma} \label{lem:power-injective}
+    Let $0 \le p \le q$ with $p + q \le d$, and suppose $\HL(\ell)$.  Then
+    $\ell^{\,q-p} : P^p_\ell \to A^q$ is injective.
+\end{lemma}
+ 
+\begin{proof}
+    If $a \in P^p_\ell$ with $\ell^{\,q-p}a = 0$, then multiplying by $\ell^{\,d-p-q}$ (a nonnegative power, since $p + q \le d$) gives $\ell^{\,d-2p}a = L^p_\ell(a) = 0$, so $a = 0$. \qed
+\end{proof}
+ 
+\begin{proposition}[Basis of $A^*$] \label{prop:string-basis}
+    Suppose $A^*$ satisfies $HL(\ell)$. Then
+    $$\bigl\{\, \ell^{\,a}x_{i,j} \ :\ 0 \le i \le d/2,\ 1 \le j \le m_i,\ 0 \le a \le d-2i \,\bigr\}$$
+    is a basis of $A^*$. Equivalently, for every $0 \le q \le d$,
+    $$A^q = \bigoplus_{0\leq i \,\le\, \min(q,\,d-q)} \ell^{\,q-i}P^i_\ell .$$
+\end{proposition}
+ 
+\begin{proof}
+    For $q \le d/2$ the displayed decomposition is Proposition
+    \ref{prop:lefschetz-decomp} (there $\min(q,d-q) = q$).  For $q > d/2$,
+    apply the isomorphism $L^{d-q}_\ell : A^{d-q} \xrightarrow{\cong} A^{q}$, which is
+    multiplication by $\ell^{\,2q-d}$.  It carries the summand
+    $\ell^{\,(d-q)-i}P^i_\ell$ of $A^{d-q}$ onto $\ell^{\,q-i}P^i_\ell$, and
+    being an isomorphism it carries a direct sum decomposition onto one.  Since
+    $\min(d-q, q) = d-q$, this is the stated decomposition of $A^q$.
+ 
+    Finally, $\ell^{\,q-i}x_{i,1},\dots,\ell^{\,q-i}x_{i,m_i}$ is a basis of
+    $\ell^{\,q-i}P^i_\ell$ by Lemma \ref{lem:power-injective}, and the
+    condition $i \le \min(q,d-q)$ is exactly $i \le q \le d-i$, i.e.\
+    $q = i + k$ with $0 \le k \le d-2i$. \qed
+\end{proof}
+ 
+\begin{remark}[Strings] \label{rem:string-decomp}
+    For fixed $i$ and $j$, the span
+    $$\mathrm{Span}\bigl(x_{i,j},\ \ell x_{i,j},\ \dots,\ \ell^{\,d-2i}x_{i,j}\bigr)$$
+    is a $(d-2i+1)$-dimensional subspace, stable under multiplication by $\ell$, and isomorphic as a graded $k[t]$-module to $\bigl(k[t]/(t^{d-2i+1})\bigr)(-i)$. Here $t$ is a formal variable of degree one acting by multiplication by $\ell$, and $M(-i)^q=M^{q-i}$. Proposition \ref{prop:string-basis} therefore gives the \textbf{string decomposition}
+    $$A^* \ \cong\ \bigoplus_{0\leq i \le d/2} \Bigl(\bigl(k[t]/(t^{d-2i+1})\bigr)(-i)\Bigr)^{\oplus m_i}$$
+    as graded $k[t]$-modules. In characteristic zero, this is the algebraic form of the $\mathfrak{sl}_2$-representation-theoretic decomposition into irreducibles: a class in $P^i_\ell$ generates a string of length $d-2i+1$ running from degree $i$ up to degree $d-i$, exactly as pictured in Remark \ref{rem:primitive-meaning}.
+
+    Without the orthogonality requirement on the primitive bases, the same string decomposition holds over any field $k$, by the same basis argument.
+\end{remark}
+
+\begin{lemma}\label{lem:string-orthogonal}
+    Suppose the primitive bases are $Q_\ell^i$-orthogonal. Then the string decomposition is orthogonal for $Q_\ell^q$ for every $0\leq q\leq d/2$.
+\end{lemma}
+\begin{proof}
+    Strings with different starting degrees are orthogonal by Lemma \ref{lem:decomp-orthogonal-stmt}, proved below. For two different basis vectors in the same $P_\ell^i$ and $i\leq q\leq d/2$, we have
+    \begin{align*}
+        Q_\ell^q(\ell^{q-i}x_{i,1},\ell^{q-i}x_{i,2})
+        &=(-1)^q\Vol(\ell^{d-2i}x_{i,1}x_{i,2})\\
+        &=(-1)^{q-i}Q_\ell^i(x_{i,1},x_{i,2})=0.
+    \end{align*}
+    The restriction of $Q_\ell^i$ to $P_\ell^i$ is nondegenerate by Lemma \ref{lem:HL-iff-nondeg-stmt} and the orthogonality in Lemma \ref{lem:decomp-orthogonal-stmt}. Thus, each vector in the chosen orthogonal basis has nonzero self-pairing. \qed
+\end{proof}
+
+\begin{example}
+    By Example \ref{ex:truncated} and Lemma \ref{lem:tensor-PDA}, $A^* := \R[x,y]/(x^2,y^2) \cong \R[x]/(x^2) \otimes_\R \R[y]/(y^2)$ is a PDA.
+
+    $$A^0 = \R 1,\quad A^1 = \R x\oplus \R y,\quad A^2 = \R xy.$$
+    Take $\ell = x+y$. The degree-one Lefschetz map is the identity, so $HL(\ell)$ says $\ell^2 : A^0 \to A^2$ is an isomorphism. Is this true? $\ell^2\cdot1 = (x+y)^2 = 2xy$. This is nonzero, so the map between these one-dimensional spaces is an isomorphism and $HL(\ell)$ holds. What are the primitive pieces?
+
+    $P^0_\ell = \R$, $\ell P^0_\ell = \R(x+y)$, $\ell^2P_\ell^0=\R(2xy)$. In degree one, $P_\ell^1=\R(x-y)$, since $\ell(ax+by)=(a+b)xy$. Thus $A^1 = P_\ell^1 \oplus \ell P_\ell^0 = \R(x-y)\oplus \R(x+y)$.
+\end{example}
+
+\begin{question}
+    What happens in characteristic two? Let $A^* = k[x,y]/(x^2,y^2)$ with $\operatorname{char}k=2$. For every $\ell=ax+by$, we have $\ell^2 = a^2x^2+b^2y^2 = 0$, so $HL(\ell)$ is not satisfied.
+\end{question}
+
+\subsection{The Hodge Riemann Form}\label{subsec:HR-form}
+
+Return to a PDA over an arbitrary field $k$. For $0\leq q\leq d/2$, recall from Definition \ref{def:HR-form} the Hodge--Riemann form $Q^q_\ell: A^q\times A^q\to k$, $(a_1,a_2) \mapsto (-1)^q \Vol(a_1L_\ell^q(a_2))$.
+
+\begin{lemma*}[\ref{lem:HL-iff-nondeg-stmt}]
+    For PDA $A^*$, the following are equivalent for $\ell \in A^1$:
+    \begin{enumerate}
+        \item $A^*$ satisfies $HL(\ell)$
+        \item $Q_\ell^q$ is nondegenerate for all $q \leq d/2$.
+    \end{enumerate}
+
+\end{lemma*}
+
+\begin{proof}
+    Up to the nonzero scalar $(-1)^q$, the linear map associated to $Q_\ell^q$ is the composition
+    $$A^q\xrightarrow{L_\ell^q}A^{d-q}\xrightarrow{\cong\;\text{(PD)}}\Hom_k(A^q,k),$$
+    where the second map sends $z$ to $[y\mapsto\Vol(zy)]$. It is an isomorphism if and only if $L_\ell^q$ is an isomorphism. \qed
+\end{proof}
+
+\begin{lemma*}[\ref{lem:decomp-orthogonal-stmt}]
+    Assuming $HL(\ell)$, the Lefschetz decomposition of $A^q$ is orthogonal with respect to $Q_\ell^q$ for $0\leq q\leq d/2$.
+\end{lemma*}
+\begin{proof}
+    Fix $0\leq q\leq d/2$. For $q_1,q_2$ with $0\leq q_1 < q_2 \leq q$, let $x_1 \in \ell^{q_1}P^{q-q_1}_\ell, x_2\in \ell^{q_2}P^{q-q_2}_\ell$. Write $x_1 = \ell^{q_1}a_1$ for $a_1 \in P^{q-q_1}_\ell$, $x_2 = \ell^{q_2}a_2$ for $a_2 \in P^{q- q_2}_\ell$. Now expand the definition and use primitivity:
+
+    \begin{align*}
+        Q_\ell^q(x_1,x_2) &= Q_\ell^q(\ell^{q_1}a_1,\ell^{q_2}a_2) \\
+        &= (-1)^q \Vol(\ell^{d-2q}(\ell^{q_1}a_1)(\ell^{q_2}a_2)) \\
+        &= (-1)^q \Vol((\ell^{d-2(q-q_1)+1}a_1)(\ell^{q_2-q_1-1}a_2)) =0
+    \end{align*}
+    since $(\ell^{d-2(q-q_1)+1}a_1)=0$. \qed
+
+\end{proof}
+
+%Recall the definition of the Hodge Riemann
+%\begin{definition*}
+%    Let $k=\R$. We say $A^*$ satisfies $HR(\ell)$ if $A^*$ has $HL(\ell)$ and $Q_\ell^q$ is positive definite on $P_\ell^q $ for all $ q\leq d/2$.
+%\end{definition*}
+Recall the Hodge-Riemann property (definition \ref{def:HR}).
+\begin{proposition} \label{prop:HR-signature}
+    The following are equivalent for a real Poincare duality algebra and $\ell\in A^1$:
+    \begin{enumerate}
+        \item $A^*$ satisfies $HR(\ell)$
+        \item $Q_\ell^q$ on $A^q$ is nondegenerate and has signature $$\sum_{p=0}^q(-1)^{q-p}\left(\dim_\R A^p-\dim_\R A^{p-1}\right)$$ for every $0\leq q\leq d/2$, where $A^{-1}=0$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{remark*}
+    Recall that the signature of a real symmetric bilinear form is $n_+-n_-$, where $n_+$ and $n_-$ count its positive and negative eigenvalues.
+\end{remark*}
+
+\begin{proof}
+    Suppose first that $HR(\ell)$ holds. By Proposition \ref{prop:lefschetz-decomp} and Lemma \ref{lem:decomp-orthogonal-stmt},
+    $$A^q=P_\ell^q\oplus\ell P_\ell^{q-1}\oplus\cdots\oplus\ell^qP_\ell^0.$$
+For $a,b\in P_\ell^p$,
+    $$Q_\ell^q(\ell^{q-p}a,\ell^{q-p}b)=(-1)^{q-p}Q_\ell^p(a,b).$$
+Since $Q_\ell^p$ is positive definite on $P_\ell^p$ and $\dim P_\ell^p=\dim A^p-\dim A^{p-1}$ by Corollary \ref{cor:dim-primitive}, adding the signatures gives the stated formula.
+
+Conversely, nondegeneracy gives $HL(\ell)$ by Lemma \ref{lem:HL-iff-nondeg-stmt}. For $q=0$, the stated signature and nondegeneracy make $Q_\ell^0$ positive definite on $P_\ell^0=A^0$. Now let $1\leq q\leq d/2$. Write $s_q$ for the stated signature on $A^q$. In the orthogonal decomposition $A^q=P_\ell^q\oplus\ell A^{q-1}$, the form on $\ell A^{q-1}$ is identified with $-Q_\ell^{q-1}$, since
+    $$Q_\ell^q(\ell a,\ell b)=-Q_\ell^{q-1}(a,b).$$
+Therefore,
+    \begin{align*}
+        \operatorname{signature}(Q_\ell^q|_{P_\ell^q})
+        &=s_q+s_{q-1}\\
+        &=\dim A^q-\dim A^{q-1}=\dim P_\ell^q.
+    \end{align*}
+This restriction is nondegenerate, so all its eigenvalues are positive. Thus, $HR(\ell)$ holds.\qed
+\end{proof}
+\pagebreak
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Tensors and the K\"ahler package}
+\label{sec:tensors-kahler}
+
+\begin{comment}
+    
+Throughout this section, we assume that $k=\R$. The goal of this section is to show that the tensor product of two algebras with the K\"ahler package gives another algebra with the K\"ahler package. Before we show it, it is helpful to have a simple example of an algebra with the K\"ahler package.
+
+\begin{example}[example name]
+    [give the explicit example of $k[x]/x^{d+1}$ having the kahler package, and reference ex:truncated. In particular, show directly that $\ell = x$ satisfies $HL(\ell)$ and directly calculate the primitive subspaces. Then verify $HR(\ell)$.]
+\end{example}
+
+Now, we may begin considering the tensor product.
+
+\begin{proposition} % TODO: fill in blanks and clean up wording.
+    The $k$-algebra $A^*=k[x]/x^{d_1+1} \otimes k[y]/y^{d_2+1}$ with the Poincare duality structure given in [reference \ref{lem:tensor-PDA}] and Lefschetz element $\ell= x\otimes 1 +1\otimes y$ satisfies $HL(\ell)$ and $HR(\ell)$.
+\end{proposition}
+
+\begin{remark}
+    We note that $A^*$ as above is isomorphic to the cohomology ring $H^*(\mathbb{CP}^{d_1} \times \mathbb{CP}^{d_2})$, which satisfies HL and HR with $\ell =x+ y$. The proof we give will be combinatorial.
+\end{remark}
+
+Outline: 
+By [result name (in the subsection "The Hodge Riemann Form")], $A^*$ satisfies $HL(\ell)$ if and only if $Q_\ell^q$ is nondegenerate for all $q\leq (d_1+d_2)/2$. 
+
+Recall the signature characterization of HR (prop $\ref{prop:HR-signature}$). We would like it if $Q_\ell^q$ was positive definite on all of $A$, but this need not be true [give brief explanation as to why]. So, what signatures can we expect $Q_\ell^q$ to have?
+
+Recall from Lemma \ref{lem:tensor-PDA} that the grading on a tensor product is given by $(A_1\otimes A_2)^q =\bigoplus_A_1^i\otimes A_2^j.$ Consequently, the monomials $x^iy^{q-i}$ with $0\leq i\leq d_1$ and $0\leq q-i \leq d_2$ form a basis of $A^q$
+
+Use the monomial basis to obtain the Hilbert function. [Here is some slop about the hilbert series. The tikz figure should be worked into the final result, as it gives a good visual of the dimension.
+
+Recall the Hilbert series $H(A^*,t)=\sum_{p=0}^d(\dim_k A^p)t^p$. Here it is a polynomial, and
+    $$H(A^*,t)=H(A_1^*,t)H(A_2^*,t)=(1+t+\dots+t^{d_1})(1+t+\dots+t^{d_2}).$$
+    Thus,
+    $$\dim_k A^p=\begin{cases}
+        p+1 &\text{if }0\leq p\leq d_1,\\
+        d_1+1 &\text{if }d_1\leq p\leq d_2,\\
+        d-p+1 &\text{if }d_2\leq p\leq d.
+    \end{cases}$$
+    Plotting these dimensions gives the following schematic graph: the coefficient of $t^p$ rises, stays constant, then falls.
+    \begin{center}
+    \begin{tikzpicture}[scale=0.85]
+        \draw[->] (-0.4,0)--(7,0) node[right] {$p$};
+        \draw[->] (0,0)--(0,3.5) node[above] {$\dim_k A^p$};
+        \draw[thick] (0,0.7)--(2,2.6)--(4.5,2.6)--(6.5,0.7);
+        \foreach \x/\y in {0/0.7,2/2.6,4.5/2.6,6.5/0.7} \fill (\x,\y) circle (2pt);
+        \node[left] at (0,0.7) {$1$};
+        \node[left] at (0,2.6) {$d_1+1$};
+        \node[below=3pt] at (0,0) {$0$};
+        \node[below] at (2,0) {$d_1$};
+        \node[below] at (4.5,0) {$d_2$};
+        \node[below] at (6.5,0) {$d$};
+    \end{tikzpicture}
+    \end{center}
+]
+
+-In particular, for $q\leq d/2$, $$ \dim A^q=\min(q,d_1)+1. $$ 
+
+
+Throughout this section, we assume that $k=\R$. Our goal is to show
+that the tensor product of two algebras with the K\"ahler package
+again satisfies the K\"ahler package. Before considering tensor
+products, it is helpful to have a simple example.
+
+\begin{example}[A truncated polynomial algebra]
+    \label{ex:truncated-kahler}
+    Recall from Example \ref{ex:truncated} that
+    $$A^*=\R[x]/(x^{d+1})$$
+    is a Poincar\'e duality algebra of dimension $d$, with
+    $\Vol(x^d)=1$. We claim that $A^*$ satisfies both $HL(\ell)$
+    and $HR(\ell)$ for $\ell=x$.
+
+    First, observe that $A^q=\R x^q$ for $0\leq q\leq d$.
+    For every $q\leq d/2$, the Lefschetz map
+    $$L_\ell^q:A^q\longrightarrow A^{d-q}$$
+    sends $x^q$ to
+    $$\ell^{d-2q}x^q=x^{d-q}.$$
+    Since both spaces are one-dimensional, this is an
+    isomorphism. Thus $A^*$ satisfies $HL(\ell)$.
+
+    To verify $HR(\ell)$, we calculate the primitive subspaces.
+    Recall that
+    $$P_\ell^q =\ker\left( \ell^{d-2q+1}: A^q\longrightarrow A^{d-q+1} \right).$$
+    In degree zero, $\ell^{d+1}=x^{d+1}=0$, so
+    $P_\ell^0=A^0=\R$.
+
+    On the other hand, for $1\leq q\leq d/2$,
+    $$\ell^{d-2q+1}x^q=x^{d-q+1}\neq 0.$$
+    As $A^q$ is one-dimensional, we conclude that
+    $P_\ell^q=0$ for every $1\leq q\leq d/2$.
+
+    Thus, we only need to check that $Q_\ell^0$ is
+    positive definite on $P_\ell^0$. But
+    $$Q_\ell^0(1,1) =\Vol(\ell^d) =\Vol(x^d)=1>0.$$
+    Hence $A^*$ also satisfies $HR(\ell)$.
+\end{example}
+
+
+We now consider the tensor product of two truncated polynomial algebras. By Lemma \ref{lem:tensor-PDA}, their tensor product satisfies Poincar\'e duality. The question is whether it also satisfies Hard Lefschetz and Hodge--Riemann.
+
+\begin{proposition}
+    \label{prop:tensor-truncated-kahler}
+    Let
+    $$A^*= \R[x]/(x^{d_1+1}) \otimes_\R \R[y]/(y^{d_2+1}),$$
+    with the Poincar\'e duality structure given by Lemma \ref{lem:tensor-PDA}. Then $A^*$ satisfies $HL(\ell)$ and $HR(\ell)$ for
+    $$\ell=x\otimes 1+1\otimes y.$$
+\end{proposition}
+
+\begin{remark}
+    We note that $A^*$ is isomorphic, after dividing cohomological degrees by two, to $H^*(\mathbb{CP}^{d_1}\times\mathbb{CP}^{d_2};\R)$. Thus, the proposition also follows from the classical Hard Lefschetz theorem and Hodge--Riemann relations. The proof we give will be combinatorial.
+\end{remark}
+
+\noindent
+For the remainder of the section, we identify $A^*$ with
+$$ \R[x,y]/(x^{d_1+1},y^{d_2+1})$$
+and write $\ell=x+y$. By Lemma \ref{lem:tensor-PDA}, $A^*$ is a Poincar\'e duality algebra of dimension $d=d_1+d_2$, with volume map normalized by
+$$ \Vol(x^{d_1}y^{d_2})=1.$$
+We may assume without loss of generality that $d_1\leq d_2$.
+
+
+We begin by recalling what HL and HR tell us about the Hodge--Riemann forms. By Lemma \ref{lem:HL-iff-nondeg-stmt}, $A^*$ satisfies $HL(\ell)$ if and only if $Q_\ell^q$ is nondegenerate for every $q\leq d/2$. Thus, we could establish HL by showing that $\det Q_\ell^q\neq 0$ in every degree up to $d/2$.
+
+What about HR? Recall from Proposition \ref{prop:HR-signature} that HR is equivalent to the nondegeneracy of $Q_\ell^q$, together with the signature condition
+$$\operatorname{sig}(Q_\ell^q)=\sum_{p=0}^q(-1)^{q-p}\left(\dim_\R A^p-\dim_\R A^{p-1}\right)$$
+for every $q\leq d/2$, where $A^{-1}=0$.
+
+\begin{question*}
+    What signatures should we expect the forms $Q_\ell^q$ to have for our tensor product?
+\end{question*}
+
+The signature formula suggests that we should first determine the dimensions of the graded pieces of $A^*$. Once we know the expected signatures, we can investigate how to establish them directly.
+
+
+\begin{lemma}[Hilbert function of the tensor product]
+    \label{lem:tensor-hilbert}
+    Let $A^*$ be as above, with $d_1\leq d_2$ and $d=d_1+d_2$.
+    $$\dim_\R A^q=
+    \begin{cases}
+        q+1 & \text{if }0\leq q\leq d_1,\\
+        d_1+1 & \text{if }d_1\leq q\leq d_2,\\
+        d-q+1 & \text{if }d_2\leq q\leq d.
+    \end{cases}$$
+
+    In particular, for $q\leq d/2$,
+    $$\dim_\R A^q=\min(q,d_1)+1.$$
+
+    Moreover, if $A^*$ satisfies $HL(\ell)$, then
+    $$\dim_\R P_\ell^q=
+    \begin{cases}
+        1 & \text{if }0\leq q\leq d_1,\\
+        0 & \text{if }d_1<q\leq d/2.
+    \end{cases}$$
+\end{lemma}
+
+\begin{proof}
+    Recall from Lemma \ref{lem:tensor-PDA} that the grading on a tensor product is given by
+    $$(A_1\otimes A_2)^q=\bigoplus_{i+j=q}A_1^i\otimes A_2^j.$$
+    Consequently, the monomials $x^iy^{q-i}$, where $0\leq i\leq d_1$ and $0\leq q-i\leq d_2$, form a basis of $A^q$.
+
+    Recall that the Hilbert series of a graded algebra is
+    $$H(A^*,t)=\sum_{q\geq 0}(\dim_\R A^q)t^q.$$
+    Since the graded pieces of a tensor product are direct sums of tensor products of the graded pieces of its factors, we have
+    \begin{align*}
+        H(A^*,t)
+        &=H(A_1^*,t)H(A_2^*,t)\\
+        &=(1+t+\cdots+t^{d_1})(1+t+\cdots+t^{d_2}).
+    \end{align*}
+
+    We can now count the monomials in each degree. For $0\leq q\leq d_1$, there are $q+1$ monomials. For $d_1\leq q\leq d_2$, the exponent of $x$ can take any value from $0$ to $d_1$, giving $d_1+1$ monomials. Finally, for $d_2\leq q\leq d$, the number of monomials decreases by one in each degree, giving $d-q+1$.
+
+    Thus, the dimensions of the graded pieces increase, remain constant, and then decrease symmetrically, as illustrated below.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.85]
+        \draw[->] (-0.4,0)--(7,0) node[right] {$q$};
+        \draw[->] (0,0)--(0,3.5) node[above] {$\dim_\R A^q$};
+
+        \draw[thick] (0,0.7)--(2,2.6)--(4.5,2.6)--(6.5,0.7);
+
+        \foreach \x/\y in {0/0.7,2/2.6,4.5/2.6,6.5/0.7}
+            \fill (\x,\y) circle (2pt);
+
+        \node[left] at (0,0.7) {$1$};
+        \node[above] at (3.25,2.6) {$d_1+1$};
+
+        \node[below=3pt] at (0,0) {$0$};
+        \node[below] at (2,0) {$d_1$};
+        \node[below] at (4.5,0) {$d_2$};
+        \node[below] at (6.5,0) {$d$};
+    \end{tikzpicture}
+    \end{center}
+
+    Since $d_1\leq d_2$, we have $d/2\leq d_2$. Hence, for every $q\leq d/2$,
+    $$\dim_\R A^q=\min(q,d_1)+1.$$
+
+    Finally, suppose that $A^*$ satisfies $HL(\ell)$. By Corollary \ref{cor:dim-primitive},
+    $$\dim_\R P_\ell^q=\dim_\R A^q-\dim_\R A^{q-1},$$
+    where $A^{-1}=0$. The dimension formula above shows that this difference is $1$ for $0\leq q\leq d_1$ and $0$ for $d_1<q\leq d/2$, as claimed.
+\end{proof}
+
+We now know the dimensions of all the graded pieces, and hence the signatures required by Proposition \ref{prop:HR-signature}. Our next task is to translate these expected signatures into a condition that we can verify directly.
+\end{comment}
+
+Throughout this section, we assume that $k=\R$. Our goal is to show that the tensor product of two algebras with the K\"ahler package again satisfies the K\"ahler package. Before considering tensor products, it is helpful to have a simple example.
+
+\begin{example}[A truncated polynomial algebra]
+\label{ex:truncated-kahler}
+Recall from Example \ref{ex:truncated} that
+$$A^*=\R[x]/(x^{d+1})$$
+is a Poincar\'e duality algebra of dimension $d$, with $\Vol(x^d)=1$. We claim that $A^*$ satisfies both $HL(\ell)$ and $HR(\ell)$ for $\ell=x$.
+
+First, observe that $A^q=\R x^q$ for $0\leq q\leq d$. For every $q\leq d/2$, the Lefschetz map
+$$L_\ell^q:A^q\longrightarrow A^{d-q}$$
+sends $x^q$ to
+$$\ell^{d-2q}x^q=x^{d-q}.$$
+Since both spaces are one-dimensional, this is an isomorphism. Thus $A^*$ satisfies $HL(\ell)$.
+
+To verify $HR(\ell)$, we calculate the primitive subspaces. Recall that
+$$P_\ell^q =\ker\left( \ell^{d-2q+1}: A^q\longrightarrow A^{d-q+1} \right).$$
+In degree zero, $\ell^{d+1}=x^{d+1}=0$, so $P_\ell^0=A^0=\R$.
+
+On the other hand, for $1\leq q\leq d/2$,
+$$\ell^{d-2q+1}x^q=x^{d-q+1}\neq 0.$$
+As $A^q$ is one-dimensional, we conclude that $P_\ell^q=0$ for every $1\leq q\leq d/2$.
+
+Thus, we only need to check that $Q_\ell^0$ is positive definite on $P_\ell^0$. But
+$$Q_\ell^0(1,1) =\Vol(\ell^d) =\Vol(x^d)=1>0.$$
+Hence $A^*$ also satisfies $HR(\ell)$.
+\end{example}
+
+\subsection{Tensor products of truncated polynomial algebras}
+\label{subsec:tensor-single-string}
+
+Consider
+$$A^*=\R[x]/(x^{d_1+1})\otimes_\R\R[y]/(y^{d_2+1}).$$
+By Lemma \ref{lem:tensor-PDA}, this is a PDA of dimension $d=d_1+d_2$. We identify it with
+$$A^*\cong\R[x,y]/(x^{d_1+1},y^{d_2+1}),$$
+where $x$ denotes $x\otimes1$ and $y$ denotes $1\otimes y$. The product volume map is determined by
+$$\Vol(x^{d_1}y^{d_2})=1.$$
+Each factor has its own Lefschetz element. On the tensor product, we take their sum:
+$$\ell=x\otimes1+1\otimes y=x+y.$$
+
+\begin{proposition}\label{prop:two-truncated-kahler}
+    Let $0< d_1\leq d_2$. Then $A^*=\R[x,y]/(x^{d_1+1},y^{d_2+1})$, with $\Vol(x^{d_1}y^{d_2})=1$, satisfies $HL(\ell)$ and $HR(\ell)$ for $\ell=x+y$.
+\end{proposition}
+
+We may assume $d_1\leq d_2$ by interchanging the two factors. Unlike the preceding example, the graded pieces of $A^*$ need not be one-dimensional. To prove the proposition, we will calculate the matrices of the forms $Q_\ell^q$ and determine their signatures.
+
+\begin{remark}\label{rem:tensor-projective-spaces}
+    The algebra $A^*$ is the real cohomology ring of $\mathbb{CP}^{d_1}\times\mathbb{CP}^{d_2}$, with cohomological degree $2q$ placed in degree $q$. Thus the proposition also follows from the classical Hard Lefschetz and Hodge--Riemann theorems. We will give a combinatorial proof.
+\end{remark}
+
+\subsection{The Hilbert function and primitive dimensions}
+\label{subsec:tensor-hilbert}
+
+Recall from Lemma \ref{lem:HL-iff-nondeg-stmt} that $HL(\ell)$ is equivalent to the nondegeneracy of $Q_\ell^q$ for every $0\leq q\leq d/2$. By Proposition \ref{prop:HR-signature}, $HR(\ell)$ holds if and only if these forms are nondegenerate and have signatures
+$$\operatorname{signature}(Q_\ell^q)=\sum_{p=0}^q(-1)^{q-p}\left(\dim A^p-\dim A^{p-1}\right),$$
+where $A^{-1}=0$. This formula for the signature depends only on the dimensions of the graded pieces, so to determine what $\mathrm{signature}(Q^q_\ell)$ should be, we calculate those first. To do this, we use the Hilbert series
+$$H(A^*,t)=\sum_{p=0}^d\dim_\R(A^p)t^p.$$
+
+\begin{lemma}\label{lem:tensor-hilbert}
+    For $A^*=\R[x,y]/(x^{d_1+1},y^{d_2+1})$ with $0< d_1\leq d_2$, writing $h_p=\dim_\R A^p$, we have
+    $$h_p=\begin{cases}p+1,&0\leq p\leq d_1,\\d_1+1,&d_1\leq p\leq d_2,\\d-p+1,&d_2\leq p\leq d.\end{cases}$$
+    In particular, $h_q=\min(q,d_1)+1$ for $0\leq q\leq d/2$.
+\end{lemma}
+
+\begin{proof}
+    The monomials $x^iy^j$ with $0\leq i\leq d_1$ and $0\leq j\leq d_2$ form a basis of $A^*$. Since $x^iy^j$ has degree $i+j$, the tensor-product grading gives
+    $$H(A^*,t)=\sum_{i=0}^{d_1}\sum_{j=0}^{d_2}t^{i+j}=(1+t+\cdots+t^{d_1})(1+t+\cdots+t^{d_2}).$$
+
+    In degree $p$, the basis consists of the monomials $x^iy^{p-i}$ for which $0\leq i\leq d_1$ and $0\leq p-i\leq d_2$. Equivalently,
+    $$\max(0,p-d_2)\leq i\leq\min(p,d_1).$$
+    For $0\leq p\leq d_1$, this gives $p+1$ monomials. For $d_1\leq p\leq d_2$, it gives $d_1+1$ monomials. Finally, for $d_2\leq p\leq d$, it gives $d_1-(p-d_2)+1=d-p+1$ monomials.
+
+    Since $d_1\leq d/2\leq d_2$, the formula for $h_q$ in the lower half of the grading follows from the first two cases. \qed
+\end{proof}
+
+\begin{observation} % is this best as an observation or just on its own outside an environment?
+    The dimensions of the graded components of $A^*$ increase by one until degree $d_1$, remain constant through degree $d_2$, and then decrease by one. This is pictured as follows.
+
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.62cm,font=\small]
+    \draw[->] (-0.25,0)--(6.8,0) node[right] {$p$};
+    \draw[->] (0,-0.2)--(0,4.25) node[above] {$h_p$};
+    \draw[thick] (0,1)--(2,3)--(4,3)--(6,1);
+    \foreach \x/\y in {0/1,2/3,4/3,6/1} \fill (\x,\y) circle (2pt);
+    \draw[dashed,gray] (0,3)--(2,3) (2,0)--(2,3) (4,0)--(4,3) (6,0)--(6,1);
+    \node[left] at (0,1) {$1$};
+    \node[left] at (0,3) {$d_1+1$};
+    \node[below] at (0,0) {$0$};
+    \node[below] at (2,0) {$d_1$};
+    \node[below] at (4,0) {$d_2$};
+    \node[below] at (6,0) {$d$};
+\end{tikzpicture}
+\end{center}
+
+We note that if $d_1=d_2$, the constant portion has length zero.
+\end{observation}
+
+
+\begin{observation}\label{obs:tensor-primitive-dimensions} % is this really an observation? maybe a lemma? Too weak to be a lemma? lemma lemma lemma lemma lemma lemur lemma lemma
+    Assuming $HL(\ell)$, Corollary \ref{cor:dim-primitive} gives
+    $$\dim P_\ell^q=h_q-h_{q-1}=\begin{cases}1,&0\leq q\leq d_1,\\0,&d_1<q\leq d/2.\end{cases}$$
+    Hence every nonzero primitive subspace is one-dimensional, and there are no new primitive classes after degree $d_1$.
+\end{observation}
+
+We have not yet proved $HL(\ell)$. Once we do, checking $HR(\ell)$ will amount to checking the sign of a form on each of these one-dimensional spaces.
+
+\subsection{A determinant criterion}
+\label{subsec:tensor-determinants}
+
+For $0\leq q\leq d_1$, the signature required by Proposition \ref{prop:HR-signature} is
+$$s_q=\sum_{p=0}^q(-1)^{q-p}=\begin{cases}1,&q\text{ even},\\0,&q\text{ odd}.\end{cases}$$
+Let $n_+$ and $n_-$ denote the numbers of positive and negative eigenvalues of a nondegenerate form with this signature. Since $\dim A^q=q+1$, we have
+$$n_++n_-=q+1,\qquad n_+-n_-=s_q.$$
+Thus
+$$n_- =\frac{q+1-s_q}{2}=\left\lfloor\frac{q+1}{2}\right\rfloor.$$
+The determinant has sign $(-1)^{n_-}$. If $q=2m$, then $n_-=m$; if $q=2m+1$, then $n_-=m+1$. In either case, $n_-$ has the same parity as $q(q+1)/2$. Therefore, $HR(\ell)$ requires
+$$(-1)^{q(q+1)/2}\det Q_\ell^q>0,$$
+where $\det Q_\ell^q$ refers to the determinant of the Gram matrix with respect to a chosen basis. Note that its sign is independent of the choice of basis, since changing basis multiplies the determinant by a positive square. This characterization is important enough to be written as a lemma.
+
+%In general, the sign of a determinant does not determine the signature of a symmetric form. In our case, the one-dimensional primitive spaces allow us to recover the signs one degree at a time.
+
+\begin{lemma}\label{lem:tensor-determinant-criterion}
+    For the algebra $A^*$ above and $\ell\in A^1$, the following are equivalent:
+    \begin{enumerate}
+        \item $A^*$ satisfies $HL(\ell)$ and $HR(\ell)$;
+        \item $(-1)^{q(q+1)/2}\det Q_\ell^q>0$ for every $0\leq q\leq d_1$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    The implication $(1)\Rightarrow(2)$ is the signature calculation above. Conversely, assume (2).
+
+    We first prove $HL(\ell)$. For $0\leq q\leq d_1$, the determinant is nonzero, so $Q_\ell^q$ is nondegenerate. The degreewise argument in Lemma \ref{lem:HL-iff-nondeg-stmt} then shows that $L_\ell^q$ is an isomorphism.
+
+    It remains to show the case of $d_1<q\leq d/2$. In degree $d_1$, the isomorphism just established is
+    $$L_\ell^{d_1}=\ell^{d_2-d_1}:A^{d_1}\longrightarrow A^{d_2}.$$
+    It factors as
+    $$A^{d_1}\xrightarrow{\ell}A^{d_1+1}\xrightarrow{\ell}\cdots\xrightarrow{\ell}A^{d_2}.$$
+    Every space in this sequence has dimension $d_1+1$. The first map is injective because the composite is injective, and hence is an isomorphism. Removing it, the remaining composite is again an isomorphism. Repeating the argument shows that every map in the sequence is an isomorphism. Thus, $L_\ell^q$ is just the composition of maps in the above sequence, so it is also an isomorphism. This proves $HL(\ell)$.
+
+    Now, we prove $HR(\ell)$. By Observation \ref{obs:tensor-primitive-dimensions}, each $P_\ell^q$ for $0\leq q\leq d_1$ is one-dimensional. In degree zero, $P_\ell^0=A^0$ and $\det Q_\ell^0>0$, so $Q_\ell^0$ is positive definite on $P_\ell^0$.
+
+    Let $1\leq q\leq d_1$. By Proposition \ref{prop:lefschetz-decomp} and Lemma \ref{prop:lefschetz-orthogonal},
+    $$A^q=P_\ell^q\oplus\ell A^{q-1}$$
+    is an orthogonal decomposition for $Q_\ell^q$. For $a,b\in A^{q-1}$, observe that
+    $$Q_\ell^q(\ell a,\ell b)=-Q_\ell^{q-1}(a,b).$$
+    Choose $0\neq z\in P_\ell^q$ and a basis $a_1,\dots,a_q$ of $A^{q-1}$. Since multiplication by $\ell$ is injective on $A^{q-1}$, the vectors $z,\ell a_1,\dots,\ell a_q$ form a basis of $A^q$. In these bases, orthogonality gives
+    $$\det Q_\ell^q=Q_\ell^q(z,z)(-1)^q\det Q_\ell^{q-1}.$$
+    Therefore,
+    $$Q_\ell^q(z,z)=\frac{(-1)^{q(q+1)/2}\det Q_\ell^q}{(-1)^{(q-1)q/2}\det Q_\ell^{q-1}}>0,$$
+    since $q(q+1)/2-(q-1)q/2=q$. Thus the form is positive definite on $P_\ell^q$.
+
+    Finally, $P_\ell^q=0$ for $d_1<q\leq d/2$, so there is nothing more to check in these degrees. Hence $HR(\ell)$ holds. \qed
+\end{proof}
+
+
+
+\subsection{Binomial coefficients and lattice paths} % subsection start here or after the given criterion?
+\label{subsec:tensor-lgv}
+We return to the specific case of $\ell=x+y$. By the Lemma \ref{lem:tensor-determinant-criterion}, it is enough to calculate the signs of the determinants for $0\leq q\leq d_1$.
+
+% should this be a remark?
+Fix $0\leq q\leq d_1$. A basis of $A^q$ is
+$$e_i=x^iy^{q-i},\qquad 0\leq i\leq q.$$
+Observe that $Q_\ell^q(e_i,e_j)$,is the coefficient of $x^{d_1}y^{d_2}$ in $(x+y)^{d-2q}e_ie_j$. Since the coefficient of $x^{d_1}y^{d_2}$ in $(x+y)^{d-2q}e_ie_j$ is equal to the coefficient of $x^{d_1-i-j}y^{d_2-2q+i+j}$ in $(x+y)^{d-2q}$, we have by the binomial theorem that
+\begin{align*}
+    Q_\ell^q(e_i,e_j)
+    &=(-1)^q\Vol\bigl((x+y)^{d-2q}x^{i+j}y^{2q-i-j}\bigr)\\
+    &=(-1)^q\binom{d_1+d_2-2q}{d_1-i-j}.
+\end{align*}
+Note that we take $\binom{N}{r}=0$ when $r<0$ or $r>N$.
+
+Set
+$$M_q=\left[\binom{d_1+d_2-2q}{d_1-i-j}\right]_{0\leq i,j\leq q}.$$
+The Gram matrix of $Q_\ell^q$ is $(-1)^qM_q$. It has $q+1$ rows, so
+$$\det Q_\ell^q=(-1)^{q(q+1)}\det M_q=\det M_q.$$
+Thus, we must show that
+$$(-1)^{q(q+1)/2}\det M_q>0.$$
+
+% potential subsection start point
+
+Recall that $\binom{N}{r}$ counts lattice paths with $r$ east steps and $N-r$ north steps, since you may choose which $r$ of the $N$ steps go east. We will build a graph-theoretic interpretation of the matrix $M_q$ based on this idea, and use that interpretation to show $M_q$ has the desired property.
+
+\begin{definition}\label{def:tensor-path-matrix}
+    A \emph{directed graph} is a graph with a direction assigned to each edge. It is \emph{acyclic} if it has no directed cycle. Let $\Gamma$ be a finite directed acyclic graph, and give each edge $e$ a weight $w(e)\in\R$.
+
+    A directed path is a path that follows the directions of its edges. If $\gamma=e_1\cdots e_m$ is such a path, we define its weight to be
+    $$w(\gamma)=w(e_1)\cdots w(e_m).$$
+    A path of length zero has weight $1$.
+
+    Choose distinct starting vertices $P_0,\dots,P_{n-1}\in V(\Gamma)$ and ending vertices $T_0,\dots,T_{n-1} \in V(\Gamma)$. The \emph{path matrix} is the matrix $M$ with entries
+    $$M_{ij}=\sum_{\gamma:P_i\longrightarrow T_j}w(\gamma).$$
+    A starting vertex is allowed to be an ending vertex.
+\end{definition}
+
+By the definition of a determinant,
+$$\det M=\sum_\sigma\operatorname{sgn}(\sigma)\prod_{i=0}^{n-1}\left(\sum_{\gamma_i:P_i\to T_{\sigma(i)}}w(\gamma_i)\right).$$
+Expanding a product on the right amounts to choosing one path from each $P_i$ to $T_{\sigma(i)}$ and multiplying their weights. This leads to the following terminology.
+
+\begin{definition}
+    A \emph{path system} is a permutation $\sigma$ of $\{0,\dots,n-1\}$ together with paths $\gamma_i:P_i\longrightarrow T_{\sigma(i)}$, denoted $(\sigma, \vec \gamma)$. Its weight is $w(\vec \gamma)=\prod_iw(\gamma_i)$, and its sign is $\operatorname{sgn}(\sigma)$. It is \emph{nonintersecting} if no two paths share a vertex, including their endpoints.
+\end{definition}
+
+Thus $\det M$ is the signed sum of the weights of all path systems. The next theorem says that only the nonintersecting path systems contribute to this sum.
+
+\begin{theorem}[Lindstr\"om--Gessel--Viennot]\label{thm:tensor-lgv}
+    With the notation above,
+    $$\det M=\sum_{(\sigma,\vec\gamma)\text{ nonintersecting}}\operatorname{sgn}(\sigma)w(\vec \gamma).$$
+\end{theorem}
+
+\begin{proof}
+    We define a sign-reversing involution $\varphi$ on the intersecting path systems. Let $(\sigma,\vec \gamma )$ be an intersecting path system. Let $i$ be the lowest index such that $\gamma_{i} \in \vec \gamma$ intersects with some other path in $\vec \gamma$. Let $v$ be the first vertex along the directed path $\gamma_{i}$ that is contained in another path in $\vec\gamma$, and let $j$ be the lowest index greater than $i$ with $v $ also contained in $ \gamma_{j}$.
+    
+    Write 
+    $$\gamma_i=\alpha_i\beta_i,\qquad\gamma_j=\alpha_j\beta_j,$$
+    where $\alpha_i,\alpha_j$ end at $v$ and $\beta_i,\beta_j$ start at $v$. Define the directed paths $\tilde{\gamma_i}, \tilde{\gamma_j}$ by 
+    $$\tilde{\gamma_i}=\alpha_i\beta_j,\qquad\tilde\gamma_j=\alpha_j\beta_i.$$
+    We set the permutation $\tau \in S_n$ to be $ \tau = \sigma\circ(i\ j)$. We set $\varphi(\sigma,\vec\gamma) $ to be the intersecting path system with permutation $\tau$ and with path sequence given by swapping $\gamma_i$ and $\gamma_j$ with $\tilde \gamma_i$ and $\tilde \gamma_j$ respectively. All other paths remain unchanged. An example is illustrated below.
+
+
+    \begin{center}
+    \begin{tikzpicture}[x=0.85cm,y=0.8cm,font=\small]
+        \begin{scope}
+            \draw[thick,blue!70!black,->] (0,1)--(1.5,0)--(3,1);
+            \draw[thick,orange!85!black,dashed,->] (0,-1)--(1.5,0)--(3,-1);
+            \fill (1.5,0) circle (2pt) node[above] {$v$};
+            \node[left] at (0,1) {$P_i$}; \node[left] at (0,-1) {$P_j$};
+            \node[right] at (3,1) {$T_{\sigma(i)}$}; \node[right] at (3,-1) {$T_{\sigma(j)}$};
+            \node at (1.5,-1.6) {before};
+        \end{scope}
+        \node at (5,0) {$\longrightarrow$};
+        \begin{scope}[xshift=6cm]
+            \draw[thick,blue!70!black,->] (0,1)--(1.5,0)--(3,-1);
+            \draw[thick,orange!85!black,dashed,->] (0,-1)--(1.5,0)--(3,1);
+            \fill (1.5,0) circle (2pt) node[above] {$v$};
+            \node[left] at (0,1) {$P_i$}; \node[left] at (0,-1) {$P_j$};
+            \node[right] at (3,1) {$T_{\sigma(i)}$}; \node[right] at (3,-1) {$T_{\sigma(j)}$};
+            \node at (1.5,-1.6) {after};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+    
+    Observe that $\varphi$ changes nothing before $v$, and the same indexed paths still pass through $v$, Thus $v$ is still the earliest shared vertex, and $i,j$ are still the two smallest indices through it. It follows that $\varphi$ is an involution.
+
+    The same edges occur with the same multiplicities, so the weight of the path system is unchanged. Its endpoint permutation changes from $\sigma$ to $\sigma\circ(i\ j)$, which has the opposite sign. Thus, $\operatorname{sgn}(\sigma) w(\vec \gamma) = -\operatorname{sgn}(\tau) w(\varphi(\vec \gamma))$. Thus, since $\gamma$ is an involution, the intersecting path systems in the sum cancel each other out. The result follows. \qed 
+\end{proof}
+
+
+
+\subsection{The lattice-path calculation}
+\label{subsec:tensor-path-application}
+% This subsection could be written better
+
+% recall the lattice path characterization from earlier
+Recall that the $(i,j)$ entry of the matrix $M_q$ is
+$$\binom{d_1+d_2-2q}{d_1-i-j},$$
+In order to apply Theorem \ref{thm:tensor-lgv} to show $\det M$ has sign $(-1)^{q(q+1)/2}$, it is enough to find a directed graph $\Gamma$ with $P_0,\dots,P_{n-1}$, $T_0,\dots , T_{n-1}$ chosen such that the path matrix $M$ is equal to $M_q$ and the signs of the nonintersecting path systems are all $(-1)^{q(q+1)/2}$.
+
+Recall that $\binom{N}{r}$ counts $\Z$-lattice paths with $r$ east steps and $N-r$ north steps, since you may choose which $r$ of the $N$ steps go east. Thus, to match $M_q$, we wish to choose starting and ending vertices in a $\Z$-lattice such that $T_j$ is $d_1-i-j$ steps east and $d_2-2q+i+j$ steps north of $P_i$. Every path should have the same total length $N=d_1+d_2-2q$. If we set
+
+$$P_i=(i-d_1,q-i),\qquad T_j=(-j,d_2-q+j),\qquad 0\leq i,j\leq q.$$
+Then
+$$T_j-P_i=(d_1-i-j,\ d_2-2q+i+j),$$
+as required.
+
+Let $\Gamma$ be the $\Z$-lattice graph in the rectangle $[-d_1,0]\times[0,d_2]$, with horizontal edges directed east and vertical edges directed north. Give every edge weight $1$. This is a finite acyclic graph, since the sum of the coordinates increases along each edge. All the indicated vertices lie in the rectangle, and every north-and-east path between them stays in the rectangle.
+
+A path from $P_i$ to $T_j$ is determined by choosing its $d_1-i-j$ east steps among its $N$ steps. Hence
+$$\#\{\gamma:P_i\to T_j\}=\binom{d_1+d_2-2q}{d_1-i-j}=(M_q)_{ij}.$$
+If either coordinate difference is negative, no such path exists, and the binomial coefficient is zero. Thus $M_q$ is the path matrix of $\Gamma$ for these starting and ending vertices.
+
+For example, with $d_1=3$, $d_2=5$, and $q=2$, the following is a nonintersecting path system on the given lattice.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+    \draw[step=1,gray!30,very thin] (-3,0) grid (0,5);
+    \draw[dashed,gray] (-3,2)--(-1,0);
+    \draw[dashed,gray] (-2,5)--(0,3);
+    \draw[very thick,blue!70!black,->] (-3,2)--(-2,2)--(-2,5);
+    \draw[very thick,orange!85!black,->] (-2,1)--(-1,1)--(-1,4);
+    \draw[very thick,teal!70!black,->] (-1,0)--(0,0)--(0,3);
+    \foreach \x/\y/\lab in {-3/2/P_0,-2/1/P_1,-1/0/P_2} {
+        \fill (\x,\y) circle (2pt) node[below left] {$\lab$};
+    }
+    \foreach \x/\y/\lab in {-2/5/T_2,-1/4/T_1,0/3/T_0} {
+        \fill (\x,\y) circle (2pt) node[above right] {$\lab$};
+    }
+\end{tikzpicture}
+\end{center}
+To use Theorem \ref{thm:tensor-lgv}, we must determine which endpoint permutations can occur in a nonintersecting path system.
+
+% this lemma is entirely GPT generated. I'm personally fine with going off of vibes for this lemma, but an actual proof is probably pedagogically better. 
+\begin{lemma}\label{lem:tensor-path-systems}
+    Let $\Gamma$ be as above. Every nonintersecting path system has endpoint permutation $\sigma(i)=q-i$.
+\end{lemma}
+Note that in the proof, $x,y$ refer to the $x$-coordinate and $y$-coordinate, rather than referring to elements of $A^*$.
+\begin{proof} 
+    All starting vertices lie on the line $x+y=q-d_1$, and all ending vertices lie on $x+y=d_2-q$. After $t$ steps, each path therefore has a vertex on the line $x+y=q-d_1+t$. Write $X_i(t)$ for the horizontal coordinate of path $i$ at this time.
+
+    Suppose $i<j$. Initially,
+    $$X_i(0)=i-d_1<j-d_1=X_j(0).$$
+    At each step, each horizontal coordinate increases by either zero or one. Thus their order cannot reverse without the two coordinates becoming equal at an integer time. At that time the paths would have the same horizontal coordinate and the same coordinate sum, so they would meet at a vertex. This is impossible in a nonintersecting path system. Consequently,
+    $$X_i(N)<X_j(N),\qquad\text{so}\qquad-\sigma(i)<-\sigma(j).$$
+    Hence $\sigma$ is decreasing, and the only possibility is $\sigma(i)=q-i$. \qed
+\end{proof}
+
+
+We may now finish the proof that $A^*$ satisfies $HL(\ell)$ and $HR(\ell)$.
+\begin{proof}[Proof of Proposition \ref{prop:two-truncated-kahler}]
+    By Lemma \ref{lem:tensor-path-systems}, every nonintersecting path system has the reversing permutation of $q+1$ objects. This permutation has $\binom{q+1}{2}$ inversions, so its sign is $(-1)^{q(q+1)/2}$. Since every edge has weight $1$, Theorem \ref{thm:tensor-lgv} gives
+    $$(-1)^{q(q+1)/2}\det M_q=\#\{\text{nonintersecting path systems}\}.$$
+    The right side is positive by the existence part of the lemma. Since $\det Q_\ell^q=\det M_q$, we obtain
+    $$(-1)^{q(q+1)/2}\det Q_\ell^q>0$$
+    for every $0\leq q\leq d_1$. Applying Lemma \ref{lem:tensor-determinant-criterion}, we conclude that $A^*$ satisfies both $HL(\ell)$ and $HR(\ell)$. \qed
+\end{proof} 
+
+\begin{corollary}\label{cor:two-truncated-char-zero}
+    Over any field $K$ of characteristic zero, $K[x,y]/(x^{d_1+1},y^{d_2+1})$ satisfies $HL(x+y)$.
+\end{corollary}
+
+\begin{proof}
+    The matrices $M_q$ have integer entries, and the calculation above shows that their determinants are nonzero integers. These remain nonzero in $K$. Thus the forms are nondegenerate through degree $d_1$. The argument with the constant-dimensional graded pieces in Lemma \ref{lem:tensor-determinant-criterion} then gives HL in every required degree. \qed
+\end{proof}
+
+\subsection{The tensor-product theorem}
+\label{subsec:tensor-general}
+
+
+Let $A_1^*$ and $A_2^*$ be PDAs of dimensions $d_1$ and $d_2$, respectively, with volume maps
+$$\Vol_1:A_1^{d_1}\longrightarrow\R,\qquad\Vol_2:A_2^{d_2}\longrightarrow\R.$$
+By Lemma \ref{lem:tensor-PDA}, $A^*=A_1^*\otimes_\R A_2^*$ is a PDA of dimension $d=d_1+d_2$, with volume map
+$$\Vol:A^d=A_1^{d_1}\otimes_\R A_2^{d_2}\longrightarrow\R,\qquad\Vol(a_1\otimes a_2)=\Vol_1(a_1)\Vol_2(a_2).$$
+
+\begin{theorem}\label{thm:tensor-kahler}
+Let $\ell_1\in A_1^1$ and $\ell_2\in A_2^1$, and set
+$$\ell=\ell_1\otimes1+1\otimes\ell_2.$$
+\begin{enumerate}
+\item If $A_1^*$ satisfies $HL(\ell_1)$ and $A_2^*$ satisfies $HL(\ell_2)$, then $A^*$ satisfies $HL(\ell)$.
+\item If $A_1^*$ satisfies $HR(\ell_1)$ and $A_2^*$ satisfies $HR(\ell_2)$, then $A^*$ satisfies $HR(\ell)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Suppose $A_1^*$ and $A_2^*$ satisfy HL. By choosing orthogonal bases of their primitive subspaces, Proposition \ref{prop:string-basis} gives the string decompositions
+\begin{align*}
+A_1^*&\cong\bigoplus_{0\leq i\leq d_1/2}\left(\R[x]/(x^{d_1-2i+1})\right)^{\oplus m_i}(-i),\\
+A_2^*&\cong\bigoplus_{0\leq j\leq d_2/2}\left(\R[x]/(x^{d_2-2j+1})\right)^{\oplus n_j}(-j),
+\end{align*}
+where $m_i=\dim P_{\ell_1}^i$ and $n_j=\dim P_{\ell_2}^j$. Here $x$ acts as $\ell_1$ in the first decomposition and as $\ell_2$ in the second. These are decompositions of graded modules, not of algebras.
+
+Recall from Remark \ref{rem:string-decomp} that, for a single factor of dimension $d$, each summand comes from a string
+$$x_{i,k},\ \ell x_{i,k},\ \dots,\ \ell^{d-2i}x_{i,k}.$$
+Its primitive self-pairing is nonzero:
+$$Q_\ell^i(x_{i,k},x_{i,k})\neq0.$$
+By replacing the pairing on this string by its negative if necessary, we may make this self-pairing positive. This changes only an auxiliary pairing on the string, not the prescribed volume map on the algebra; it does not affect HL.
+
+Tensoring the decompositions gives
+$$A_1^*\otimes_\R A_2^*\cong\bigoplus_{i,j}\left(\R[x]/(x^{d_1-2i+1})\otimes_\R\R[x]/(x^{d_2-2j+1})\right)^{\oplus m_i n_j}(-i-j).$$
+Each summand, after shifting its starting degree to zero and normalizing its top-degree pairing, is the two-truncated-polynomial example. Thus Proposition \ref{prop:two-truncated-kahler} gives HL on each summand. The shift is compatible with the ambient Lefschetz maps, since
+$$d-2q=(d_1-2i+d_2-2j)-2(q-i-j).$$
+Summands starting above degree $q$ contribute zero in degrees $q$ and $d-q$. Taking the direct sum gives $HL(\ell)$. This still holds with the original pairings, since the Lefschetz maps have not changed.
+
+(2) Now suppose both factors satisfy HR. The primitive self-pairings are already positive, so no sign changes are needed. We have shifted degrees, however, so let us check the sign of $Q_\ell$.
+
+Choose primitive basis vectors $x_{i_1,k_1}\in P_{\ell_1}^{i_1}$ and $x_{i_2,k_2}\in P_{\ell_2}^{i_2}$, and suppress $k_1,k_2$ in the following calculation. Expanding the power of $\ell$, only the term of bidegree $(d_1,d_2)$ contributes to the volume. Hence
+\begin{align*}
+&Q_\ell^{i_1+i_2}(x_{i_1}\otimes x_{i_2},x_{i_1}\otimes x_{i_2})\\
+&\quad=(-1)^{i_1+i_2}\Vol\left((\ell_1\otimes1+1\otimes\ell_2)^{d_1+d_2-2i_1-2i_2}(x_{i_1}^2\otimes x_{i_2}^2)\right)\\
+&\quad=\binom{d_1+d_2-2i_1-2i_2}{d_1-2i_1}(-1)^{i_1}\Vol_1(\ell_1^{d_1-2i_1}x_{i_1}^2)(-1)^{i_2}\Vol_2(\ell_2^{d_2-2i_2}x_{i_2}^2)\\
+&\quad=\binom{d_1+d_2-2i_1-2i_2}{d_1-2i_1}Q_{\ell_1}^{i_1}(x_{i_1},x_{i_1})Q_{\ell_2}^{i_2}(x_{i_2},x_{i_2})>0.
+\end{align*}
+More generally, in every degree at or below the middle, the same expansion on monomials identifies the form in degree $i_1+i_2+q$ of this summand with
+$$Q_{\ell_1}^{i_1}(x_{i_1},x_{i_1})Q_{\ell_2}^{i_2}(x_{i_2},x_{i_2})\,Q_{x\otimes1+1\otimes x}^{q}$$
+on the unshifted two-variable model with volume $1$ on its top monomial. Indeed, the sign from the degree shift cancels the signs $(-1)^{i_1}$ and $(-1)^{i_2}$ in the two volume pairings, just as above. The primitive subspaces also correspond, since
+$$d-2(i_1+i_2+q)+1=(d_1-2i_1+d_2-2i_2)-2q+1.$$
+Thus Proposition \ref{prop:two-truncated-kahler} gives positive definiteness on the primitive subspace of each summand.
+
+Distinct strings are orthogonal for the volume pairing. For different starting degrees this follows from primitivity, and for equal starting degrees it follows from the orthogonal primitive bases. The product volume therefore makes the tensor summands orthogonal. Since $\ell$ preserves each summand, their primitive subspaces form an orthogonal direct sum. Hence $A^*$ satisfies $HR(\ell)$. \qed
+\end{proof}
+
+\begin{remark}
+Part (1) also holds over any field $k$ of characteristic zero. Use the same string decompositions and apply Corollary \ref{cor:two-truncated-char-zero} to each tensor summand; no choice of signs is needed to prove HL.
+\end{remark}

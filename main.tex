@@ -4,7 +4,7 @@
 %% Compile with pdfLaTeX, twice (Overleaf does this for you).
 %%
 
-\documentclass[11pt,letterpaper,oneside]{mathnotes}
+\documentclass[12pt,letterpaper,oneside,parskip]{mathnotes}
 
 %% ---------------------------------------------------------------------------
 %% Class options you might want instead of the ones above
@@ -27,11 +27,24 @@
 %% ---------------------------------------------------------------------------
 %% Your own macros
 %% ---------------------------------------------------------------------------
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\N}{\mathbb{N}}
-\newcommand{\Q}{\mathbb{Q}}
-\newcommand{\eps}{\varepsilon}
-\DeclareMathOperator{\diam}{diam}
+
+\renewcommand{\a}{\mathfrak{a}}
+\renewcommand{\b}{\mathfrak{b}}
+\renewcommand{\H}{\mathbb{H}}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{tkz-graph}
+\usepackage{mathtools}
+\usepackage{tikz-cd}
+\usepackage{relsize}
+\usepackage{tikz}
+\usepackage{comment}
+\usepackage{jmacro} % macros
+
+\usetikzlibrary{calc}
 
 %% A new environment of your own, on the same shared counter:
 %%   \newmnthm{principle}{Principle}{mnResult}
@@ -50,6 +63,9 @@
 \institution{Course taught by Eric Katz}
 \date{\today}
 
+%% One file per chapter.  \include starts each on a new page and lets you
+%% use \includeonly below to recompile just the chapter you are editing.
+\includeonly{chapters/ch-02}
 \begin{document}
 
 \frontmatter
@@ -58,10 +74,8 @@
 
 \mainmatter
 
-%% One file per chapter.  \include starts each on a new page and lets you
-%% use \includeonly below to recompile just the chapter you are editing.
-% \includeonly{chapters/02-completeness}
-
 \include{chapters/ch-01}
+
+\include{chapters/ch-02}
 
 \end{document}

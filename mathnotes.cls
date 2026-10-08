@@ -22,6 +22,8 @@
 %%   parskip              blank line between paragraphs instead of indenting
 %%   mathscr              load a calligraphic \mathscr alphabet
 %%   italic               italic bodies for theorem/lemma/proposition/...
+%%   runinhead            body runs on from the name instead of starting on a
+%%                        new line                      (default: breakhead)
 %%   hidelinks            black links, for printing
 %%
 %% Version 1.0, 2026/09/14.  Public domain / CC0 -- do what you like with it.
@@ -60,8 +62,10 @@
 \DeclareOption{10pt}{\def\mn@ptsize{10pt}}
 \DeclareOption{11pt}{\def\mn@ptsize{11pt}}
 \DeclareOption{12pt}{\def\mn@ptsize{12pt}}
-% `italic' is handled by mathnotes-envs; pass it straight through.
+% These belong to mathnotes-envs; pass them straight through.
 \DeclareOption{italic}{\PassOptionsToPackage{italic}{mathnotes-envs}}
+\DeclareOption{runinhead}{\PassOptionsToPackage{runinhead}{mathnotes-envs}}
+\DeclareOption{breakhead}{\PassOptionsToPackage{breakhead}{mathnotes-envs}}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{book}}
 \ProcessOptions\relax
 
