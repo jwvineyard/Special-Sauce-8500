@@ -190,11 +190,12 @@
 \DeclareMathOperator{\coker}{coker}
 \DeclareMathOperator{\im}{im}
 \DeclareMathOperator{\ann}{ann}
+\DeclareMathOperator{\Ann}{Ann}
 \DeclareMathOperator{\nil}{nil}
 \DeclareMathOperator{\rad}{rad}
 
 \DeclareMathOperator{\id}{id}
-
+\DeclareMathOperator{\gr}{gr}
 
 % ============================================================
 % Commutative algebra / algebraic geometry operators
@@ -203,6 +204,7 @@
 \DeclareMathOperator{\Spec}{Spec}
 \DeclareMathOperator{\Proj}{Proj}
 \DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\Ass}{Ass}
 \DeclareMathOperator{\Frac}{Frac}
 \DeclareMathOperator{\Pic}{Pic}
@@ -211,17 +213,19 @@
 \DeclareMathOperator{\height}{ht}
 \DeclareMathOperator{\depth}{depth}
 \DeclareMathOperator{\length}{length}
-\DeclareMathOperator{\projdim}{pd}
+\DeclareMathOperator{\projdim}{pdim}
 \DeclareMathOperator{\injdim}{idim}
 
-
+% Simplicial stuff:
+\DeclareMathOperator{\lk}{lk}
+\DeclareMathOperator{\st}{st}
 % ============================================================
 % Linear algebra / representation theory operators
 % ============================================================
 
 \DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator{\sgn}{sgn}
-\DeclareMathOperator{\Rank}{Rank}
+\DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\Sym}{Sym}
 \DeclareMathOperator{\Span}{span}
@@ -234,6 +238,8 @@
 \DeclareMathOperator{\Vol}{Vol}
 \DeclareMathOperator{\Res}{Res}
 \DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Conv}{Conv}
+\DeclareMathOperator{\Poly}{Poly}
 \DeclareMathOperator{\diam}{diam}
 \DeclareMathOperator{\ord}{ord}
 
@@ -250,7 +256,7 @@
 \DeclareMathOperator{\Mor}{Mor}
 
 \newcommand{\op}{\mathrm{op}}
-
+\newcommand{\cmod}{\text{-mod}}
 
 % ============================================================
 % Projective spaces
@@ -360,7 +366,7 @@
 % Topological notation
 % ============================================================
 
-\newcommand{\interior}[1]{#1^{\circ}}
+\newcommand{\interior}[1]{\mathring{#1}}
 % \newcommand{\closure}[1]{\overline{#1}} already defined?
 
 
@@ -369,6 +375,7 @@
 % ============================================================
 
 \newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\ul}[1]{\underline{#1}}
 
 \newcommand{\eps}{\varepsilon}
 \newcommand{\del}{\partial}

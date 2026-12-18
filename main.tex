@@ -43,6 +43,8 @@
 \usepackage{tikz}
 \usepackage{comment}
 \usepackage{jmacro} % macros
+\usepackage{quiver}
+\usepackage{cleveref}
 
 \usetikzlibrary{calc}
 
@@ -65,7 +67,11 @@
 
 %% One file per chapter.  \include starts each on a new page and lets you
 %% use \includeonly below to recompile just the chapter you are editing.
-\includeonly{chapters/ch-02}
+
+\DeclareMathOperator{\HF}{HF}
+%\providecommand{\sbinom}[2]{\left(\!\!\binom{#1}{#2}\!\!\right)}
+
+\includeonly{chapters/ch-04}
 \begin{document}
 
 \frontmatter
@@ -77,5 +83,9 @@
 \include{chapters/ch-01}
 
 \include{chapters/ch-02}
+
+\include{chapters/ch-03}
+
+\include{chapters/ch-04}
 
 \end{document}

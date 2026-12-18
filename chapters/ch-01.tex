@@ -670,205 +670,6 @@ This restriction is nondegenerate, so all its eigenvalues are positive. Thus, $H
 \section{Tensors and the K\"ahler package}
 \label{sec:tensors-kahler}
 
-\begin{comment}
-    
-Throughout this section, we assume that $k=\R$. The goal of this section is to show that the tensor product of two algebras with the K\"ahler package gives another algebra with the K\"ahler package. Before we show it, it is helpful to have a simple example of an algebra with the K\"ahler package.
-
-\begin{example}[example name]
-    [give the explicit example of $k[x]/x^{d+1}$ having the kahler package, and reference ex:truncated. In particular, show directly that $\ell = x$ satisfies $HL(\ell)$ and directly calculate the primitive subspaces. Then verify $HR(\ell)$.]
-\end{example}
-
-Now, we may begin considering the tensor product.
-
-\begin{proposition} % TODO: fill in blanks and clean up wording.
-    The $k$-algebra $A^*=k[x]/x^{d_1+1} \otimes k[y]/y^{d_2+1}$ with the Poincare duality structure given in [reference \ref{lem:tensor-PDA}] and Lefschetz element $\ell= x\otimes 1 +1\otimes y$ satisfies $HL(\ell)$ and $HR(\ell)$.
-\end{proposition}
-
-\begin{remark}
-    We note that $A^*$ as above is isomorphic to the cohomology ring $H^*(\mathbb{CP}^{d_1} \times \mathbb{CP}^{d_2})$, which satisfies HL and HR with $\ell =x+ y$. The proof we give will be combinatorial.
-\end{remark}
-
-Outline: 
-By [result name (in the subsection "The Hodge Riemann Form")], $A^*$ satisfies $HL(\ell)$ if and only if $Q_\ell^q$ is nondegenerate for all $q\leq (d_1+d_2)/2$. 
-
-Recall the signature characterization of HR (prop $\ref{prop:HR-signature}$). We would like it if $Q_\ell^q$ was positive definite on all of $A$, but this need not be true [give brief explanation as to why]. So, what signatures can we expect $Q_\ell^q$ to have?
-
-Recall from Lemma \ref{lem:tensor-PDA} that the grading on a tensor product is given by $(A_1\otimes A_2)^q =\bigoplus_A_1^i\otimes A_2^j.$ Consequently, the monomials $x^iy^{q-i}$ with $0\leq i\leq d_1$ and $0\leq q-i \leq d_2$ form a basis of $A^q$
-
-Use the monomial basis to obtain the Hilbert function. [Here is some slop about the hilbert series. The tikz figure should be worked into the final result, as it gives a good visual of the dimension.
-
-Recall the Hilbert series $H(A^*,t)=\sum_{p=0}^d(\dim_k A^p)t^p$. Here it is a polynomial, and
-    $$H(A^*,t)=H(A_1^*,t)H(A_2^*,t)=(1+t+\dots+t^{d_1})(1+t+\dots+t^{d_2}).$$
-    Thus,
-    $$\dim_k A^p=\begin{cases}
-        p+1 &\text{if }0\leq p\leq d_1,\\
-        d_1+1 &\text{if }d_1\leq p\leq d_2,\\
-        d-p+1 &\text{if }d_2\leq p\leq d.
-    \end{cases}$$
-    Plotting these dimensions gives the following schematic graph: the coefficient of $t^p$ rises, stays constant, then falls.
-    \begin{center}
-    \begin{tikzpicture}[scale=0.85]
-        \draw[->] (-0.4,0)--(7,0) node[right] {$p$};
-        \draw[->] (0,0)--(0,3.5) node[above] {$\dim_k A^p$};
-        \draw[thick] (0,0.7)--(2,2.6)--(4.5,2.6)--(6.5,0.7);
-        \foreach \x/\y in {0/0.7,2/2.6,4.5/2.6,6.5/0.7} \fill (\x,\y) circle (2pt);
-        \node[left] at (0,0.7) {$1$};
-        \node[left] at (0,2.6) {$d_1+1$};
-        \node[below=3pt] at (0,0) {$0$};
-        \node[below] at (2,0) {$d_1$};
-        \node[below] at (4.5,0) {$d_2$};
-        \node[below] at (6.5,0) {$d$};
-    \end{tikzpicture}
-    \end{center}
-]
-
--In particular, for $q\leq d/2$, $$ \dim A^q=\min(q,d_1)+1. $$ 
-
-
-Throughout this section, we assume that $k=\R$. Our goal is to show
-that the tensor product of two algebras with the K\"ahler package
-again satisfies the K\"ahler package. Before considering tensor
-products, it is helpful to have a simple example.
-
-\begin{example}[A truncated polynomial algebra]
-    \label{ex:truncated-kahler}
-    Recall from Example \ref{ex:truncated} that
-    $$A^*=\R[x]/(x^{d+1})$$
-    is a Poincar\'e duality algebra of dimension $d$, with
-    $\Vol(x^d)=1$. We claim that $A^*$ satisfies both $HL(\ell)$
-    and $HR(\ell)$ for $\ell=x$.
-
-    First, observe that $A^q=\R x^q$ for $0\leq q\leq d$.
-    For every $q\leq d/2$, the Lefschetz map
-    $$L_\ell^q:A^q\longrightarrow A^{d-q}$$
-    sends $x^q$ to
-    $$\ell^{d-2q}x^q=x^{d-q}.$$
-    Since both spaces are one-dimensional, this is an
-    isomorphism. Thus $A^*$ satisfies $HL(\ell)$.
-
-    To verify $HR(\ell)$, we calculate the primitive subspaces.
-    Recall that
-    $$P_\ell^q =\ker\left( \ell^{d-2q+1}: A^q\longrightarrow A^{d-q+1} \right).$$
-    In degree zero, $\ell^{d+1}=x^{d+1}=0$, so
-    $P_\ell^0=A^0=\R$.
-
-    On the other hand, for $1\leq q\leq d/2$,
-    $$\ell^{d-2q+1}x^q=x^{d-q+1}\neq 0.$$
-    As $A^q$ is one-dimensional, we conclude that
-    $P_\ell^q=0$ for every $1\leq q\leq d/2$.
-
-    Thus, we only need to check that $Q_\ell^0$ is
-    positive definite on $P_\ell^0$. But
-    $$Q_\ell^0(1,1) =\Vol(\ell^d) =\Vol(x^d)=1>0.$$
-    Hence $A^*$ also satisfies $HR(\ell)$.
-\end{example}
-
-
-We now consider the tensor product of two truncated polynomial algebras. By Lemma \ref{lem:tensor-PDA}, their tensor product satisfies Poincar\'e duality. The question is whether it also satisfies Hard Lefschetz and Hodge--Riemann.
-
-\begin{proposition}
-    \label{prop:tensor-truncated-kahler}
-    Let
-    $$A^*= \R[x]/(x^{d_1+1}) \otimes_\R \R[y]/(y^{d_2+1}),$$
-    with the Poincar\'e duality structure given by Lemma \ref{lem:tensor-PDA}. Then $A^*$ satisfies $HL(\ell)$ and $HR(\ell)$ for
-    $$\ell=x\otimes 1+1\otimes y.$$
-\end{proposition}
-
-\begin{remark}
-    We note that $A^*$ is isomorphic, after dividing cohomological degrees by two, to $H^*(\mathbb{CP}^{d_1}\times\mathbb{CP}^{d_2};\R)$. Thus, the proposition also follows from the classical Hard Lefschetz theorem and Hodge--Riemann relations. The proof we give will be combinatorial.
-\end{remark}
-
-\noindent
-For the remainder of the section, we identify $A^*$ with
-$$ \R[x,y]/(x^{d_1+1},y^{d_2+1})$$
-and write $\ell=x+y$. By Lemma \ref{lem:tensor-PDA}, $A^*$ is a Poincar\'e duality algebra of dimension $d=d_1+d_2$, with volume map normalized by
-$$ \Vol(x^{d_1}y^{d_2})=1.$$
-We may assume without loss of generality that $d_1\leq d_2$.
-
-
-We begin by recalling what HL and HR tell us about the Hodge--Riemann forms. By Lemma \ref{lem:HL-iff-nondeg-stmt}, $A^*$ satisfies $HL(\ell)$ if and only if $Q_\ell^q$ is nondegenerate for every $q\leq d/2$. Thus, we could establish HL by showing that $\det Q_\ell^q\neq 0$ in every degree up to $d/2$.
-
-What about HR? Recall from Proposition \ref{prop:HR-signature} that HR is equivalent to the nondegeneracy of $Q_\ell^q$, together with the signature condition
-$$\operatorname{sig}(Q_\ell^q)=\sum_{p=0}^q(-1)^{q-p}\left(\dim_\R A^p-\dim_\R A^{p-1}\right)$$
-for every $q\leq d/2$, where $A^{-1}=0$.
-
-\begin{question*}
-    What signatures should we expect the forms $Q_\ell^q$ to have for our tensor product?
-\end{question*}
-
-The signature formula suggests that we should first determine the dimensions of the graded pieces of $A^*$. Once we know the expected signatures, we can investigate how to establish them directly.
-
-
-\begin{lemma}[Hilbert function of the tensor product]
-    \label{lem:tensor-hilbert}
-    Let $A^*$ be as above, with $d_1\leq d_2$ and $d=d_1+d_2$.
-    $$\dim_\R A^q=
-    \begin{cases}
-        q+1 & \text{if }0\leq q\leq d_1,\\
-        d_1+1 & \text{if }d_1\leq q\leq d_2,\\
-        d-q+1 & \text{if }d_2\leq q\leq d.
-    \end{cases}$$
-
-    In particular, for $q\leq d/2$,
-    $$\dim_\R A^q=\min(q,d_1)+1.$$
-
-    Moreover, if $A^*$ satisfies $HL(\ell)$, then
-    $$\dim_\R P_\ell^q=
-    \begin{cases}
-        1 & \text{if }0\leq q\leq d_1,\\
-        0 & \text{if }d_1<q\leq d/2.
-    \end{cases}$$
-\end{lemma}
-
-\begin{proof}
-    Recall from Lemma \ref{lem:tensor-PDA} that the grading on a tensor product is given by
-    $$(A_1\otimes A_2)^q=\bigoplus_{i+j=q}A_1^i\otimes A_2^j.$$
-    Consequently, the monomials $x^iy^{q-i}$, where $0\leq i\leq d_1$ and $0\leq q-i\leq d_2$, form a basis of $A^q$.
-
-    Recall that the Hilbert series of a graded algebra is
-    $$H(A^*,t)=\sum_{q\geq 0}(\dim_\R A^q)t^q.$$
-    Since the graded pieces of a tensor product are direct sums of tensor products of the graded pieces of its factors, we have
-    \begin{align*}
-        H(A^*,t)
-        &=H(A_1^*,t)H(A_2^*,t)\\
-        &=(1+t+\cdots+t^{d_1})(1+t+\cdots+t^{d_2}).
-    \end{align*}
-
-    We can now count the monomials in each degree. For $0\leq q\leq d_1$, there are $q+1$ monomials. For $d_1\leq q\leq d_2$, the exponent of $x$ can take any value from $0$ to $d_1$, giving $d_1+1$ monomials. Finally, for $d_2\leq q\leq d$, the number of monomials decreases by one in each degree, giving $d-q+1$.
-
-    Thus, the dimensions of the graded pieces increase, remain constant, and then decrease symmetrically, as illustrated below.
-
-    \begin{center}
-    \begin{tikzpicture}[scale=0.85]
-        \draw[->] (-0.4,0)--(7,0) node[right] {$q$};
-        \draw[->] (0,0)--(0,3.5) node[above] {$\dim_\R A^q$};
-
-        \draw[thick] (0,0.7)--(2,2.6)--(4.5,2.6)--(6.5,0.7);
-
-        \foreach \x/\y in {0/0.7,2/2.6,4.5/2.6,6.5/0.7}
-            \fill (\x,\y) circle (2pt);
-
-        \node[left] at (0,0.7) {$1$};
-        \node[above] at (3.25,2.6) {$d_1+1$};
-
-        \node[below=3pt] at (0,0) {$0$};
-        \node[below] at (2,0) {$d_1$};
-        \node[below] at (4.5,0) {$d_2$};
-        \node[below] at (6.5,0) {$d$};
-    \end{tikzpicture}
-    \end{center}
-
-    Since $d_1\leq d_2$, we have $d/2\leq d_2$. Hence, for every $q\leq d/2$,
-    $$\dim_\R A^q=\min(q,d_1)+1.$$
-
-    Finally, suppose that $A^*$ satisfies $HL(\ell)$. By Corollary \ref{cor:dim-primitive},
-    $$\dim_\R P_\ell^q=\dim_\R A^q-\dim_\R A^{q-1},$$
-    where $A^{-1}=0$. The dimension formula above shows that this difference is $1$ for $0\leq q\leq d_1$ and $0$ for $d_1<q\leq d/2$, as claimed.
-\end{proof}
-
-We now know the dimensions of all the graded pieces, and hence the signatures required by Proposition \ref{prop:HR-signature}. Our next task is to translate these expected signatures into a condition that we can verify directly.
-\end{comment}
-
 Throughout this section, we assume that $k=\R$. Our goal is to show that the tensor product of two algebras with the K\"ahler package again satisfies the K\"ahler package. Before considering tensor products, it is helpful to have a simple example.
 
 \begin{example}[A truncated polynomial algebra]
@@ -1250,4 +1051,346 @@ Distinct strings are orthogonal for the volume pairing. For different starting d
 
 \begin{remark}
 Part (1) also holds over any field $k$ of characteristic zero. Use the same string decompositions and apply Corollary \ref{cor:two-truncated-char-zero} to each tensor summand; no choice of signs is needed to prove HL.
+\end{remark}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\pagebreak
+\section{Generic complete intersections}
+% is char 0 needed?
+Throughout this section, we assume $k$ is an infinite field of characteristic 0. Let $R=k[x_1,\dots,x_n]$, and let $f_1,\dots,f_n \in k[x_1,\dots,x_n]$ be homogeneous polynomials of degrees $d_1,\dots,d_n$. Suppose $A = R/(f_1,\dots,f_n)$ is a finite dimensional graded $k$-algebra, and that $A$ is a Poincare duality algebra of (graded) dimension $d$. Let $\ell \in A^1$ such that $\ell^{d-2i}:A^i \to A^{d-i}$ is an isomorphism for all $0\leq i\leq d/2$, i.e. $HL(\ell)$ holds.
+\begin{question}
+    If we perturb the coefficients of $f_1,\dots,f_n,\ell$, do PDA and $HL(\ell)$ still hold?
+\end{question}
+Our goal in this section is to show that, in general, yes.
+We can write 
+$$f_i = \sum_{\substack{j_k\in \Z_{\geq 0} \\ j_1+\dots+j_n = d_i}} a_{j_1\dots j_n}^{(i)}x_1^{j_1}\dots x_n^{j_n}.$$
+Observe that by stars and bars, there are 
+$$N_i = \binom{d_i+n-1}{n-1} =\binom{n+d_i-1}{d_i}$$
+coefficients for $f_i$. Thus, the parameter space for all choices of $f_1,\dots,f_n,\ell$ is the following product of affine spaces:
+$$P = \A_k^{N_1}\times \A_k^{N_2}\times \dots \times \A_k^{N_n} \times \A_k^{n}.$$
+A given $\vec f=(f_1,f_2,\dots,f_n,\ell)$ gives a point in $P$. 
+\begin{claim}
+    The set $G=\{\vec f \in P : PDA \text{ and } HL(\ell) \text{ hold}\}$ is Zariski open in $P$.
+\end{claim}
+We will spend the remainder of this chapter showing this claim is true.
+
+We first import some ideas from algebraic geometry.
+\begin{definition}
+    The Zariski topology on $\A^N_k$ has closed sets exactly $V(I) = \{\vec x \in k^N : f(\vec x) = 0 \ \ \forall f\in I\}$.
+\end{definition}
+Here $I$ ranges over ideals of $k[x_1,\dots,x_N]$. The complements of these closed sets are Zariski open.
+
+The next lemma formalizes the idea of Zariski closed sets being small (and thus, the opens are big).
+\begin{lemma}
+    Suppose $I \subseteq k[x_1,\dots, x_N]$ is a nonzero ideal. Then, there exists $\vec a \in k^N$ such that $\vec a \notin V(I)$.
+\end{lemma}
+\begin{proof}
+    Choose a nonzero $f\in I$. It suffices to find $\vec a\in k^N$ with $f(\vec a)\neq 0$, because then $\vec a\notin V(I)$. We induct on the number of variables. The case $N=1$ is clear: a nonzero polynomial has only finitely many roots, and $k$ is infinite.
+
+    For $N>1$, write
+    $$f(x_1,\dots,x_N)=\sum_{j=0}^d g_j(x_1,\dots,x_{N-1})x_N^j,$$
+    with at least one $g_j\neq 0$. By induction, there exists $(a_1,\dots,a_{N-1})$ at which that $g_j$ is nonzero. Then $f(a_1,\dots,a_{N-1},x_N)$ is a nonzero polynomial in one variable, so it has a non-root $a_N$. Thus, $f(a_1,\dots,a_N)\neq 0$, as required. \qed
+\end{proof}
+
+
+\begin{remark}
+    Since $k$ is infinite, nonempty Zariski open subsets of $\A_k^N$ are dense. Indeed, each nonempty open contains a set $D(f)=\{\vec a:f(\vec a)\neq 0\}$ for some nonzero $f$. Since $fg\neq 0$, the lemma shows $D(f)\cap D(g)=D(fg)\neq\varnothing$. Thus, any two nonempty opens meet.
+\end{remark}
+
+\begin{lemma}\label{lem:rank-locus-open}
+    Let $M(\vec y)\in M_{m\times n}(k[y_1,\dots,y_N])$ be a matrix with entries in $k[y_1,\dots,y_N]$, and fix $r\leq\min(m,n)$. For fixed $\vec a \in k^N$, consider $M(\vec a)$ as a linear map $k^n\to k^m$. Then, the set
+    $$\left\{\vec b\in k^N = \A_k^N:\mathrm{rank}\,M(\vec b)\geq r\right\}$$
+    is Zariski open. Thus, if there is at least one point $\vec a$ such that $M(\vec a)$ has rank at least $r$, then the above open is nonempty.
+\end{lemma}
+\begin{proof}
+    Note that $M(\vec b)$ has rank at least $r$ if and only if at least one $r\times r$ minor is nonsingular. Equivalently, its rank is less than $r$ if and only if all such minors have determinant zero.
+
+    Let $I_r$ be the ideal generated by these determinants, viewed as polynomials in $\vec y$. Then the rank-at-least-$r$ locus is exactly $\A_k^N\setminus V(I_r)$.
+\end{proof}
+
+
+\begin{corollary} \label{cor:inj/surj/isom-locus-open}%this should be written to clearly state that the loci are distinct 
+    Let $M(\vec y):k^n\to k^m$ be as in the statement of Lemma \ref{lem:rank-locus-open}. Then the three loci on which $M(\vec a)$ is injective, surjective, or an isomorphism are Zariski opens. In particular, if there exists at least one $\vec a$ with one of the above properties, then the corresponding locus is nonempty and Zariski dense.
+\end{corollary}
+\begin{proof}
+    Use $r=n$ for injectivity when $n\leq m$, and $r=m$ for surjectivity when $m\leq n$. For bijectivity, require $m=n$ and $\det M\neq 0$. If the dimensions rule out the property, its locus is empty.
+\end{proof}
+
+
+\begin{definition}[Regular sequences]\label{def:regular-sequence}
+    A sequence of polynomials $f_1,\dots,f_r$ in $R=k[x_1,\dots,x_n]$ is a \emph{regular sequence} if $(f_1,\dots,f_r)\neq R$ and, for every $1\leq i\leq r$, multiplication by $f_i$ is injective on $R/(f_1,\dots,f_{i-1})$. For $i=1$, the preceding ideal is $(0)$.
+\end{definition}
+
+\begin{example}
+    Let $d_1,\dots, d_n \in \Z_{\geq 1} $. Then $x_1^{d_1},\dots, x_n^{d_n}$ is a regular sequence. To show this, we need to prove $x_i^{d_i}$ not a zero divisor in $R=k[x_1,\dots,x_n]/(x_1^{d_1},\dots,x_{i-1}^{d_{i-1}})$. To do this, need to show injectivity. To prove, we consider what it does on a basis. $R$ has a basis $\{x_1^{a_1}\dots x_n^{a_n}: a_i \in \Z_{\geq 0}, \ a_j\leq d_{j}-1 \text{ for all }j\leq i-1\}$. Multiplication by $x_i^{d_i}$ takes distinct monomials to distinct monomials, hence injective.
+\end{example}
+\begin{observation}
+    Observe that for $A^*=k[x_1,\dots,x_n]/(x_1^{d_1},\dots,x_n^{d_n})$, $A^q=0$ for $q>\sum_{i=1}^n(d_i-1)$, since every surviving monomial has exponent at most $d_i-1$ on $x_i$.
+\end{observation}
+
+Recall that the Hilbert series of a graded $k$-algebra with finite-dimensional graded pieces is
+$$H(R,t)=\sum_{p=0}^\infty(\dim_k R^p)t^p.$$
+For one variable,
+$$H(k[x_1],t)=1+t+t^2+\dots=(1-t)^{-1}.$$
+The Hilbert series of a tensor product is the product of the Hilbert series, so
+$$H(k[x_1,x_2],t)=(1+t+t^2+\dots)^2=(1-t)^{-2},$$
+and, in general, $H(k[x_1,\dots,x_n],t)=(1-t)^{-n}$.
+
+
+
+\begin{lemma}\label{lem:hilbert-series-formula}
+    Let $f_1,\dots,f_n$ be a sequence of homogeneous polynomials
+    with $\deg f_i=d_i\geq 1$. Set $R_0=R$ and
+    $R_i=R/(f_1,\dots,f_i)$, and let $K_i$ be the kernel of
+    multiplication by $f_i$ on $R_{i-1}(-d_i)$. Then,
+    \begin{align*}
+        H(R_n,t)
+        &= \prod_{i=1}^n(1+t+\dots+t^{d_i-1})         + \sum_{j=1}^n H(K_j,t)
+        \prod_{i=j+1}^n(1-t^{d_i}).
+    \end{align*}
+\end{lemma}
+
+\begin{proof}
+    Recall the grading shift $M(-d)_a:=M_{a-d}$. Thus,
+    multiplication by $f_i$ becomes a degree-zero map
+    $R_{i-1}(-d_i)\to R_{i-1}$. The kernel $K_i$ of this
+    map is a graded $k$-module. Then, we have an exact sequence
+    $$0 \longrightarrow K_i
+    \longrightarrow R_{i-1}(-d_i)
+    \xrightarrow{\cdot f_i} R_{i-1}
+    \longrightarrow R_i \longrightarrow 0.$$
+
+    In each degree $q$, this gives us
+    $$\dim_k R_i^q
+    =\dim_k R_{i-1}^q-\dim_k R_{i-1}^{q-d_i}
+    +\dim_k K_i^q.$$
+    Since $H(R_{i-1}(-d_i),t)=t^{d_i}H(R_{i-1},t)$,
+    it follows that
+    $$H(R_i,t)
+    =(1-t^{d_i})H(R_{i-1},t)+H(K_i,t).$$
+    Thus, by induction we have
+    \begin{align*}
+        H(R_n,t)
+        &= \prod_{i=1}^n(1+t+\dots+t^{d_i-1}) \\
+        &\quad + \sum_{j=1}^n H(K_j,t)
+        \prod_{i=j+1}^n(1-t^{d_i}),
+    \end{align*}
+    as desired. \qed
+\end{proof}
+
+\begin{corollary}\label{cor:regular-sequence-hilbert-series}
+    Let $f_1,\dots,f_n$ be a sequence of homogeneous polynomials
+    with $\deg f_i=d_i\geq 1$. Set $R_0=R$ and
+    $R_i=R/(f_1,\dots,f_i)$. Then, $f_1,\dots,f_n$ is a
+    regular sequence if and only if
+    \begin{align*}
+        H(R_n,t)=\prod_{i=1}^n(1+t+\dots+t^{d_i-1}).
+    \end{align*}
+\end{corollary}
+
+\begin{proof}
+    By Lemma~\ref{lem:hilbert-series-formula},
+    $H(R_n,t)$ is $\prod_{i=1}^n(1+t+\dots+t^{d_i-1})$
+    if and only if $H(K_j,t)=0$ for all $1\leq j\leq n$,
+    which holds if and only if $K_j=0$ for $1\leq j\leq n$,
+    which holds if and only if
+    $(f_j\ \cdot):R_{j-1}\to R_{j-1}$ is injective for
+    $1\leq j\leq n$, which is equivalent to the regularity
+    of $f_1,\dots,f_n$.\qed
+\end{proof}
+
+Now, we let $f_1,\dots,f_n\in R[y_1,\dots,y_N]=R[\vec y]$. We write $f_i=f_i(\vec x,\vec y)$ and view $\vec y$ as a parameter: for fixed $\vec a\in\A_k^N$, we consider $f_i(\vec x,\vec a)\in R$. Suppose each $f_i$ is homogeneous in $x_1,\dots,x_n$ with degree $d_i\geq 1$.
+
+For $\vec a\in\A_k^N$, define
+$$A_0(\vec a)=R,\qquad
+A_i(\vec a)=R/(f_1(\vec x,\vec a),\dots,f_i(\vec x,\vec a)),$$
+and set $A^*(\vec a)=A_n(\vec a)$. We denote the $m$th graded part of $A^*(\vec a)$ by $A^m(\vec a)$.
+
+Henceforth, we denote
+$$H_{d_1,\dots,d_n}(t) =\prod_{i=1}^n(1+t+\dots+t^{d_i-1}),$$
+which is a degree $s=d_1+\dots+d_n-n$ polynomial. For a polynomial $p(t)$, the notation $[t^m]p(t)$ denotes the coefficient of the degree $m$ term.
+
+Consider the map
+$$\bigoplus_{i=1}^n R(-d_i)
+\xrightarrow{\sum_i f_i(\vec x,\vec a)\,\cdot}R,$$
+which has cokernel $A^*(\vec a)$. For each $m\geq 0$, define its degree $m$ part by 
+$$F_m(\vec a): \bigoplus_{i=1}^n R^{m-d_i} \xrightarrow{\sum_i f_i(\vec x,\vec a)\,\cdot}R^m,$$
+which has cokernel $A^m(\vec a)$
+
+For each $m\geq 0$, define
+$$U_m= \left\{\vec a\in\A_k^N: \mathrm{rank}\,F_m(\vec a)\geq \dim_k R^m-[t^m]H_{d_1,\dots,d_n}(t)\right\},$$
+and set
+$$U_{\mathrm{reg}}=\bigcap_{m=1}^{s+1}U_m.$$
+
+\begin{lemma}\label{lem:regular-locus-open}
+    The sets $U_m$ and $U_{\mathrm{reg}}$ are Zariski open.
+\end{lemma}
+\begin{proof} % Clean this wording.
+    With respect to monomial bases, $F_m(\vec a)$ is a matrix with entries that are polynomials in $\vec a$. Thus, by Lemma \ref{lem:rank-locus-open}, $U_m$ is Zariski open whenever
+    $$\dim_k R^m-[t^m]H_{d_1,\dots,d_n}(t)\leq \min\left\{\sum_{i=1}^n\dim_k R^{m-d_i},\,\dim_k R^m\right\}.$$ 
+    Observe that if the right hand side is less than the left hand side in the above inequality, then $U_m$ will be empty, and thus Zariski open.
+    
+    %If the rank bound is at most $0$, then $U_m=\A_k^N$; if it exceeds either dimension, then $U_m$ is empty. Thus, $U_m$ is Zariski open in every case.
+
+    Since $U_{\mathrm{reg}}$ is a finite intersection of the $U_m$, it is also Zariski open. \qed
+\end{proof}
+
+\begin{lemma}\label{lem:regular-sequences-in-regular-locus}
+    If $f_1(\vec x,\vec a),\dots,f_n(\vec x,\vec a)$ is a regular sequence, then $\vec a\in U_{\mathrm{reg}}$.
+\end{lemma}
+\begin{proof}
+    Recall from Corollary \ref{cor:regular-sequence-hilbert-series} that if $f_1(\vec x,\vec a),\dots,f_n(\vec x,\vec a)$ is regular, then
+    $$H(A^*(\vec a),t)=H_{d_1,\dots,d_n}(t).$$
+    It follows from rank-nullity on the cokernel map $R^m\to A^m(\vec a)$ that the rank of $F_m(\vec a)$ is equal to $\dim_k R^m-\dim_k A^m(\vec a)$. Thus,
+    $$\mathrm{rank}\,F_m(\vec a)
+    =\dim_k R^m-[t^m]H_{d_1,\dots,d_n}(t).$$
+    We thus have that $\vec a\in U_m$ for all $m$, so $\vec a\in U_{\mathrm{reg}}$.
+\end{proof}
+
+\begin{lemma}\label{lem:regular-locus-contains-only-regular-sequences}
+    If $\vec b\in U_{\mathrm{reg}}$, then $f_1(\vec x,\vec b),\dots,f_n(\vec x,\vec b)$ is a regular sequence.
+\end{lemma}
+\begin{proof}
+    Observe that, by definition of $U_{\mathrm{reg}}$ and rank-nullity, we have
+    $$\dim_k A^{s+1}(\vec b) \leq [t^{s+1}]H_{d_1,\dots,d_n}(t)=0.$$
+    Since $A^*(\vec b)$ is generated in degree $1$, we have that for all $m>s$, $A^m(\vec b)=0$. Thus, noting that
+    $$\dim_k A^m(\vec b)=\dim_k R^m-\mathrm{rank}\,F_m(\vec b),$$
+    we have for all $m\geq 0$
+    $$[t^m]H(A^*(\vec b),t)\leq [t^m]H_{d_1,\dots,d_n}(t),$$
+    where for $m=0$ both sides are $1$.
+
+    However, recall from Lemma~\ref{lem:hilbert-series-formula} that
+    \begin{align*}
+        H(A^*(\vec b),t)
+        &=H_{d_1,\dots,d_n}(t)\\
+        &\quad+\sum_{j=1}^n H(K_j(\vec b),t)
+        \prod_{i=j+1}^n(1-t^{d_i}),
+    \end{align*}
+    where
+    $$K_j(\vec b)=\ker\left(A_{j-1}(\vec b)(-d_j)\xrightarrow{\cdot f_j(\vec x,\vec b)}A_{j-1}(\vec b)\right).$$
+
+    For $0<t<1$, the coefficient inequalities give $H(A^*(\vec b),t)\leq H_{d_1,\dots,d_n}(t)$, while every term in the above sum is nonnegative. Thus, we must have that $H(K_j(\vec b),t)=0$ for all $j$, and hence $K_j(\vec b)=0$ for all $j$. This implies the regularity of $f_1(\vec x,\vec b),\dots,f_n(\vec x,\vec b)$, as desired. \qed
+\end{proof}
+
+\begin{proposition}\label{prop:regular-sequence-locus}
+    The set $U_{\mathrm{reg}}$ is Zariski open, and $\vec a\in U_{\mathrm{reg}}$ if and only if $f_1(\vec x,\vec a),\dots,f_n(\vec x,\vec a)$ is a regular sequence.
+\end{proposition}
+\begin{proof}
+    This follows immediately from Lemmas~\ref{lem:regular-locus-open}, \ref{lem:regular-sequences-in-regular-locus}, and \ref{lem:regular-locus-contains-only-regular-sequences}.
+\end{proof}
+Next, we will show that the subset of $U_{\rm reg}$ containing the $\vec b$ such that $A^*(\vec b)$ is a PDA is open. We begin with some lemmas.
+
+\begin{lemma}\label{lem:bases-open}
+    Let $\vec a\in U_{\rm reg}$, and let $y_1,\dots,y_\ell\in R^i$ descend to a basis of $A^i(\vec a)$. Then, the set of all $\vec b\in U_{\rm reg}$ such that $y_1,\dots,y_\ell$ descend to a basis of $A^i(\vec b)$ is Zariski open.
+\end{lemma}
+\begin{proof}
+    Observe that $\dim_k A^i(\vec b)=\ell$ for all $\vec b\in U_{\rm reg}$, since the Hilbert series always $H_{d_1,\dots,d_n}$ on $U_{\rm reg}$.
+
+    By basic linear algebra, $y_1,\dots,y_\ell$ descend to a basis of $A^i(\vec b)$ if and only if
+    $$F_i(\vec b)\oplus\iota:
+    \left(\bigoplus_{j=1}^n R^{i-d_j}\right)
+    \oplus\left(\bigoplus_{p=1}^\ell k\cdot y_p\right)
+    \longrightarrow R^i$$
+    is surjective, where $\iota$ is the inclusion map. This is a Zariski open condition on $U_{\rm reg}$ by Corollary \ref{cor:inj/surj/isom-locus-open}. \qed
+\end{proof}
+
+\begin{proposition}\label{prop:PDA-locus-open}
+    The set
+    $$U_{PDA}:=\{\vec a\in U_{\rm reg}: A^*(\vec a)\text{ is a }PDA\}$$
+    is Zariski open.
+\end{proposition}
+\begin{proof}
+    Let $\vec a\in U_{PDA}$. We will find a Zariski open $U$ containing $\vec a$ such that $U\subseteq U_{PDA}$. We begin by setting $U=U_{\rm reg}$, and shrink it throughout the proof until it is contained in $U_{PDA}$.
+
+    Observe that by the expression for $H_{d_1,\dots,d_n}(t)$, we have $\dim_k A^s(\vec b)=1$ for all $\vec b\in U_{\rm reg}$, and $A^*(\vec b)$ vanishes in higher degree. Given bases of $A^i(\vec b)$ and $A^{s-i}(\vec b)$ and an isomorphism $\Vol:A^s(\vec b)\cong k$, the pairing
+    $$A^i(\vec b)\otimes A^{s-i}(\vec b)\longrightarrow k$$
+    given by $y_1\otimes y_2\mapsto\Vol(y_1y_2)$ can be represented by a matrix, which is nonsingular if and only if the pairing is nondegenerate.
+
+    For each $0\leq i\leq s/2$, let
+    $$y_{i,1},\dots,y_{i,r_i}\in R^i$$
+    descend to a basis of $A^i(\vec a)$, and let
+    $$z_{i,1},\dots,z_{i,r_i}\in R^{s-i}$$
+    descend to a basis of $A^{s-i}(\vec a)$, where $r_i=\dim_k A^i(\vec a)=\dim_k A^{s-i}(\vec a)$.
+
+    By Lemma \ref{lem:bases-open}, we may shrink $U$ so that for all $\vec b\in U$, the $y_{i,1},\dots,y_{i,r_i}$ (resp. $z_{i,1},\dots,z_{i,r_i}$) descend to a basis of $A^i(\vec b)$ (resp. $A^{s-i}(\vec b)$).
+
+    Now, consider $F_s(\vec b)$. Set
+    $$I(\vec b):=(f_1(\vec x,\vec b),\dots,f_n(\vec x,\vec b))\subseteq R.$$
+    Since $\dim_k A^s(\vec b)=1$, we have $\dim_k I(\vec b)^s=L:=\dim_k R^s-1$ for all $\vec b\in U_{\rm reg}$.
+
+    Choose $e_1,\dots,e_L$ in $\bigoplus_{j=1}^n R^{s-d_j}$ such that $F_s(\vec a)e_1,\dots,F_s(\vec a)e_L$ is a basis of $I(\vec a)^s$. By Corollary \ref{cor:inj/surj/isom-locus-open}, we may shrink $U$ so that $F_s(\vec b)e_1,\dots,F_s(\vec b)e_L$ is a basis of $I(\vec b)^s$ for all $\vec b\in U$.
+
+    Take a monomial basis of $R^s$ and write $\vec v_j(\vec b)=F_s(\vec b)e_j$ as a vector in that basis. Pick $w\in R^s\setminus I(\vec a)^s$, so $w$ descends to a generator of $A^s(\vec a)$. Write $\vec w$ for $w$ in that basis.
+
+    By Corollary \ref{cor:inj/surj/isom-locus-open}, we may shrink $U$ to ensure that for all $\vec b\in U$,
+    $$\Delta(\vec b):=\det
+    \begin{bmatrix}
+        | & & | & |\\
+        \vec v_1(\vec b)&\dots&\vec v_L(\vec b)&\vec w\\
+        | & & | & |
+    \end{bmatrix}$$
+    is nonzero.
+
+    Now, for $w'\in R^s$, write $\vec w'$ for its coordinates in the same basis, and set
+    $$\Vol_{\vec b}(w')=
+    \det
+    \begin{bmatrix}
+        | & & | & |\\
+        \vec v_1(\vec b)&\dots&\vec v_L(\vec b)&\vec w'\\
+        | & & | & |
+    \end{bmatrix}.$$
+    This vanishes precisely on $I(\vec b)^s$, so it induces an isomorphism $A^s(\vec b)\to k$ for all $\vec b\in U$.
+
+    For each $0\leq i\leq s/2$, let
+    $$c_{pq}^{(i)}(\vec b)=\Vol_{\vec b}(y_{i,p}z_{i,q}),\qquad 1\leq p,q\leq r_i.$$
+    Then, the Poincar\'e pairing
+    $$A^i(\vec b)\otimes A^{s-i}(\vec b)\longrightarrow k$$
+    is nondegenerate if and only if
+    $$\det\left[c_{pq}^{(i)}(\vec b)\right]_{p,q=1}^{r_i}\neq 0.$$
+
+    Since the entries $c_{pq}^{(i)}(\vec b)$ are polynomials in $\vec b$, this is a Zariski open condition on $U$. Moreover, the determinant is nonzero at $\vec a$, since $A^*(\vec a)$ is a PDA.
+
+    Thus, we may shrink $U$ further until this holds for all $0\leq i\leq s/2$. By commutativity, the pairings in the remaining degrees are also nondegenerate. Hence $A^*(\vec b)$ is a PDA for all $\vec b\in U$, giving the desired result. \qed
+\end{proof}
+
+\begin{proposition}
+    Let $\ell\in R^1$. The set
+    $$U_\ell:=\{\vec a\in U_{PDA}: A^*(\vec a)\text{ has }HL(\ell)\}$$
+    is Zariski open.
+\end{proposition}
+\begin{proof}
+    Let $\vec a\in U_\ell$. We will find a Zariski open $U$ containing $\vec a$ such that $U\subseteq U_\ell$. We begin by setting $U=U_{PDA}$, and shrink it throughout the proof.
+
+    For each $0\leq i\leq s/2$, let
+    $$y_{i,1},\dots,y_{i,r_i}\in R^i$$
+    descend to a basis of $A^i(\vec a)$. Then, by $HL(\ell)$ on $A^*(\vec a)$,
+    $$\ell^{s-2i}y_{i,1},\dots,\ell^{s-2i}y_{i,r_i}\in R^{s-i}$$
+    descend to a basis of $A^{s-i}(\vec a)$, where $r_i=\dim_k A^i(\vec a)=\dim_k A^{s-i}(\vec a)$.
+
+    By Lemma \ref{lem:bases-open}, we may shrink $U$ so that for all $\vec b\in U$, the elements $y_{i,1},\dots,y_{i,r_i}$ descend to a basis of $A^i(\vec b)$, and $\ell^{s-2i}y_{i,1},\dots,\ell^{s-2i}y_{i,r_i}$ descend to a basis of $A^{s-i}(\vec b)$, for all $0\leq i\leq s/2$.
+
+    Thus, for all $\vec b\in U$, multiplication by $\ell^{s-2i}$ induces an isomorphism
+    $$\ell^{s-2i}:A^i(\vec b)\xrightarrow{\sim}A^{s-i}(\vec b)$$
+    for all $0\leq i\leq s/2$. Hence, $A^*(\vec b)$ has $HL(\ell)$, so $U\subseteq U_\ell$.
+
+    Therefore, every $\vec a\in U_\ell$ has a Zariski open neighborhood contained in $U_\ell$, as desired. \qed
+\end{proof}
+
+    
+\begin{remark}
+    Since nonempty Zariski opens are dense, generic choice of $f_1,\dots,f_n$ will give a quotient with Poincar\'e Duality and Hard Lefschetz.
 \end{remark}

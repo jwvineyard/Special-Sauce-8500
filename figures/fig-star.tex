@@ -1,0 +1,31 @@
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=1.2]
+        \foreach \k in {0,...,5} \coordinate (n\k) at (60*\k:1);
+        \foreach \k in {0,...,5} \coordinate (m\k) at ({1+cos(60*\k)},{sin(60*\k)});
+        \fill[gray!15] (n1) -- (n2) -- (n3) -- (n4) -- (n5) -- (m5) -- (m0) -- (m1) -- cycle;
+        \fill[blue!25] (n0) -- (n1) -- (n2) -- (n3) -- (n4) -- (n5) -- cycle;
+        \foreach \k in {0,...,5} {\draw (0,0) -- (n\k); \draw (n0) -- (m\k);}
+        \draw (n1) -- (n2) -- (n3) -- (n4) -- (n5) -- (m5) -- (m0) -- (m1) -- cycle;
+        \draw[orange, very thick] (n0) -- (n1) -- (n2) -- (n3) -- (n4) -- (n5) -- cycle;
+        \fill (0,0) circle (1.6pt);
+        \node at (210:0.25) {$v$};
+        \node at (0.5,-1.45) {$\operatorname{st}_\Delta(v) = v * \operatorname{lk}_\Delta(v)$};
+    \end{tikzpicture}
+    \qquad
+    \begin{tikzpicture}[scale=1.2]
+        \foreach \k in {0,...,5} \coordinate (n\k) at (60*\k:1);
+        \foreach \k in {0,...,5} \coordinate (m\k) at ({1+cos(60*\k)},{sin(60*\k)});
+        \fill[gray!15] (n1) -- (n2) -- (n3) -- (n4) -- (n5) -- (m5) -- (m0) -- (m1) -- cycle;
+        \fill[blue!25] (0,0) -- (n5) -- (n0) -- (n1) -- cycle;
+        \foreach \k in {0,...,5} {\draw (0,0) -- (n\k); \draw (n0) -- (m\k);}
+        \draw (n1) -- (n2) -- (n3) -- (n4) -- (n5) -- (m5) -- (m0) -- (m1) -- cycle;
+        \draw[line width=2pt] (0,0) -- (n0) node[midway, above=1pt] {$e$};
+        \fill (0,0) circle (1.6pt) (n0) circle (1.6pt);
+        \node at (150:0.25) {$v$};
+        \node at ({1+0.25*cos(30)},{0.25*sin(30)}) {$w$};
+        \fill[orange] (n1) circle (2.4pt) (n5) circle (2.4pt);
+        \node at (0.5,-1.45) {$\operatorname{st}_\Delta(e) = \gen{e} * \operatorname{lk}_\Delta(e)$};
+    \end{tikzpicture}
+    \caption{The star of a vertex $v$ (left) and of an edge $e = \{v, w\}$ (right), shaded blue, inside a complex $\Delta$ (gray). The link is drawn in orange: a hexagon on the left, two points on the right. The star is the cone (join with $\gen{F}$) over the link, and it contains the link.}\label{fig:star}
+\end{figure}

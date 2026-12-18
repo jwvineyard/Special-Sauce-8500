@@ -1,0 +1,42 @@
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=1.2]
+        \foreach \k in {0,...,5} \coordinate (n\k) at (60*\k:1);
+        \foreach \k in {0,...,5} \coordinate (m\k) at ({1+cos(60*\k)},{sin(60*\k)});
+        \fill[gray!15] (n1) -- (n2) -- (n3) -- (n4) -- (n5) -- (m5) -- (m0) -- (m1) -- cycle;
+        \fill[blue!25] (n0) -- (n1) -- (n2) -- (n3) -- (n4) -- (n5) -- cycle;
+        \foreach \k in {0,...,5} {\draw (0,0) -- (n\k); \draw (n0) -- (m\k);}
+        \draw (n1) -- (n2) -- (n3) -- (n4) -- (n5) -- (m5) -- (m0) -- (m1) -- cycle;
+        \draw[orange, very thick, dashed] (n5) -- (m5) -- (m0) -- (m1) -- (n1);
+        \draw[orange, very thick] (n1) -- (0,0) -- (n5);
+        \fill[orange] (0,0) circle (2.4pt) (n1) circle (2.4pt) (n5) circle (2.4pt);
+        \fill (n0) circle (1.6pt);
+        \node at ({1+0.27*cos(330)},{0.27*sin(330)}) {$f$};
+        \node at (210:0.27) {$g$};
+        \node[above=1pt] at (n1) {$a$};
+        \node[below=1pt] at (n5) {$b$};
+        \node at (0.5,-1.45) {$\operatorname{lk}_{\operatorname{st}_\Delta g}(f)$};
+    \end{tikzpicture}
+    \qquad
+    \begin{tikzpicture}[scale=1.2]
+        \foreach \k in {0,...,5} \coordinate (n\k) at (60*\k:1);
+        \draw (n0) -- (n1) -- (n2) -- (n3) -- (n4) -- (n5) -- cycle;
+        \fill (n0) circle (1.6pt) node[right=1pt] {$f$};
+        \fill[orange] (n1) circle (2.4pt) (n5) circle (2.4pt);
+        \node[above=1pt] at (n1) {$a$};
+        \node[below=1pt] at (n5) {$b$};
+        \node at (0,-1.45) {$\operatorname{lk}_{\operatorname{lk}_\Delta g}(f) = \{\emptyset, \{a\}, \{b\}\}$};
+        \end{tikzpicture}
+        \qquad
+        \begin{tikzpicture}[scale=1.2]
+        \foreach \k in {0,...,5} \coordinate (n\k) at (60*\k:1);
+        \draw[orange, very thick] (n1) -- (0,0) -- (n5);
+        \fill[orange] (n1) circle (2.4pt) (n5) circle (2.4pt);
+        \fill (0,0) circle (1.6pt) node[left=1pt] {$g$};
+        \node[above=1pt] at (n1) {$a$};
+        \node[below=1pt] at (n5) {$b$};
+        \node at (0.25,-1.45) {$\gen{g} * \operatorname{lk}_{\operatorname{lk}_\Delta g}(f)$};
+    \end{tikzpicture}
+    \caption{An example of \cref{lem:link-in-star} with $G = \{g\}$ and $F = \{f\}$. Left: $\operatorname{st}_\Delta(g)$ is shaded blue, and $\operatorname{lk}_{\operatorname{st}_\Delta g}(f)$ is the solid orange path from $a$ through $g$ to $b$; the dashed part of $\operatorname{lk}_\Delta(f)$ is lost because it leaves the star of $g$. Middle: in the hexagon $\operatorname{lk}_\Delta(g)$, the link of $f$ is the two points $a$ and $b$. Right: coning these two points off to $g$ recovers the path on the left.}\label{fig:link-in-star}
+\end{figure}
