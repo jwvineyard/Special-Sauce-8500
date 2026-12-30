@@ -1,0 +1,104 @@
+\section{The three components of the K\"ahler package}
+\label{sec:kahler-package}
+\sectionmetadata{A1}{V1}
+
+Let $A^* = A^0 \oplus A^1 \oplus A^2 \oplus \cdots$ be a commutative graded $\Bbbk$-algebra, with $A^iA^j \subseteq A^{i+j}$. All gradings here are nonnegative, and multiplication is commutative, without graded signs. Such an algebra can encode combinatorial data.
+
+\begin{definition}\label{def:numbers-from-A}
+    Let $A^*$ be as above.
+    \begin{enumerate}
+        \item[(1)] The \emph{graded ranks} of $A^*$ are $h_i := \dim_\Bbbk A^i$.
+        \item[(2)] Suppose there is an isomorphism $\Vol\colon A^d \to \Bbbk$. Given $\alpha, \beta \in A^1$, the \emph{mixed degrees} (or \emph{intersection numbers}) are
+        $$\mu_i := \Vol(\beta^i\alpha^{d-i}), \qquad 0 \leq i \leq d.$$
+    \end{enumerate}
+\end{definition}
+
+The K\"ahler package consists of three properties:
+\begin{enumerate}
+    \item[(1)] Poincar\'e duality,
+    \item[(2)] hard Lefschetz, and
+    \item[(3)] the Hodge--Riemann relations.
+\end{enumerate}
+
+\begin{definition}[Poincar\'e duality]\label{def:PD}
+    Let $A^*$ be a finite-dimensional graded $\Bbbk$-algebra. We say $A^*$ \emph{satisfies Poincar\'e duality of dimension $d$}, or is a \emph{Poincar\'e duality algebra} (PDA) of dimension $d$, if
+    \begin{enumerate}
+        \item[(1)] $A^0 \cong \Bbbk$, and there is an isomorphism $\Vol\colon A^d \xrightarrow{\sim} \Bbbk$;
+        \item[(2)] $A^i = 0$ for all $i > d$;
+        \item[(3)] for all $0 \leq i \leq d$, the pairing
+        $$A^i \times A^{d-i} \to A^d \xrightarrow{\Vol} \Bbbk, \qquad (x, y) \mapsto \Vol(xy)$$
+        is \emph{perfect}, i.e., the induced map $A^i \to \Hom_\Bbbk(A^{d-i}, \Bbbk)$, $x \mapsto [y \mapsto \Vol(xy)]$, is an isomorphism. In particular, $\dim_\Bbbk A^i = \dim_\Bbbk A^{d-i}$.
+    \end{enumerate}
+\end{definition}
+% This is the same notion as the PDA in the Gorenstein section (\cref{prop:artinian-gorenstein}, with a = d); you may want one of the two to refer to the other.
+
+From now on, $A^*$ is a PDA of dimension $d$ with a fixed volume map $\Vol$.
+
+\begin{definition}[Hard Lefschetz]\label{def:HL}
+    Let $\ell \in A^1$. For $0 \leq i \leq d/2$, the \emph{Lefschetz operator} is
+    $$L^i_\ell\colon A^i \to A^{d-i}, \qquad a \mapsto \ell^{d-2i}a.$$
+    We say $A^*$ satisfies the \emph{hard Lefschetz property} with respect to $\ell$, written $\HL(\ell)$, if $L^i_\ell$ is an isomorphism for all $0 \leq i \leq d/2$. In this case, we call $\ell$ a \emph{Lefschetz element}.
+\end{definition}
+
+\begin{proposition}\label{prop:HL-injective}
+    Suppose $A^*$ satisfies $\HL(\ell)$. Then for $i < d/2$, multiplication by $\ell$ is an injective map $A^i \to A^{i+1}$. Consequently,
+    $$\dim_\Bbbk A^0 \leq \dim_\Bbbk A^1 \leq \cdots \leq \dim_\Bbbk A^{\floor{d/2}}.$$
+\end{proposition}
+
+\begin{proof}
+    Let $a \in A^i$ with $\ell a = 0$. Since $i < d/2$, we have $d - 2i \geq 1$, so $L^i_\ell(a) = \ell^{d-2i}a = \ell^{d-2i-1}(\ell a) = 0$. Since $L^i_\ell$ is injective, $a = 0$. \qed
+\end{proof}
+
+\begin{definition}[Primitive subspace]\label{def:primitive}
+    For $0 \leq i \leq d/2$, the \emph{primitive subspace} of $A^i$ with respect to $\ell$ is
+    $$P^i_\ell := \{a \in A^i : \ell^{d-2i+1}a = 0\} = \{a \in A^i : \ell \cdot L^i_\ell(a) = 0\}.$$
+\end{definition}
+
+\begin{remark}\label{rem:primitive-meaning}
+    Under $\HL(\ell)$, we know that $a \neq 0$ implies $\ell^{d-2i}a \neq 0$. So ``$a$ is primitive'' says: apply $\ell$ one more time and you get $0$. Pictorially (writing $P^i$ for $P^i_\ell$), each primitive class starts a ``string'', which is carried across the algebra by multiplication by $\ell$ and dies as soon as hard Lefschetz allows:
+    $$\begin{array}{ccccccccccc}
+        A^0 & & A^1 & & A^2 & \cdots & A^{d-2} & & A^{d-1} & & A^d \\[2pt]
+        P^0 & \to & \ell P^0 & \to & \ell^2 P^0 & \cdots & \ell^{d-2}P^0 & \to & \ell^{d-1}P^0 & \to & \ell^{d}P^0 \\[2pt]
+        & & P^1 & \to & \ell P^1 & \cdots & \ell^{d-3}P^1 & \to & \ell^{d-2}P^1 & & \\[2pt]
+        & & & & P^2 & \cdots & \ell^{d-4}P^2 & & & &
+    \end{array}$$
+    The string starting in $P^i$ has length $d - 2i + 1$: it occupies degrees $i, i+1, \dots, d-i$.
+\end{remark}
+
+\begin{example}\label{ex:primitive-low-degree}
+    We have $P^0_\ell = A^0 = \Bbbk \cdot 1$, because $\ell^{d+1} \in A^{d+1} = 0$. Assuming $\HL(\ell)$, a nonzero primitive element $a \in P^i_\ell$ satisfies $\ell^{d-2i}a \neq 0$ but $\ell^{d-2i+1}a = 0$.
+
+    What is primitive in degree $1$? Since $\Vol\colon A^d \to \Bbbk$ is an isomorphism, $P^1_\ell = \{a \in A^1 : \Vol(\ell^{d-1}a) = 0\}$. When $d \geq 2$, its string is
+    $$P^1_\ell \xrightarrow{\ell} \ell P^1_\ell \xrightarrow{\ell} \cdots \xrightarrow{\ell} \ell^{d-2}P^1_\ell.$$
+    What about $P^2_\ell$? When $d \geq 4$ and $P^2_\ell \neq 0$, its last nonzero power is $\ell^{d-4}P^2_\ell$, in degree $d-2$.
+\end{example}
+
+\begin{proposition}[Lefschetz decomposition]\label{prop:lefschetz-decomp-stmt}
+    If $A^*$ satisfies $\HL(\ell)$, then for every $0 \leq i \leq d/2$,
+    $$A^i = P^i_\ell \oplus \ell P^{i-1}_\ell \oplus \cdots \oplus \ell^{i-1}P^1_\ell \oplus \ell^iP^0_\ell.$$
+\end{proposition}
+
+We prove this in \cref{sec:HL-HR}.
+
+\begin{definition}[Hodge--Riemann form]\label{def:HR-form}
+    For $0 \leq i \leq d/2$, the \emph{Hodge--Riemann form} with respect to $\ell$ is the symmetric bilinear form
+    $$Q^i_\ell\colon A^i \times A^i \to \Bbbk, \qquad (a_1, a_2) \mapsto (-1)^i\Vol(a_1\ell^{d-2i}a_2).$$
+\end{definition}
+
+\begin{lemma}\label{lem:HL-iff-nondeg-stmt}\label{prop:HL-iff-nondeg}
+    $\HL(\ell)$ holds if and only if $Q^i_\ell$ is nondegenerate for every $0 \leq i \leq d/2$.
+\end{lemma}
+
+We prove this in \cref{subsec:HR-form}.
+
+\begin{lemma}\label{lem:decomp-orthogonal-stmt}\label{prop:lefschetz-orthogonal}
+    Assuming $\HL(\ell)$, the Lefschetz decomposition of $A^i$ is orthogonal with respect to $Q^i_\ell$, i.e., $Q^i_\ell(\ell^{i-j_1}P^{j_1}_\ell, \ell^{i-j_2}P^{j_2}_\ell) = 0$ whenever $0 \leq j_1, j_2 \leq i \leq d/2$ and $j_1 \neq j_2$.
+\end{lemma}
+
+We prove this in \cref{subsec:HR-form}.
+
+\begin{definition}[Hodge--Riemann property]\label{def:HR}
+    Let $\Bbbk = \R$. We say $A^*$ satisfies the \emph{Hodge--Riemann property} with respect to $\ell$, written $\HR(\ell)$, if it satisfies $\HL(\ell)$ and $Q^i_\ell$ is positive definite on $P^i_\ell$ for every $0 \leq i \leq d/2$.
+\end{definition}
+
+%Why might we care? The ring $A^*$ might encode interesting numbers. If $A^*$ is generated in degree 1, Macaulay's theorem constrains the graded ranks $h_i=\dim_k A^i$, while PD and HL make them symmetric and unimodal. Under suitable further hypotheses, the Hodge-Riemann relations give log-concavity of the mixed degrees $\mu_i=\Vol(\beta^i\alpha^{d-i})$.

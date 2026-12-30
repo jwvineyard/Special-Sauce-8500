@@ -1,0 +1,95 @@
+\section{Polytopes}
+\label{sec:polytopes}
+\sectionmetadata{A0}{V0}
+
+\begin{definition}\label{def:polytope}
+    A \emph{polytope} $P$ is the convex hull of finitely many points in $\R^d$.
+\end{definition}
+
+Recall that the \emph{convex hull} $\Conv(S)$ of $S \subseteq \R^d$ is the minimal convex set containing $S$, i.e., the intersection of all convex sets containing $S$.
+% [Figure: a non-regular pentagon, shaded, with its vertices marked.]
+
+A polytope need not be regular. The \emph{relative interior} $\operatorname{relint}(P)$ of $P$ is its interior in its affine span; for example, the relative interior of a closed segment is the open segment.
+% [Figure: relint of a closed segment (filled endpoints) is the open segment (hollow endpoints).]
+
+We'll consider polytopes with nonempty interior; we can always replace the ambient $\R^d$ with the affine hull of $P$.
+
+\begin{example}\label{ex:polytopes}
+    \begin{enumerate}
+        \item[(1)] A \emph{$d$-simplex} is the convex hull of $d+1$ affinely independent points. For example, a $1$-simplex is a segment, a $2$-simplex is a triangle, a $3$-simplex is a tetrahedron in $\R^3$, and a $4$-simplex lives in $\R^4$.
+        \item[(2)] The \emph{regular cube} is
+        $$\square_d := \Conv(\{(\pm 1, \pm 1, \dots, \pm 1)\}) \subseteq \R^d.$$
+        \item[(3)] The \emph{regular cross-polytope} (generalized octahedron) is
+        $$\Diamond_d := \Conv(\{\pm e_i : 1 \leq i \leq d\}) \subseteq \R^d.$$
+    \end{enumerate}
+\end{example}
+% [Figures: simplices for d = 1, 2, 3; \square_1, \square_2, \square_3; \Diamond_1, \Diamond_2, \Diamond_3.]
+% The notes say "(d+1) points in general position"; for d+1 points this means affinely independent.
+
+A \emph{simplicial polytope} is the convex hull of finitely many points in $\R^d$ such that each proper face (\cref{def:face-polytope}) is a simplex. Examples include the octahedron and the icosahedron, and there are lots of others that don't have to be regular, in higher dimensions too.
+% [Figure: an octahedron.]
+
+\begin{definition}\label{def:face-polytope}
+    A \emph{face} $F$ of a polytope $P \subseteq \R^d$ is a set of one of the following forms:
+    \begin{enumerate}
+        \item[(1)] $F = \varnothing$;
+        \item[(2)] $F = P$;
+        \item[(3)] for some $\vec{w} \in \R^d$, the set of points of $P$ at which the linear function $\ell_{\vec{w}}\colon \R^d \to \R$, $\vec{x} \mapsto \langle \vec{x}, \vec{w} \rangle$, achieves its maximum on $P$.
+    \end{enumerate}
+\end{definition}
+% The notes write \vec{x} \cdot \vec{w}; I used \langle \vec{x}, \vec{w} \rangle to match the proof of \cref{prop:interval-polytope}.
+
+The faces of a polytope form a poset under inclusion. For a polytope, we can list the faces by listing their vertices. For a simplicial polytope, we only need to list the facets (codimension-$1$ faces). Do you see why?
+% Every proper face of P is contained in a facet, and the faces of a facet (a simplex) are exactly the convex hulls of subsets of its vertices. So the proper faces of P correspond to the subsets of the vertex sets of the facets.
+
+For example, the face poset of a $3$-simplex with vertices $1, 2, 3, 4$ is the Boolean poset on $\{1, 2, 3, 4\}$, i.e., the set of all subsets of $\{1, 2, 3, 4\}$, ordered by inclusion.
+% [Figure: a tetrahedron with vertices 1, 2, 3, 4, and the Hasse diagram of the Boolean lattice on \{1, 2, 3, 4\}.]
+
+We say two polytopes are \emph{combinatorially isomorphic} if their face posets are isomorphic. Let $f_i$ be the number of $i$-dimensional faces; by convention, $f_{-1} = 1$. A $d$-simplex has $d+1$ vertices, and a $k$-dimensional face is determined by $k+1$ of them, so
+$$f_0 = d+1, \quad f_1 = \binom{d+1}{2}, \quad \dots, \quad f_k = \binom{d+1}{k+1}, \quad \dots, \quad f_d = 1.$$
+We write $f(P) := (f_0, f_1, \dots, f_{\dim P})$ for the \emph{$f$-vector} of $P$. For example, $f(\square_3) = (8, 12, 6, 1)$.
+% The notes write f_d for the number of d-dimensional faces; I renamed the index to avoid a clash with the ambient dimension d.
+
+Which face numbers are possible? We'll discuss the answer for simplicial polytopes.
+
+\begin{definition}\label{def:interval}
+    For $F_1 \leq F_2$ in a poset $\calP$, the \emph{interval} $[F_1, F_2]$ is
+    $$[F_1, F_2] := \{F \in \calP : F_1 \leq F \leq F_2\}.$$
+    It is itself a poset.
+\end{definition}
+
+\begin{definition}\label{def:chain}
+    A \emph{chain} in a poset $\calP$ is a sequence of distinct elements of $\calP$, each less than its successor:
+    $$F_1 < F_2 < \cdots < F_k.$$
+    The \emph{length} of this chain is $k - 1$. The \emph{length} of a poset is the length of a longest chain.
+\end{definition}
+% The notes say "the length of a maximal chain"; in a graded poset (below) all maximal chains have the same length, but in general one takes a longest chain.
+
+\begin{definition}\label{def:graded-poset}
+    A poset is \emph{graded} if for any interval $[F_1, F_2]$, all maximal chains in $[F_1, F_2]$ have the same length.
+\end{definition}
+
+Let $\calF(P)$ denote the face poset of $P$, ordered by inclusion.
+
+\begin{proposition}\label{prop:face-poset-graded}
+    $(\calF(P), \subseteq)$ is a graded poset, and the length of $[F_1, F_2]$ is $\dim F_2 - \dim F_1$.
+\end{proposition}
+
+\begin{proof}
+    This follows from the notion of dimension of a face, together with the fact that for all faces $F_1 \subseteq F_2$ with $\dim F_2 > \dim F_1 + 1$, there is a face $F$ with $F_1 \subsetneq F \subsetneq F_2$ and $\dim F = \dim F_1 + 1$. \qed
+\end{proof}
+% Here \dim \varnothing = -1. "The notion of dimension" gives that dimension strictly increases along chains, so every chain in [F_1, F_2] has length at most \dim F_2 - \dim F_1; the stated fact shows every maximal chain has exactly this length. The fact itself is standard but not proved here [ref: e.g., Ziegler, Lectures on Polytopes, Chapter 2].
+
+\begin{proposition}\label{prop:interval-polytope}
+    Any interval $[F_1, F_2]$ with $F_1 \neq F_2$ in $\calF(P)$ is isomorphic to the face poset of a polytope.
+\end{proposition}
+
+\begin{proof}[Idea of proof]
+    Because $F_2$ is a polytope, we may restrict ourselves to it and suppose $F_2 = P$. By induction, it suffices to prove this for $F_1 = \{v\}$ for some vertex $v$. Pick $\vec{w} \in \R^d$ such that $\vec{x} \mapsto \langle \vec{x}, \vec{w} \rangle$ is maximized on $P$ exactly at $v$, and let $a := \langle v, \vec{w} \rangle$. Then
+    $$H := \{\vec{x} \in \R^d : \langle \vec{x}, \vec{w} \rangle = a\}$$
+    is a hyperplane just grazing $P$ at $v$. By decreasing $a$ by a small $\eps > 0$, we can translate $H$ parallel to itself so that it intersects $P$ in a polytope $P \cap H$, called the \emph{vertex figure} $P/v$ of $P$ at $v$. Under $G \mapsto G \cap H$, we get correspondences
+    $$\{\text{vertices of } P/v\} \leftrightarrow \{\text{edges of } P \text{ containing } v\}, \qquad \{\text{edges of } P/v\} \leftrightarrow \{2\text{-faces of } P \text{ containing } v\}, \qquad \dots,$$
+    with $P/v \leftrightarrow P$ and $\varnothing \leftrightarrow \{v\}$. So $[\{v\}, P] \cong \calF(P/v)$. \qed
+\end{proof}
+% [Figures: a square pyramid P with H grazing the apex v; H translated down slightly, cutting out the vertex figure, a square.]
+% \eps must be smaller than a - \langle u, \vec{w} \rangle for every other vertex u. The induction: the case F_1 = \varnothing is trivial; otherwise pick a vertex v \in F_1, so that [F_1, P] is an interval of [\{v\}, P] \cong \calF(P/v) whose bottom element corresponds to a face of P/v of dimension \dim F_1 - 1, and induct on \dim F_1. Restricting to F_2 uses that the faces of P contained in F_2 are exactly the faces of F_2. The notes write [v, P] = \calF(P/v); it is an isomorphism.

@@ -1,0 +1,64 @@
+\section{Log-concavity}
+\label{sec:log-concavity}
+\sectionmetadata{A1}{V1}
+
+\begin{definition}\label{def:concave}
+    A sequence of real numbers $a_0, a_1, \dots, a_m$ is \emph{concave} if $a_i \geq \frac{a_{i-1} + a_{i+1}}{2}$ for $1 \leq i \leq m-1$.
+\end{definition}
+
+\begin{definition}\label{def:log-concave}
+    A sequence of positive real numbers $a_0, a_1, \dots, a_m$ is \emph{log-concave} if $\log(a_0), \log(a_1), \dots, \log(a_m)$ is concave.
+\end{definition}
+
+\begin{remark}\label{rem:log-concave-props}
+    A sequence of positive real numbers $a_0, a_1, \dots, a_m$ is log-concave if and only if for every $1 \leq i \leq m-1$,
+    $$\log(a_i) \geq \frac{\log(a_{i-1}) + \log(a_{i+1})}{2} \iff \log(a_i^2) \geq \log(a_{i-1}a_{i+1}) \iff a_i^2 \geq a_{i-1}a_{i+1}.$$
+\end{remark}
+
+\begin{observation}\label{obs:log-concave-unimodal}
+    A log-concave sequence of positive real numbers $a_0, a_1, \dots, a_m$ is unimodal, i.e., $a_0 \leq \cdots \leq a_j \geq \cdots \geq a_m$ for some $j$. Indeed, the differences $\log(a_i) - \log(a_{i-1})$ are nonincreasing, so once the sequence starts decreasing, it cannot increase again.
+\end{observation}
+
+\begin{definition}\label{def:log-concave-polynomial}
+    A polynomial $f(t) = \sum_{i=0}^m a_it^i$ with positive coefficients is \emph{log-concave} if its coefficient sequence $a_0, a_1, \dots, a_m$ is log-concave. More generally, if the coefficients are only nonnegative, we say $f$ is \emph{log-concave} if $a_i^2 \geq a_{i-1}a_{i+1}$ for $1 \leq i \leq m-1$ and the coefficient sequence has no internal zeros, i.e., there are no $i < j < k$ with $a_i, a_k > 0$ and $a_j = 0$.
+\end{definition}
+
+\begin{theorem}[Welsh--Mason conjecture]\label{thm:mason}
+    Let $A \subseteq \Bbbk^r$ be a finite spanning set, and let $f_i(A)$ denote the number of linearly independent subsets of $A$ of size $i$. Then the sequence $f_0(A), \dots, f_r(A)$ is log-concave.
+\end{theorem}
+% Conjectured by Welsh (1971) and Mason (1972). For A \subseteq \Bbbk^r as here, it was proved by Lenz (2013) using work of Huh--Katz, and for arbitrary matroids by Adiprasito--Huh--Katz (2018). In the literature, "weak Mason conjecture" usually refers to a stronger inequality (proved by Huh--Schröter--Wang), so I renamed the theorem.
+
+This extends to arbitrary matroids, and can be sharpened: the sequence is even ultra-log-concave (Anari--Liu--Oveis Gharan--Vinzant, Br\"and\'en--Huh).
+
+\begin{lemma}\label{lem:log-concave-lambda}
+    Let $f(t) = \sum_{i=0}^m a_it^i$ have positive, log-concave coefficients, and let $\lambda > 0$. Then $(1 + \lambda t)f(t)$ is also log-concave.
+\end{lemma}
+
+\begin{proof}
+    Set $a_i := 0$ for $i < 0$ and $i > m$. Note that $a_i^2 \geq a_{i-1}a_{i+1}$ for all $0 \leq i \leq m$, including the endpoints. We claim that for $1 \leq i \leq m$,
+    $$a_{i-1}a_i \geq a_{i-2}a_{i+1}.$$
+    Indeed, by log-concavity,
+    $$a_{i-1}a_i^2 - a_{i-2}a_ia_{i+1} \geq a_{i-1}^2a_{i+1} - a_{i-2}a_ia_{i+1} = a_{i+1}(a_{i-1}^2 - a_{i-2}a_i) \geq 0,$$
+    and dividing by $a_i > 0$ proves the claim. Now
+    $$(1 + \lambda t)f(t) = \sum_{i=0}^{m+1}(a_i + \lambda a_{i-1})t^i,$$
+    whose coefficients are positive, and for $1 \leq i \leq m$,
+    \begin{align*}
+        (a_i + \lambda a_{i-1})^2 - (a_{i-1} + \lambda a_{i-2})(a_{i+1} + \lambda a_i) &= (a_i^2 - a_{i-1}a_{i+1}) + \lambda(a_{i-1}a_i - a_{i-2}a_{i+1}) \\
+        &\qquad + \lambda^2(a_{i-1}^2 - a_{i-2}a_i).
+    \end{align*}
+    The first and last terms are nonnegative by log-concavity, and the middle term is nonnegative by the claim. \qed
+\end{proof}
+
+\begin{corollary}\label{cor:real-rooted-log-concave}
+    Any real-rooted polynomial with positive coefficients is log-concave.
+\end{corollary}
+
+\begin{proof}
+    Let $f(t) = \sum_{i=0}^d a_it^i$ be such a polynomial, with roots $r_1, \dots, r_d$. Since $f(t) > 0$ for $t \geq 0$, the $r_i$ are all negative. Set $\lambda_i := -r_i^{-1} > 0$. Then
+    $$f(t) = a_0(1 + \lambda_1t)\cdots(1 + \lambda_dt).$$
+    Applying \cref{lem:log-concave-lambda} repeatedly, starting with the constant polynomial $a_0$, shows that $f$ is log-concave. \qed
+\end{proof}
+
+\begin{remark}\label{rem:positive-roots}
+    If $f(t)$ is real-rooted with all roots positive and positive leading coefficient, then $g(t) := (-1)^{\deg f}f(-t)$ has negative roots and positive leading coefficient, so it has positive coefficients. Thus the coefficients of $f$ alternate in sign, and their absolute values are log-concave by \cref{cor:real-rooted-log-concave}.
+\end{remark}

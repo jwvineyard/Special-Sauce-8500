@@ -1,0 +1,194 @@
+% !TEX root = ../main.tex
+\section{Reisner's Theorem}
+\label{sec:reisner}
+\sectionmetadata{A2}{V2}
+% Assumes amsthm-style environments theorem, lemma, proposition, definition, remark; cleveref; and tikz (only for the picture).
+%\section{Reisner's theorem}
+
+There is a combinatorial characterization of the Cohen-Macaulayness of a face ring $\Bbbk[\Delta]$. Recall that for $F \in \Delta$,
+$$ {\lk}_\Delta(F) := \{G \in \Delta : G \cup F \in \Delta,\ G \cap F = \emptyset\}. $$
+The link is constructed by taking every face in $\Delta$ which contains $F$, then removing $F$ from it. Think of the following picture, where ${\lk}_\Delta(v)$ is drawn in orange:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\foreach \i in {0,...,4} \coordinate (p\i) at ({90+72*\i}:1);
+\fill[gray!15] (p0) -- (p1) -- (p2) -- (p3) -- (p4) -- cycle;
+\foreach \i in {0,...,4} \draw (0,0) -- (p\i);
+\draw[orange, very thick] (p0) -- (p1) -- (p2) -- (p3) -- (p4) -- cycle;
+\fill (0,0) circle (1.5pt) node[above right] {$v$};
+\node[orange, right] at (1.2,0) {${\lk}_\Delta(v)$};
+\end{tikzpicture}
+\end{center}
+
+It is a model of the ``sphere bundle'' around $F$: a small sphere around $F$ in the directions normal to $F$. % sphere bundle?
+The goal of this section is to prove the following theorem.
+
+\begin{theorem}[Reisner]\label{thm:reisner}
+    $\Bbbk[\Delta]$ is Cohen-Macaulay if and only if for all $F \in \Delta$ and all $i < \dim({\lk}_\Delta F)$, we have $\tilde{H}_i({\lk}_\Delta F; \Bbbk) = 0$.
+\end{theorem}
+
+In this case, we say $\Delta$ is \emph{Cohen-Macaulay} (over $\Bbbk$).
+
+\begin{remark}[upshot]
+    Every simplicial sphere is Cohen-Macaulay, since the link of every face of a simplicial sphere is a homology sphere of the same dimension as the link. Write $\dim \Delta = d - 1$, so that $\dim \Bbbk[\Delta] = d$. If we use this, then (assuming $\Bbbk$ is infinite) we can find an l.s.o.p.\ $\theta_1, \dots, \theta_d$, which must be a regular sequence. Then
+    $$ h_i = \dim_\Bbbk \big(\Bbbk[\Delta]/(\theta_1, \dots, \theta_d)\big)_i, $$
+    so Macaulay's theorem applies to the standard graded algebra $\Bbbk[\Delta]/(\theta_1, \dots, \theta_d)$:
+    $$ h_{k-1} \geq \del^k(h_k). $$ % \del^k(h_k) is the (multicomplex) lower shadow of h_k from Macaulay's theorem; this inequality is equivalent to h_k \le h_{k-1}^{<k-1>}.
+    The inequality this induces on $h_k$ is the generalized upper bound theorem. % In particular, since h_1 = n - d (n = number of vertices), h_k \le \binom{n-d+k-1}{k}: the Upper Bound Theorem for simplicial spheres.
+\end{remark} 
+
+We now discuss some facts about links. Insert Legend of Zelda pun here.
+\begin{definition}[Coning] \label{def:coning}% names for these provided by claude. 
+    Let $\Delta$ be a simplicial complex, and let $v \notin V(\Delta)$. The \emph{cone over $\Delta$ with apex $v$} is
+    $$ v * \Delta := \Delta \cup \{F \cup \{v\} : F \in \Delta\}. $$
+    For $G = \{v_1, \dots, v_k\}$ with $v_i \notin V(\Delta)$, the \emph{join of $\Delta$ with the simplex on $G$} is the iterated cone
+    $$ G * \Delta := v_1 * (v_2 * \cdots * (v_k * \Delta) \cdots). $$
+\end{definition}
+
+Equivalently, $G * \Delta = \gen{G} * \Delta$ is the join of $\Delta$ with the simplex $\gen{G} = \{H : H \subseteq G\}$. This is the notation used in \cref{lem:link-in-star} below. Note that if $\Delta$ and $G$ are nonempty, then $\tilde{H}^*(G * \Delta) = 0$. % Only G \neq \emptyset is needed: G * \Delta is a cone with apex v_1.
+
+Recall that
+$$ {\st}_\Delta F := \{G \in \Delta : F \cup G \in \Delta\}. $$
+See \cref{fig:star} for an example.
+\input{figures/fig-star}
+
+
+\begin{lemma}\label{lem:link-in-star}
+    Let $F, G \in \Delta$ with $F \in {\lk}_\Delta G$ (or equivalently, $G \in {\lk}_\Delta F$). Then
+    $$ {\lk}_{{\st}_\Delta G} F = \gen{G} * {\lk}_{{\lk}_\Delta G} F. $$
+\end{lemma} % The notes say "Let F \in \Delta and G \in lk_\Delta F. If F \in lk G, then ..."; the two conditions are equivalent, so one is redundant. What is needed is F \cup G \in \Delta and F \cap G = \emptyset. This proof has much room for improvement.
+\begin{proof}
+    By definition, $$\lk_{\lk_\Delta G} F = \{H\in \Delta :H\in \lk_\Delta G, \  H\cup F \in \lk_{\Delta}G , \  F\cap H=\varnothing\}.$$
+    We make a few observations about the conditions defining the above set. First, since $H, F\in \lk_{\Delta}G$, it is immediate that $(H\cup F ) \cap G= \varnothing$. Thus, the condition $H\cup F \in \lk_{\Delta}G$ is equivalent to $H\cup F \cup G \in \Delta$. The disjointness of $F$ and $G$ also gives $F\cap H=\varnothing \iff F\cap(G\cup H) = \varnothing$. Thus, we have
+    $$\lk_{\lk_\Delta G} F = \{ H \in \Delta : H\cap G= \varnothing, F\cap (G\cup H) = \varnothing, F\cup (G\cup H) \in \Delta\}.$$
+
+    Since $H\in\lk_{\lk_\Delta G} F \implies H\cup G \in \Delta $, we have 
+
+    $$\langle G\rangle *\lk_{\lk_\Delta G} F = \{G'\cup H \in \Delta: H\in \lk_{\lk_\Delta G} F, \ G'\subseteq G\}.$$
+    We observe that for $H' = H\cup G'$ as above, $H \in \lk_{\lk_\Delta G} F$ is equivalent to the following three conditions holding: $(H'\setminus G)\cap G =\varnothing$ (trivial), $F\cap H' =\varnothing,$ and $ F\cup(G\cup H')\in \Delta$. Noting that for any $H'\in \Delta$, we have $H' = (H'\cap G)\cup(H\setminus G)$, we have
+    \begin{align*}
+        \langle G\rangle *\lk_{\lk_\Delta G} F &= \{H'\in \Delta : F\cap H'=\varnothing,  \ G\cup(F \cup H') \in \Delta\} \\
+        &= \{H'\in \st_\Delta G: F\cap H' =\varnothing, \ F \cup H\in \st_{\Delta}G\}  \\
+        &= \lk_{\st_\Delta G}F .
+    \end{align*} \qed
+\end{proof}
+See \cref{fig:link-in-star} for an example.
+
+
+\input{figures/fig-link_in_star}
+% Maybe a worked out example instead? May be easier to understand that.
+
+\subsection{Shellability and Cohen-Macaulayness}
+
+We can use Reisner's criterion to show that any shellable complex $\Delta$ is Cohen-Macaulay. We must show that for any $\sigma \in \Delta$ and $i < \dim({\lk}_\Delta \sigma)$, we have $\tilde{H}_i({\lk}_\Delta(\sigma); \Bbbk) = 0$. Note that shellable complexes are pure. 
+
+Recall that an ordering $F_1, \dots, F_m$ of the facets of a pure complex $\Delta$ is a \emph{shelling order} if and only if for every $i < j$, there exist $k < j$ and $v \in F_j \setminus F_i$ such that
+$$ F_i \cap F_j \subseteq F_k \cap F_j = F_j \setminus \{v\}. $$
+
+\begin{lemma}\label{lem:shelling-link}
+    Let $\Delta$ be a pure $d$-dimensional complex with shelling $F_1, \dots, F_m$, and let $\sigma \in \Delta$. Let $F_{i_1}, \dots, F_{i_k}$ denote the subsequence of facets containing $\sigma$. Then $F_{i_1} \setminus \sigma, \dots, F_{i_k} \setminus \sigma$ is a shelling order on ${\lk}_\Delta(\sigma)$.
+\end{lemma}
+
+\begin{proof}
+    The facets of ${\lk}_\Delta(\sigma)$ are exactly the sets $F \setminus \sigma$ with $F$ a facet containing $\sigma$, so ${\lk}_\Delta(\sigma)$ is pure of dimension $d - |\sigma|$. Let $r < s$. Then there exist $\ell < i_s$ and $v \in F_{i_s} \setminus F_{i_r}$ such that
+    $$ F_{i_r} \cap F_{i_s} \subseteq F_\ell \cap F_{i_s} = F_{i_s} \setminus \{v\}. $$
+    Now, notice
+    $$ \sigma \subseteq F_{i_r} \cap F_{i_s} \subseteq F_\ell \cap F_{i_s} = F_{i_s} \setminus \{v\}. $$
+    So $\sigma \subseteq F_\ell$, so $F_\ell$ appears in the subsequence before $F_{i_s}$, i.e.\ $\ell = i_t$ for some $t < s$. Now $v \notin \sigma$, so $v \in (F_{i_s} \setminus \sigma) \setminus (F_{i_r} \setminus \sigma)$. And,
+    $$ (F_{i_r} \setminus \sigma) \cap (F_{i_s} \setminus \sigma) \subseteq (F_\ell \setminus \sigma) \cap (F_{i_s} \setminus \sigma) = (F_{i_s} \setminus \sigma) \setminus \{v\}. $$
+    Thus, the shelling criterion is satisfied. \qed
+\end{proof} % Notes said F_\ell appears in the subsequence "between i_r and i_s"; only \ell < i_s is guaranteed, which is all that is needed.
+
+Our desired result follows from \cref{lem:shelling-link} together with the following proposition, applied to each link ${\lk}_\Delta(\sigma)$ (including ${\lk}_\Delta(\emptyset) = \Delta$). Here and below we write $F$ for the simplex $\gen{F} = \{G : G \subseteq F\}$, and $\del F := \gen{F} \setminus \{F\}$ for its boundary.
+
+\begin{proposition}\label{prop:shellable-homology}
+    If $\Delta$ is a $d$-dimensional shellable simplicial complex with shelling $F_1, \dots, F_m$, then $\tilde{H}_i(\Delta; \Bbbk) = 0$ for all $i \neq d$. Also,
+    $$ \dim \tilde{H}_d(\Delta) = \#\Big\{\text{facets } F_j : F_j \cap \bigcup_{i<j} F_i = \del F_j\Big\}. $$
+\end{proposition}
+
+\begin{proof}
+    By induction. Set $\Delta_j := \bigcup_{i<j} F_i$, so that $\Delta_{j+1} = \Delta_j \cup F_j$ and $\Delta_{m+1} = \Delta$. The base case is $\Delta_2 = F_1$, whose reduced homology vanishes. For $j \geq 2$, Mayer-Vietoris gives 
+    $$ \cdots \ra \tilde{H}_p(\Delta_j) \oplus \tilde{H}_p(F_j) \ra \tilde{H}_p(\Delta_{j+1}) $$
+    $$ \ra \tilde{H}_{p-1}(\Delta_j \cap F_j) \ra \tilde{H}_{p-1}(\Delta_j) \oplus \tilde{H}_{p-1}(F_j) \ra \cdots $$
+    Note $\tilde{H}_*(F_j) = 0$. By the shelling condition, $\Delta_j \cap F_j$ is the union of the simplices $F_j \setminus \{v\}$ over some nonempty set of $v \in F_j$. If $\Delta_j \cap F_j \neq \del F_j$, then some $F_j \setminus \{u\}$ is missing from this union, so every simplex in it contains $u$, and $\Delta_j \cap F_j$ is a cone with apex $u$. Hence
+    $$ \tilde{H}_{p-1}(\Delta_j \cap F_j) = \begin{cases} \Bbbk & \Delta_j \cap F_j = \del F_j \text{ and } p = d, \\ 0 & \text{else}. \end{cases} $$
+    The only contributions come from the $j$ with $F_j \cap \Delta_j = \del F_j$. For these, passing from $\Delta_j$ to $\Delta_{j+1}$ increases $\dim \tilde{H}_d$ by $1$ (the map $\tilde{H}_d(\Delta_{j+1}) \ra \tilde{H}_{d-1}(\del F_j) \cong \Bbbk$ is surjective since $\tilde{H}_{d-1}(\Delta_j) = 0$ by induction), and otherwise does nothing else. \qed
+\end{proof}
+
+\subsection{Proof of Reisner's theorem}
+%%%%%%%%%%%%%% EDIT FROM HERE %%%%%%%%%%%%%%%%
+Recall that a ring $R$ is \emph{Cohen-Macaulay} if $\depth(R) = \dim(R)$.
+
+Let $S$ be a standard graded $\Bbbk$-algebra (i.e.\ generated in degree $1$), and let $\fkm=S_{\geq 1}$. Let $x_1, \dots, x_r \in S$ be homogeneous such that $\sqrt{(x_1, \dots, x_r)S} = \fkm$, and let $M$ be a nonzero finitely generated graded $S$-module. %recall the \v{C}ech complex $C^\bullet(M) = C^\bullet(x_1, \dots, x_r; M)$: % Renamed x_1, ..., x_m to x_1, ..., x_r to avoid a clash with \fkm.
+%$$ 0 \ra M \ra \bigoplus_i M_{x_i} \ra \bigoplus_{i<j} M_{x_i x_j} \ra \cdots \ra M_{x_1 \cdots x_r} \ra 0, $$
+%with $M$ in cohomological degree $0$.
+
+%\begin{definition}
+%    The \emph{local cohomology} of $M$ is $H^i_\fkm(M) := H^i(C^\bullet(M))$. (Up to isomorphism, this does not depend on the choice of $x_1, \dots, x_r$.)
+%\end{definition}
+
+%\begin{theorem}
+%    $\depth(M) = \min\{i : H^i_\fkm(M) \neq 0\}$.
+%\end{theorem}
+
+Write $\dim \Delta = d - 1$, so that $\dim \Bbbk[\Delta] = d$. To prove ($\Leftarrow$) in \cref{thm:reisner}, it suffices to show $H^i_\fkm(\Bbbk[\Delta]) = 0$ for all $i \leq d - 1$. Since $\depth \leq \dim$, this will show $\depth = d$.
+
+Let $x_1, \dots, x_n$ denote the variables corresponding to the vertices $v_1, \dots, v_n$ of $\Delta$, and identify $v_i$ with $i$, so that faces are subsets of $[n]$. For $I = \{i_1, \dots, i_k\} \subseteq [n]$, write
+$$ \Bbbk[\Delta]_I := \Bbbk[\Delta]_{x_{i_1} x_{i_2} \cdots x_{i_k}}. $$
+
+\begin{lemma}\label{lem:localization}
+    For $I = \{i_1, \dots, i_k\} \subseteq [n]$,
+    $$ \Bbbk[\Delta]_I = \begin{cases} 0 &\text{if } I \text{ is not a face of } \Delta, \\ \Bbbk[{\lk}_\Delta I][x_{i_1}^{\pm 1}, \dots, x_{i_k}^{\pm 1}] &\text{if } I \text{ is a face of } \Delta. \end{cases} $$
+\end{lemma}
+
+\begin{proof}
+    Write $x^I := x_{i_1} \cdots x_{i_k}$. The monomial $x^I$ is nonzero if and only if $I$ is a face. When you localize, you adjoin the inverse of $x^I$, so it destroys the elements annihilated by (a power of) $x^I$. So we only see monomials $x^G$ such that $G \cup I$ is a face of $\Delta$, and we get
+    $$ \Bbbk[{\st}_\Delta I][(x^I)^{-1}] = \Bbbk[{\lk}_\Delta I][x_{i_1}^{\pm 1}, \dots, x_{i_k}^{\pm 1}], $$
+    %where the equality holds since ${\st}_\Delta I = \gen{I} * {\lk}_\Delta I$, the face ring of a join is the tensor product of the face rings, and $\Bbbk[\gen{I}] = \Bbbk[x_{i_1}, \dots, x_{i_k}]$. 
+    \qed
+\end{proof}
+
+Since $\Bbbk[\Delta]_I = 0$ unless $I$ is a face, we can rewrite the \v{C}ech complex $C^\bullet = C^\bullet(x_1, \dots, x_n; \Bbbk[\Delta])$ as
+$$ 0 \ra \Bbbk[\Delta] \ra \bigoplus_v \Bbbk[\Delta]_v \ra \bigoplus_e \Bbbk[\Delta]_e \ra \bigoplus_{\dim F = 2} \Bbbk[\Delta]_F \ra \cdots, $$
+where the sums run over the vertices $v$, edges $e$, and $2$-dimensional faces $F$ of $\Delta$; in general, $C^i = \bigoplus_{F \in \Delta,\ |F| = i} \Bbbk[\Delta]_F$.
+
+Now, $\Bbbk[\Delta]$ is multigraded by $\Z^{V(\Delta)}$ (in fact by $\N^{V(\Delta)}$). This grading extends to the localizations, and hence to the complex.
+
+The $\vec{0}$-graded piece of the above complex, i.e.\ the piece corresponding to the constant terms, is
+$$ 0 \ra \Bbbk \ra \bigoplus_v \Bbbk \ra \bigoplus_e \Bbbk \ra \bigoplus_{\dim F = 2} \Bbbk \ra \cdots $$
+This is $\tilde{C}^\bullet(\Delta)[-1] = \Hom(\tilde{C}_\bullet(\Delta), \Bbbk)[-1]$, where $X[-1]^i = X^{i-1}$, so that the face $F$ sits in cohomological degree $|F|$. If $\Delta$ is a $\Bbbk$-homology sphere (of dimension $d - 1$), then we get
+$$ H^i_\fkm(\Bbbk[\Delta])_{\vec{0}} \cong \tilde{H}^{i-1}(\Delta; \Bbbk) = \begin{cases} \Bbbk & i = d, \\ 0 & \text{else}. \end{cases} $$
+
+\emph{Notation.} $\tilde{C}_{i-1}(\Delta)$ is generated by $\{F \in \Delta : |F| = i\}$. Write $\{\delta_F\}$ for the dual basis of $\tilde{C}^{i-1}(\Delta)$, so $\delta_F(G) = \delta_{FG}$.
+
+\begin{lemma}\label{lem:graded-piece}
+    Let $a \in \Z^{V(\Delta)}$. Set
+    $$ G_a := \{v_i : a_i < 0\}, \qquad H_a := \{v_i : a_i > 0\}, $$
+    and set $j := |G_a|$. Then there is an isomorphism of complexes
+    $$ \alpha \colon (C^\bullet)_a \ra \tilde{C}^\bullet({\lk}_{{\st}_\Delta H_a} G_a)[-j-1]. $$
+    (If $G_a \notin {\st}_\Delta H_a$, this is the zero complex.)
+\end{lemma}
+
+For a monomial $x^b$ ($b \in \Z^{V(\Delta)}$) in $\Bbbk[\Delta]$ or one of its localizations, write $\operatorname{supp}(b) := \{v : b(v) \neq 0\}$; for example, $\operatorname{supp}(a) = G_a \sqcup H_a$.
+
+\begin{proof}
+    By \cref{lem:localization}, for a face $F$, the graded piece $(\Bbbk[\Delta]_F)_a$ is nonzero (and then spanned by $x^a$) if and only if $G_a \subseteq F$ and $F \cup H_a \in \Delta$. Hence $(C^i)_a$ has basis $\{(x^a)_F : F \in \calB\}$, where $(x^a)_F$ denotes $x^a$ in the summand $\Bbbk[\Delta]_F$ and
+    $$ \calB = \{F \in \Delta : F \supseteq G_a,\ F \cup H_a \in \Delta,\ |F| = i\}. $$
+    Consider $F \mapsto F' := F \setminus G_a$, which induces a bijection $\calB \ra \calB'$, where
+    $$ \calB' = \{F' \in \Delta : F' \in {\lk}_{{\st}_\Delta H_a} G_a,\ |F'| = i - j\}. $$
+    Define $\alpha^i \colon (C^i)_a \ra \tilde{C}^{i-j-1}({\lk}_{{\st}_\Delta H_a} G_a)$ by
+    $$ (x^a)_F \mapsto \delta_{F \setminus G_a}. $$
+    Up to sign, this is a chain map: if we order the vertices so that those of $G_a$ come first, then for $v \notin F$ the sign of the component $\Bbbk[\Delta]_F \ra \Bbbk[\Delta]_{F \cup \{v\}}$ of the \v{C}ech differential differs from the coefficient of $\delta_{F' \cup \{v\}}$ in the coboundary of $\delta_{F'}$ by the global sign $(-1)^j$. Replacing $\alpha^i$ by $(-1)^{ij}\alpha^i$ gives an honest chain map; in any case, $\alpha$ induces isomorphisms on cohomology. \qed
+\end{proof}
+
+\begin{proof}[Proof of ($\Leftarrow$) in \cref{thm:reisner}]
+    By \cref{lem:graded-piece}, for every $a \in \Z^{V(\Delta)}$,
+    $$ H^i_\fkm(\Bbbk[\Delta])_a \cong \tilde{H}^{i-|G_a|-1}({\lk}_{{\st}_\Delta H_a} G_a). $$
+    Recall that the hypothesis for Reisner's theorem is that for all $F \in \Delta$ and $i < \dim({\lk}_\Delta F)$, $\tilde{H}_i({\lk}_\Delta F; \Bbbk) = 0$. Over a field, $\tilde{H}^i(X; \Bbbk) \cong \Hom(\tilde{H}_i(X; \Bbbk), \Bbbk)$, so the same vanishing holds for reduced cohomology. Now, by \cref{lem:link-in-star} (with $F = G_a$ and $G = H_a$),
+    $$ {\lk}_{{\st}_\Delta H_a} G_a = \gen{H_a} * {\lk}_{{\lk}_\Delta H_a} G_a $$
+    (if $G_a \cup H_a \notin \Delta$, both sides are void). Its homology vanishes if $H_a \neq \emptyset$, since it is then a cone. If $H_a = \emptyset$, then ${\st}_\Delta H_a = \Delta$, so we get
+    $$ H^i_\fkm(\Bbbk[\Delta])_a \cong \tilde{H}^{i-|G_a|-1}({\lk}_\Delta G_a). $$
+    Now, $\dim {\lk}_\Delta G_a = d - 1 - |G_a|$, since the hypothesis forces $\Delta$ to be pure (if $G_a \notin \Delta$, the link is void and there is nothing to show). So if $i < d$, then $i - |G_a| - 1 < \dim {\lk}_\Delta G_a$, and hence $H^i_\fkm(\Bbbk[\Delta])_a$ vanishes for $i < d$. Since this is true for all $a$, $H^i_\fkm(\Bbbk[\Delta]) = 0$ for all $i < d$. Hence, $\depth(\Bbbk[\Delta]) \geq d$, and so it must equal $d$. \qed
+\end{proof}
+% Purity (used above, not in the handwritten notes): if the hypothesis holds, every link lk_\Delta G is pure, by induction on dim lk_\Delta G. If dim lk_\Delta G >= 1, then lk_\Delta G is connected (\tilde H_0 = 0); for each vertex v of lk_\Delta G, lk_{lk_\Delta G}(v) = lk_\Delta(G \cup v) is pure by induction, so all facets of lk_\Delta G containing v have the same dimension; the endpoints of an edge lie in a common facet, so by connectedness lk_\Delta G is pure. Take G = \emptyset.
+% (=>) is not proved in the notes, but follows from the same formula: if \Bbbk[\Delta] is CM then H^i_\fkm(\Bbbk[\Delta]) = 0 for i < d. For F \in \Delta take a = -\sum_{v \in F} e_v, so G_a = F and H_a = \emptyset; this gives \tilde H^q(lk_\Delta F) = 0 for all q < d - 1 - |F|, which covers all q < dim lk_\Delta F.

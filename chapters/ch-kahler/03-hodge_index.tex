@@ -1,0 +1,65 @@
+\section{The Hodge index theorem}
+\label{sec:hodge-index}
+\sectionmetadata{A1}{V1}
+
+Throughout this section, $A^*$ is a real PDA of dimension $d \geq 2$. Let $\calK \subseteq A^1$ be a set of elements such that $A^*$ satisfies $\HR(\ell)$, and hence $\HL(\ell)$, for all $\ell \in \calK$.
+
+We first record what the K\"ahler package says in the lowest two degrees. By \cref{prop:lefschetz-decomp-stmt},
+$$A^0 = P^0_\ell, \qquad A^1 = P^1_\ell \oplus \ell P^0_\ell = P^1_\ell \oplus \R\ell.$$
+
+\begin{lemma}\label{lem:vol-ell-d-positive}
+    For $\ell \in \calK$, we have $\Vol(\ell^d) > 0$.
+\end{lemma}
+
+\begin{proof}
+    $A^0 = P^0_\ell$ is spanned by $1$, and $\HR(\ell)$ says that $Q^0_\ell$ is positive definite on $P^0_\ell$. Hence
+    $$0 < Q^0_\ell(1, 1) = (-1)^0\Vol(1 \cdot \ell^d \cdot 1) = \Vol(\ell^d).$$
+    \qed
+\end{proof}
+
+\begin{proposition}\label{prop:lorentzian}
+    Let $\ell \in \calK$, and let $r := \dim_\R A^1$. Then the symmetric bilinear form
+    $$-Q^1_\ell\colon A^1 \times A^1 \to \R, \qquad (x, y) \mapsto \Vol(\ell^{d-2}xy)$$
+    is nondegenerate with inertia $(1, r-1)$, i.e., it has one positive and $r-1$ negative eigenvalues. In particular, it is positive definite on the line $\R\ell$ and negative definite on $P^1_\ell$. In a suitable basis adapted to $A^1 = \R\ell \oplus P^1_\ell$, its Gram matrix is $\diag(1, -1, \dots, -1)$.
+\end{proposition}
+
+\begin{proof}
+    By definition, $Q^1_\ell(a_1, a_2) = -\Vol(\ell^{d-2}a_1a_2)$, so $-Q^1_\ell(x, y) = \Vol(\ell^{d-2}xy)$, as claimed.
+
+    On the line $\R\ell$: taking $\ell = \ell \cdot 1 \in \ell P^0_\ell$, we get
+    $$Q^1_\ell(\ell, \ell) = -\Vol(\ell^{d-2} \cdot \ell \cdot \ell) = -\Vol(\ell^d) < 0$$
+    by \cref{lem:vol-ell-d-positive}. So $-Q^1_\ell$ is positive on $\R\ell$.
+
+    On $P^1_\ell$: $\HR(\ell)$ says that $Q^1_\ell$ is positive definite there, so $-Q^1_\ell$ is negative definite there.
+
+    The two pieces are orthogonal: for $a \in P^1_\ell$,
+    $$Q^1_\ell(a, \ell) = -\Vol(\ell^{d-2}a\ell) = -\Vol(\ell^{d-1}a) = 0,$$
+    since $d - 1 = d - 2 \cdot 1 + 1$, so $a \in P^1_\ell$ means $\ell^{d-1}a = 0$. (This is also a special case of \cref{lem:decomp-orthogonal-stmt}.)
+
+    Since $A^1 = \R\ell \oplus P^1_\ell$ is an orthogonal decomposition with one positive and $r-1$ negative directions, the inertia is $(1, r-1)$. In particular, the form is nondegenerate, as it must be by \cref{lem:HL-iff-nondeg-stmt}. \qed
+\end{proof}
+
+\begin{theorem}[Hodge index theorem]\label{thm:hodge-index}
+    Let $\beta \in \calK$ and $\alpha \in A^1$. Then
+    $$\Vol(\beta^{d-2}\alpha^2)\Vol(\beta^d) \leq \Vol(\beta^{d-1}\alpha)^2,$$
+    with equality if and only if $\alpha \in \R\beta$.
+\end{theorem}
+
+\begin{proof}
+    If $\alpha = c\beta$, then both sides equal $c^2\Vol(\beta^d)^2$. So assume $\alpha$ and $\beta$ are linearly independent, and let $V := \Span(\alpha, \beta) \subseteq A^1$, a $2$-dimensional subspace. We show that $\det(-\restr{Q^1_\beta}{V}) < 0$, and compute this determinant in the basis $\{\alpha, \beta\}$.
+
+    \emph{Step 1: $-\restr{Q^1_\beta}{V}$ is indefinite.} By \cref{prop:lorentzian}, $-Q^1_\beta(\beta, \beta) > 0$. Also, $A^1 = P^1_\beta \oplus \R\beta$, so there is $t \in \R$ with $\alpha - t\beta \in P^1_\beta$, and $\alpha - t\beta \neq 0$ because $\alpha \notin \R\beta$. Thus $\{\beta, \alpha - t\beta\}$ is a basis of $V$, and in this basis the Gram matrix of $-\restr{Q^1_\beta}{V}$ is $\left[\begin{smallmatrix} + & 0 \\ 0 & - \end{smallmatrix}\right]$: the off-diagonal entries vanish by the orthogonality in \cref{prop:lorentzian}, the first entry is positive, and the second is negative since $-Q^1_\beta$ is negative definite on $P^1_\beta$. In particular, the determinant in this basis is negative.
+
+    \emph{Step 2: the determinant in the basis $\{\alpha, \beta\}$.} Changing basis by a matrix $S$ multiplies the determinant of the Gram matrix by $(\det S)^2 > 0$, so the sign of the determinant does not depend on the basis, and it is again negative. In the basis $\{\alpha, \beta\}$, the Gram matrix is
+    $$\begin{bmatrix} -Q^1_\beta(\alpha, \alpha) & -Q^1_\beta(\alpha, \beta) \\ -Q^1_\beta(\beta, \alpha) & -Q^1_\beta(\beta, \beta) \end{bmatrix} = \begin{bmatrix} \Vol(\beta^{d-2}\alpha^2) & \Vol(\beta^{d-1}\alpha) \\ \Vol(\beta^{d-1}\alpha) & \Vol(\beta^d) \end{bmatrix},$$
+    whose determinant is $\Vol(\beta^{d-2}\alpha^2)\Vol(\beta^d) - \Vol(\beta^{d-1}\alpha)^2 < 0$. This is the claimed inequality, which is strict when $\alpha \notin \R\beta$. \qed
+\end{proof}
+
+\begin{corollary}\label{cor:top-log-concavity}
+    Let $\alpha \in A^1$, and let $\beta \in \ol{\calK}$, the closure of $\calK$. With $\mu_i = \Vol(\beta^i\alpha^{d-i})$ as in \cref{def:numbers-from-A},
+    $$\mu_{d-2}\mu_d \leq \mu_{d-1}^2.$$
+\end{corollary}
+
+\begin{proof}
+    For $\beta \in \calK$, this is \cref{thm:hodge-index}. Both sides are polynomial in $\beta$, hence continuous, so the inequality persists for $\beta \in \ol{\calK}$. \qed
+\end{proof}

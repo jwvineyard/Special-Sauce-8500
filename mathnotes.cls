@@ -7,10 +7,19 @@
 %% the left.
 %%
 %% The theorem environments themselves live in mathnotes-envs.sty, which this
-%% class loads for you.
+%% class loads for you. Blocks up to ten lines prefer an even split.
+%% A short block can use three lines per side when four would not fit.
+%% Longer blocks fill the page while reserving four lines at the end.
+%% To change the defaults in your preamble (measured in body lines):
+%%   \renewcommand{\mnminlines}{4}       preferred minimum
+%%   \renewcommand{\mnbalancelines}{10}  balance blocks up to this height
 %%
 %% Compile with pdfLaTeX (twice, for cross-references and the table of
 %% contents).  Overleaf-compatible; no shell-escape, no external tools.
+%%
+%% Optional section scores go immediately after \section and its \label:
+%%   \sectionmetadata{A3}{V2}
+%% A full build writes <jobname>-outline.md. Selective builds leave it alone.
 %%
 %% Class options
 %% -------------
@@ -26,11 +35,11 @@
 %%                        new line                      (default: breakhead)
 %%   hidelinks            black links, for printing
 %%
-%% Version 1.0, 2026/09/14.  Public domain / CC0 -- do what you like with it.
+%% Version 1.3, 2026/12/30.  Public domain / CC0 -- do what you like with it.
 %%
 
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesClass{mathnotes}[2026/09/14 v1.0 Modern mathematical course notes]
+\ProvidesClass{mathnotes}[2026/12/30 v1.3 Modern mathematical course notes]
 
 \RequirePackage{etoolbox}
 
@@ -216,6 +225,11 @@
 % ---------------------------------------------------------------------------
 
 \RequirePackage{titlesec}
+\RequirePackage{needspace}
+% titlesec uses these break hooks only before a free-standing heading,
+% so successive headings retain the usual no-break connection.
+\newcommand{\sectionbreak}{\Needspace{6\baselineskip}\addpenalty{\@secpenalty}}
+\newcommand{\subsectionbreak}{\Needspace{6\baselineskip}\addpenalty{\@secpenalty}}
 \RequirePackage{titletoc}
 
 \newcommand{\mnheadfont}{\sffamily}
@@ -241,12 +255,12 @@
 
 % -- sections ---------------------------------------------------------------
 \titleformat{\section}
-  {\normalfont\mnheadfont\bfseries\Large\color{mnInk}}
+  {\normalfont\mnheadfont\bfseries\Large\color{mnInk}\ifvmode\nobreak\fi}
   {\color{mnAccent}\thesection}{0.7em}{}
 \titlespacing*{\section}{0pt}{24pt plus 5pt minus 3pt}{9pt}
 
 \titleformat{\subsection}
-  {\normalfont\mnheadfont\bfseries\large\color{mnInk}}
+  {\normalfont\mnheadfont\bfseries\large\color{mnInk}\ifvmode\nobreak\fi}
   {\color{mnAccent}\thesubsection}{0.65em}{}
 \titlespacing*{\subsection}{0pt}{18pt plus 4pt minus 2pt}{7pt}
 
@@ -404,6 +418,7 @@
 % lines) and registers a name for each environment.  Add the structural ones
 % here, in a hook registered afterwards so that cleveref already exists.
 \RequirePackage{mathnotes-envs}
+\RequirePackage{sectionmetadata}
 
 \AtEndPreamble{%
   \@ifpackageloaded{cleveref}{%

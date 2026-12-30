@@ -1,0 +1,169 @@
+\section{Hard Lefschetz and Hodge--Riemann}
+\label{sec:HL-HR}
+\sectionmetadata{A1}{V1}
+
+Throughout this section, $A^*$ is a $d$-dimensional Poincar\'e duality algebra over $\Bbbk$, and $\ell \in A^1$. Recall from \cref{def:HL} that for $0 \leq q \leq d/2$,
+$$L^q_\ell\colon A^q \to A^{d-q}, \qquad a \mapsto \ell^{d-2q}a,$$
+and that $\HL(\ell)$ says every $L^q_\ell$ is an isomorphism. Note that $L^q_\ell$ factors as
+$$A^q \xrightarrow{\ell} A^{q+1} \xrightarrow{\ell} \cdots \xrightarrow{\ell} A^{d-q},$$
+so under $\HL(\ell)$, the first arrow is injective for every $q < d/2$, as in \cref{prop:HL-injective}, giving $\dim A^q \leq \dim A^{q+1}$ for $q < d/2$; dually, the last arrow is surjective, giving $\dim A^{d-q-1} \geq \dim A^{d-q}$. Together with Poincar\'e duality, this shows that the sequence $h_0, \dots, h_d$ of graded ranks is symmetric and unimodal.
+
+Unless stated otherwise, the arguments in this section work over an arbitrary field $\Bbbk$. Whenever positive definiteness is involved, we assume $\Bbbk = \R$.
+
+Recall that $P^q_\ell = \{a \in A^q : \ell^{d-2q+1}a = 0\}$ (\cref{def:primitive}).
+
+\begin{lemma}\label{lem:primitive-splitting}
+    Let $0 \leq q \leq d/2 - 1$. If $L^q_\ell$ is an isomorphism, then
+    $$A^{q+1} = P^{q+1}_\ell \oplus \ell A^q.$$
+\end{lemma}
+
+\begin{proof}
+    Let $x \in P^{q+1}_\ell \cap \ell A^q$. Primitivity in degree $q+1$ says that $\ell^{d-2(q+1)+1}x = \ell^{d-2q-1}x = 0$. Write $x = \ell y$ with $y \in A^q$. Then
+    $$0 = \ell^{d-2q-1}x = \ell^{d-2q-1}\ell y = \ell^{d-2q}y = L^q_\ell(y),$$
+    and since $L^q_\ell$ is injective, $y = 0$, hence $x = 0$. Thus the sum is direct.
+
+    Now let $x \in A^{q+1}$. Then $\ell^{d-2q-1}x \in A^{d-q}$, and $L^q_\ell$ is surjective onto $A^{d-q}$, so there exists $y \in A^q$ with
+    $$\ell^{d-2q}y = \ell^{d-2q-1}x.$$
+    Therefore $\ell^{d-2q-1}(x - \ell y) = 0$, i.e., $x - \ell y \in P^{q+1}_\ell$, and $x = (x - \ell y) + \ell y$ with $\ell y \in \ell A^q$. \qed
+\end{proof}
+
+\begin{proposition*}[Lefschetz decomposition, \cref{prop:lefschetz-decomp-stmt}]
+    Suppose $A^*$ satisfies $\HL(\ell)$. Then for every $0 \leq q \leq d/2$,
+    $$A^q = P^q_\ell \oplus \ell P^{q-1}_\ell \oplus \cdots \oplus \ell^qP^0_\ell = \bigoplus_{p=0}^q \ell^{q-p}P^p_\ell.$$
+\end{proposition*}
+
+\begin{proof}
+    We induct on $q$. For $q = 0$, we must check that $A^0 = P^0_\ell$: indeed, $\ell^{d+1}a \in A^{d+1} = 0$ for every $a \in A^0$, so all of $A^0$ is primitive.
+
+    Now assume $A^q = \bigoplus_{p=0}^q \ell^{q-p}P^p_\ell$ with $q + 1 \leq d/2$. \Cref{lem:primitive-splitting} gives $A^{q+1} = P^{q+1}_\ell \oplus \ell A^q$, and multiplying the inductive hypothesis by $\ell$ gives
+    $$\ell A^q = \sum_{p=0}^q \ell^{q+1-p}P^p_\ell.$$
+    This sum is again direct: multiplication by $\ell$ is injective on $A^q$ because $q < d/2$ (\cref{prop:HL-injective}), so it carries a direct sum decomposition to a direct sum decomposition. Hence $A^{q+1} = \bigoplus_{p=0}^{q+1}\ell^{q+1-p}P^p_\ell$. \qed
+\end{proof}
+
+\begin{corollary}\label{cor:dim-primitive}
+    Under $\HL(\ell)$, for $0 \leq q \leq d/2$,
+    $$\dim P^q_\ell = \dim A^q - \dim A^{q-1},$$
+    where $A^{-1} := 0$.
+\end{corollary}
+
+\begin{proof}
+    For $q = 0$, the formula follows from $P^0_\ell = A^0$ and $A^{-1} = 0$. Now assume $q \geq 1$. By \cref{lem:primitive-splitting} applied with $q - 1$ in place of $q$, $A^q = P^q_\ell \oplus \ell A^{q-1}$, and multiplication by $\ell$ is injective on $A^{q-1}$ since $q - 1 < d/2$. So $\dim A^q = \dim P^q_\ell + \dim A^{q-1}$. \qed
+\end{proof}
+
+\subsection{The string decomposition}
+
+Fix $\ell$ with $\HL(\ell)$, and for each $0 \leq i \leq d/2$, set $m_i := \dim P^i_\ell$. Choose a basis $x_{i,1}, \dots, x_{i,m_i}$ of each $P^i_\ell$. When $\Bbbk = \R$, choose these bases to be $Q^i_\ell$-orthogonal.
+
+\begin{lemma}\label{lem:power-injective}
+    Let $0 \leq p \leq q$ with $p + q \leq d$, and suppose $\HL(\ell)$. Then $\ell^{q-p}\colon P^p_\ell \to A^q$ is injective.
+\end{lemma}
+
+\begin{proof}
+    If $a \in P^p_\ell$ with $\ell^{q-p}a = 0$, then multiplying by $\ell^{d-p-q}$ (a nonnegative power, since $p + q \leq d$) gives $\ell^{d-2p}a = L^p_\ell(a) = 0$, so $a = 0$. \qed
+\end{proof}
+
+\begin{proposition}[Basis of $A^*$]\label{prop:string-basis}
+    Suppose $A^*$ satisfies $\HL(\ell)$. Then
+    $$\{\ell^ax_{i,j} : 0 \leq i \leq d/2,\ 1 \leq j \leq m_i,\ 0 \leq a \leq d-2i\}$$
+    is a basis of $A^*$. Equivalently, for every $0 \leq q \leq d$,
+    $$A^q = \bigoplus_{0 \leq i \leq \min(q, d-q)} \ell^{q-i}P^i_\ell.$$
+\end{proposition}
+
+\begin{proof}
+    For $q \leq d/2$, the displayed decomposition is \cref{prop:lefschetz-decomp-stmt}, since then $\min(q, d-q) = q$. For $q > d/2$, apply the isomorphism $L^{d-q}_\ell\colon A^{d-q} \to A^q$, which is multiplication by $\ell^{2q-d}$. It carries the summand $\ell^{(d-q)-i}P^i_\ell$ of $A^{d-q}$ onto $\ell^{q-i}P^i_\ell$, and being an isomorphism, it carries a direct sum decomposition onto one. Since $\min(d-q, q) = d-q$, this is the stated decomposition of $A^q$.
+
+    Finally, $\ell^{q-i}x_{i,1}, \dots, \ell^{q-i}x_{i,m_i}$ is a basis of $\ell^{q-i}P^i_\ell$ by \cref{lem:power-injective}, and the condition $i \leq \min(q, d-q)$ is exactly $i \leq q \leq d-i$, i.e., $q = i + a$ with $0 \leq a \leq d-2i$. \qed
+\end{proof}
+
+\begin{remark}[Strings]\label{rem:string-decomp}
+    For fixed $i$ and $j$, the span
+    $$\Span(x_{i,j}, \ell x_{i,j}, \dots, \ell^{d-2i}x_{i,j})$$
+    is a $(d-2i+1)$-dimensional subspace, stable under multiplication by $\ell$, and isomorphic as a graded $\Bbbk[t]$-module to $(\Bbbk[t]/(t^{d-2i+1}))(-i)$. Here $t$ is a formal variable of degree one acting by multiplication by $\ell$, and $M(-i)^q = M^{q-i}$. \Cref{prop:string-basis} therefore gives the \emph{string decomposition}
+    $$A^* \cong \bigoplus_{0 \leq i \leq d/2} \big((\Bbbk[t]/(t^{d-2i+1}))(-i)\big)^{\oplus m_i}$$
+    as graded $\Bbbk[t]$-modules. In characteristic zero, this is the algebraic form of the decomposition into irreducible $\lsl_2$-representations: a class in $P^i_\ell$ generates a string of length $d - 2i + 1$, running from degree $i$ up to degree $d - i$, exactly as pictured in \cref{rem:primitive-meaning}. The string decomposition does not use the orthogonality of the primitive bases, so it holds over any field $\Bbbk$.
+\end{remark}
+
+\begin{lemma}\label{lem:string-orthogonal}
+    Suppose the primitive bases are $Q^i_\ell$-orthogonal. Then for every $0 \leq q \leq d/2$, the basis $\{\ell^{q-i}x_{i,j}\}$ of $A^q$ from \cref{prop:string-basis} is $Q^q_\ell$-orthogonal, and each of its vectors has nonzero self-pairing.
+\end{lemma}
+
+\begin{proof}
+    Strings with different starting degrees are orthogonal by \cref{lem:decomp-orthogonal-stmt}, proved in \cref{subsec:HR-form}. For two different basis vectors in the same $P^i_\ell$, and $i \leq q \leq d/2$, we have
+    $$Q^q_\ell(\ell^{q-i}x_{i,1}, \ell^{q-i}x_{i,2}) = (-1)^q\Vol(\ell^{d-2i}x_{i,1}x_{i,2}) = (-1)^{q-i}Q^i_\ell(x_{i,1}, x_{i,2}) = 0.$$
+    The same computation shows $Q^q_\ell(\ell^{q-i}x_{i,j}, \ell^{q-i}x_{i,j}) = (-1)^{q-i}Q^i_\ell(x_{i,j}, x_{i,j})$. The restriction of $Q^i_\ell$ to $P^i_\ell$ is nondegenerate by \cref{lem:HL-iff-nondeg-stmt} and the orthogonality in \cref{lem:decomp-orthogonal-stmt}. Thus each vector in the chosen orthogonal basis of $P^i_\ell$ has nonzero self-pairing. \qed
+\end{proof}
+
+\begin{example}
+    By \cref{ex:truncated} and \cref{lem:tensor-PDA}, $A^* := \R[x, y]/(x^2, y^2) \cong \R[x]/(x^2) \otimes_\R \R[y]/(y^2)$ is a PDA of dimension $2$, with
+    $$A^0 = \R \cdot 1, \qquad A^1 = \R x \oplus \R y, \qquad A^2 = \R xy.$$
+    Take $\ell = x + y$. The degree-one Lefschetz map is the identity, so $\HL(\ell)$ says that $\ell^2\colon A^0 \to A^2$ is an isomorphism. Is this true? We have $\ell^2 \cdot 1 = (x + y)^2 = 2xy$. This is nonzero, so the map between these one-dimensional spaces is an isomorphism, and $\HL(\ell)$ holds. What are the primitive pieces?
+
+    We have $P^0_\ell = \R$, $\ell P^0_\ell = \R(x + y)$ and $\ell^2P^0_\ell = \R xy$. In degree one, $P^1_\ell = \R(x - y)$, since $\ell(ax + by) = (a + b)xy$. Thus $A^1 = P^1_\ell \oplus \ell P^0_\ell = \R(x - y) \oplus \R(x + y)$.
+\end{example}
+
+\begin{example}
+    What happens in characteristic two? Let $A^* := \Bbbk[x, y]/(x^2, y^2)$ with $\operatorname{char}\Bbbk = 2$. For every $\ell = ax + by$, we have $\ell^2 = a^2x^2 + 2abxy + b^2y^2 = 0$, so $\HL(\ell)$ fails for every $\ell \in A^1$.
+\end{example}
+
+\subsection{The Hodge--Riemann form}\label{subsec:HR-form}
+
+Return to a PDA over an arbitrary field $\Bbbk$. For $0 \leq q \leq d/2$, recall from \cref{def:HR-form} the Hodge--Riemann form
+$$Q^q_\ell\colon A^q \times A^q \to \Bbbk, \qquad (a_1, a_2) \mapsto (-1)^q\Vol(a_1L^q_\ell(a_2)).$$
+
+\begin{lemma*}[\cref{lem:HL-iff-nondeg-stmt}]
+    Let $\ell \in A^1$. The following are equivalent:
+    \begin{enumerate}
+        \item[(1)] $A^*$ satisfies $\HL(\ell)$;
+        \item[(2)] $Q^q_\ell$ is nondegenerate for all $0 \leq q \leq d/2$.
+    \end{enumerate}
+\end{lemma*}
+
+\begin{proof}
+    Up to the nonzero scalar $(-1)^q$, the linear map $A^q \to \Hom_\Bbbk(A^q, \Bbbk)$ associated to $Q^q_\ell$ is the composition
+    $$A^q \xrightarrow{L^q_\ell} A^{d-q} \xrightarrow{\sim} \Hom_\Bbbk(A^q, \Bbbk),$$
+    where the second map is the Poincar\'e duality isomorphism $z \mapsto [y \mapsto \Vol(zy)]$. So it is an isomorphism if and only if $L^q_\ell$ is an isomorphism. \qed
+\end{proof}
+
+\begin{lemma*}[\cref{lem:decomp-orthogonal-stmt}]
+    Assuming $\HL(\ell)$, the Lefschetz decomposition of $A^q$ is orthogonal with respect to $Q^q_\ell$ for $0 \leq q \leq d/2$.
+\end{lemma*}
+
+\begin{proof}
+    Fix $0 \leq q \leq d/2$, and let $0 \leq q_1 < q_2 \leq q$. Let $x_1 \in \ell^{q_1}P^{q-q_1}_\ell$ and $x_2 \in \ell^{q_2}P^{q-q_2}_\ell$, and write $x_1 = \ell^{q_1}a_1$ and $x_2 = \ell^{q_2}a_2$ with $a_1 \in P^{q-q_1}_\ell$ and $a_2 \in P^{q-q_2}_\ell$. Expanding the definition and using primitivity,
+    \begin{align*}
+        Q^q_\ell(x_1, x_2) &= (-1)^q\Vol(\ell^{d-2q}(\ell^{q_1}a_1)(\ell^{q_2}a_2)) \\
+        &= (-1)^q\Vol((\ell^{d-2(q-q_1)+1}a_1)(\ell^{q_2-q_1-1}a_2)) = 0,
+    \end{align*}
+    since $\ell^{d-2(q-q_1)+1}a_1 = 0$ and $q_2 - q_1 - 1 \geq 0$. \qed
+\end{proof}
+
+%Recall the definition of the Hodge Riemann
+%\begin{definition*}
+%    Let $k=\R$. We say $A^*$ satisfies $HR(\ell)$ if $A^*$ has $HL(\ell)$ and $Q_\ell^q$ is positive definite on $P_\ell^q $ for all $ q\leq d/2$.
+%\end{definition*}
+
+Recall the Hodge--Riemann property (\cref{def:HR}), and recall that the \emph{signature} of a real symmetric bilinear form is $n_+ - n_-$, where $n_+$ and $n_-$ are the numbers of positive and negative eigenvalues of its Gram matrix.
+
+\begin{proposition}\label{prop:HR-signature}
+    Let $A^*$ be a real PDA, and let $\ell \in A^1$. The following are equivalent:
+    \begin{enumerate}
+        \item[(1)] $A^*$ satisfies $\HR(\ell)$;
+        \item[(2)] for every $0 \leq q \leq d/2$, the form $Q^q_\ell$ on $A^q$ is nondegenerate with signature
+        $$\sum_{p=0}^q (-1)^{q-p}(\dim_\R A^p - \dim_\R A^{p-1}),$$
+        where $A^{-1} := 0$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    Suppose first that $\HR(\ell)$ holds. Then $\HL(\ell)$ holds, so each $Q^q_\ell$ is nondegenerate by \cref{lem:HL-iff-nondeg-stmt}. By \cref{prop:lefschetz-decomp-stmt,lem:decomp-orthogonal-stmt},
+    $$A^q = P^q_\ell \oplus \ell P^{q-1}_\ell \oplus \cdots \oplus \ell^qP^0_\ell$$
+    is an orthogonal decomposition. For $a, b \in P^p_\ell$,
+    $$Q^q_\ell(\ell^{q-p}a, \ell^{q-p}b) = (-1)^{q-p}Q^p_\ell(a, b).$$
+    Since $Q^p_\ell$ is positive definite on $P^p_\ell$, $\ell^{q-p}$ is injective on $P^p_\ell$ (\cref{lem:power-injective}), and $\dim P^p_\ell = \dim A^p - \dim A^{p-1}$ by \cref{cor:dim-primitive}, adding the signatures gives the stated formula.
+
+    Conversely, suppose (2) holds. Nondegeneracy gives $\HL(\ell)$ by \cref{lem:HL-iff-nondeg-stmt}. For $q = 0$, the stated signature is $1 = \dim A^0$, so $Q^0_\ell$ is positive definite on $P^0_\ell = A^0$. Now let $1 \leq q \leq d/2$, and write $s_q$ for the stated signature on $A^q$. In the orthogonal decomposition $A^q = P^q_\ell \oplus \ell A^{q-1}$, the form on $\ell A^{q-1}$ is identified with $-Q^{q-1}_\ell$ via the isomorphism $\ell\colon A^{q-1} \to \ell A^{q-1}$, since
+    $$Q^q_\ell(\ell a, \ell b) = -Q^{q-1}_\ell(a, b).$$
+    Therefore
+    $$\operatorname{signature}(\restr{Q^q_\ell}{P^q_\ell}) = s_q + s_{q-1} = \dim A^q - \dim A^{q-1} = \dim P^q_\ell.$$
+    This restriction is nondegenerate, since $Q^q_\ell$ is and the decomposition is orthogonal, so all of its eigenvalues are positive. Thus $\HR(\ell)$ holds. \qed
+\end{proof}

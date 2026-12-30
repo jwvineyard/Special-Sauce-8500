@@ -1,0 +1,306 @@
+\section{Tensors and the K\"ahler package}\label{sec:tensors-kahler}
+\sectionmetadata{A3}{V2}
+
+Throughout this section, we assume that $\Bbbk = \R$. Our goal is to show that the tensor product of two algebras satisfying the K\"ahler package again satisfies the K\"ahler package. Before considering tensor products, it is helpful to have a simple example.
+
+\begin{example}[A truncated polynomial algebra]\label{ex:truncated-kahler}
+    Recall from \cref{ex:truncated} that $A^* = \R[x]/(x^{d+1})$ is a PDA of dimension $d$, with $\Vol(x^d) = 1$. We claim that $A^*$ satisfies $\HL(\ell)$ and $\HR(\ell)$ for $\ell = x$.
+
+    First, observe that $A^q = \R x^q$ for $0 \leq q \leq d$. For every $q \leq d/2$, the Lefschetz map $L^q_\ell\colon A^q \to A^{d-q}$ sends $x^q$ to $\ell^{d-2q}x^q = x^{d-q}$. Since both spaces are one-dimensional, this is an isomorphism. Thus $A^*$ satisfies $\HL(\ell)$.
+
+    To verify $\HR(\ell)$, we calculate the primitive subspaces. Recall that
+    $$P^q_\ell = \ker(\ell^{d-2q+1}\colon A^q \to A^{d-q+1}).$$
+    In degree zero, $\ell^{d+1} = x^{d+1} = 0$, so $P^0_\ell = A^0 = \R$. On the other hand, for $1 \leq q \leq d/2$, we have $\ell^{d-2q+1}x^q = x^{d-q+1} \neq 0$. As $A^q$ is one-dimensional, we conclude that $P^q_\ell = 0$ for every $1 \leq q \leq d/2$. Thus we only need to check that $Q^0_\ell$ is positive definite on $P^0_\ell$, and indeed
+    $$Q^0_\ell(1, 1) = \Vol(\ell^d) = \Vol(x^d) = 1 > 0.$$
+    Hence $A^*$ also satisfies $\HR(\ell)$.
+\end{example}
+
+\subsection{Tensor products of truncated polynomial algebras}\label{subsec:tensor-single-string}
+
+Consider
+$$A^* = \R[x]/(x^{d_1+1}) \otimes_\R \R[y]/(y^{d_2+1}).$$
+By \cref{lem:tensor-PDA}, this is a PDA of dimension $d = d_1 + d_2$. We identify it with
+$$A^* \cong \R[x, y]/(x^{d_1+1}, y^{d_2+1}),$$
+where $x$ denotes $x \otimes 1$ and $y$ denotes $1 \otimes y$. The product volume map is determined by $\Vol(x^{d_1}y^{d_2}) = 1$. Each factor has its own Lefschetz element, and on the tensor product, we take their sum:
+$$\ell = x \otimes 1 + 1 \otimes y = x + y.$$
+
+\begin{proposition}\label{prop:two-truncated-kahler}
+    Let $0 < d_1 \leq d_2$. Then $A^* = \R[x, y]/(x^{d_1+1}, y^{d_2+1})$, with $\Vol(x^{d_1}y^{d_2}) = 1$, satisfies $\HL(\ell)$ and $\HR(\ell)$ for $\ell = x + y$.
+\end{proposition}
+
+The assumption $d_1 \leq d_2$ is harmless, since we may interchange the two factors, and the case $d_1 = 0$ is \cref{ex:truncated-kahler}. Unlike in \cref{ex:truncated-kahler}, the graded pieces of $A^*$ need not be one-dimensional. To prove the proposition, we will calculate the matrices of the forms $Q^q_\ell$ and determine their signatures.
+
+\begin{remark}\label{rem:tensor-projective-spaces}
+    The algebra $A^*$ is the real cohomology ring of $\CP^{d_1} \times \CP^{d_2}$, with cohomological degree $2q$ placed in degree $q$. Thus the proposition also follows from the classical hard Lefschetz and Hodge--Riemann theorems. We will give a combinatorial proof.
+\end{remark}
+
+\subsection{The Hilbert function and primitive dimensions}\label{subsec:tensor-hilbert}
+
+Recall from \cref{lem:HL-iff-nondeg-stmt} that $\HL(\ell)$ is equivalent to the nondegeneracy of $Q^q_\ell$ for every $0 \leq q \leq d/2$. By \cref{prop:HR-signature}, $\HR(\ell)$ holds if and only if these forms are nondegenerate and have signatures
+$$\operatorname{signature}(Q^q_\ell) = \sum_{p=0}^q (-1)^{q-p}(\dim A^p - \dim A^{p-1}),$$
+where $A^{-1} := 0$. This formula depends only on the dimensions of the graded pieces, so to determine what $\operatorname{signature}(Q^q_\ell)$ should be, we calculate those first, using the Hilbert series
+$$H(A^*, t) = \sum_{p=0}^d \dim_\R(A^p)t^p.$$
+
+\begin{lemma}\label{lem:tensor-hilbert}
+    Let $A^* = \R[x, y]/(x^{d_1+1}, y^{d_2+1})$ with $0 < d_1 \leq d_2$, and write $h_p := \dim_\R A^p$. Then
+    $$h_p = \begin{cases} p+1, & 0 \leq p \leq d_1, \\ d_1+1, & d_1 \leq p \leq d_2, \\ d-p+1, & d_2 \leq p \leq d. \end{cases}$$
+    In particular, $h_q = \min(q, d_1) + 1$ for $0 \leq q \leq d/2$.
+\end{lemma}
+
+\begin{proof}
+    The monomials $x^iy^j$ with $0 \leq i \leq d_1$ and $0 \leq j \leq d_2$ form a basis of $A^*$. Since $x^iy^j$ has degree $i + j$,
+    $$H(A^*, t) = \sum_{i=0}^{d_1}\sum_{j=0}^{d_2} t^{i+j} = (1 + t + \cdots + t^{d_1})(1 + t + \cdots + t^{d_2}).$$
+    In degree $p$, the basis consists of the monomials $x^iy^{p-i}$ with $0 \leq i \leq d_1$ and $0 \leq p - i \leq d_2$, i.e., with
+    $$\max(0, p - d_2) \leq i \leq \min(p, d_1).$$
+    For $0 \leq p \leq d_1$, this gives $p + 1$ monomials; for $d_1 \leq p \leq d_2$, it gives $d_1 + 1$ monomials; and for $d_2 \leq p \leq d$, it gives $d_1 - (p - d_2) + 1 = d - p + 1$ monomials. Since $d_1 \leq d/2 \leq d_2$, the formula for $h_q$ in the lower half of the grading follows from the first two cases. \qed
+\end{proof}
+
+So the dimensions of the graded pieces of $A^*$ increase by one until degree $d_1$, remain constant through degree $d_2$, and then decrease by one, as pictured below. If $d_1 = d_2$, the constant portion has length zero.
+
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.62cm,font=\small]
+    \draw[->] (-0.25,0)--(6.8,0) node[right] {$p$};
+    \draw[->] (0,-0.2)--(0,4.25) node[above] {$h_p$};
+    \draw[thick] (0,1)--(2,3)--(4,3)--(6,1);
+    \foreach \x/\y in {0/1,2/3,4/3,6/1} \fill (\x,\y) circle (2pt);
+    \draw[dashed,gray] (0,3)--(2,3) (2,0)--(2,3) (4,0)--(4,3) (6,0)--(6,1);
+    \node[left] at (0,1) {$1$};
+    \node[left] at (0,3) {$d_1+1$};
+    \node[below] at (0,0) {$0$};
+    \node[below] at (2,0) {$d_1$};
+    \node[below] at (4,0) {$d_2$};
+    \node[below] at (6,0) {$d$};
+\end{tikzpicture}
+\end{center}
+
+\begin{corollary}\label{cor:tensor-primitive-dimensions}
+    Assuming $\HL(\ell)$,
+    $$\dim P^q_\ell = h_q - h_{q-1} = \begin{cases} 1, & 0 \leq q \leq d_1, \\ 0, & d_1 < q \leq d/2, \end{cases}$$
+    where $h_{-1} := 0$. Hence every nonzero primitive subspace is one-dimensional, and there are no new primitive classes after degree $d_1$.
+\end{corollary}
+
+\begin{proof}
+    This follows from \cref{cor:dim-primitive} and \cref{lem:tensor-hilbert}. \qed
+\end{proof}
+
+We have not yet proved $\HL(\ell)$. Once we do, checking $\HR(\ell)$ will amount to checking the sign of a form on each of these one-dimensional spaces.
+
+\subsection{A determinant criterion}\label{subsec:tensor-determinants}
+
+For $0 \leq q \leq d_1$, the signature required by \cref{prop:HR-signature} is
+$$s_q = \sum_{p=0}^q (-1)^{q-p} = \begin{cases} 1, & q \text{ even}, \\ 0, & q \text{ odd}. \end{cases}$$
+Let $n_+$ and $n_-$ denote the numbers of positive and negative eigenvalues of a nondegenerate form on $A^q$ with this signature. Since $\dim A^q = q + 1$, we have $n_+ + n_- = q + 1$ and $n_+ - n_- = s_q$, so
+$$n_- = \frac{q + 1 - s_q}{2} = \floor*{\frac{q+1}{2}}.$$
+The determinant of the form has sign $(-1)^{n_-}$. If $q = 2m$, then $n_- = m$; if $q = 2m + 1$, then $n_- = m + 1$. In either case, $n_-$ has the same parity as $q(q+1)/2$. Therefore $\HR(\ell)$ requires
+$$(-1)^{q(q+1)/2}\det Q^q_\ell > 0,$$
+where $\det Q^q_\ell$ is the determinant of the Gram matrix with respect to a chosen basis. Its sign does not depend on the basis, since changing basis multiplies the determinant by a positive square. This characterization is important enough to be written as a lemma.
+
+%In general, the sign of a determinant does not determine the signature of a symmetric form. In our case, the one-dimensional primitive spaces allow us to recover the signs one degree at a time.
+
+\begin{lemma}\label{lem:tensor-determinant-criterion}
+    For the algebra $A^*$ above and $\ell \in A^1$, the following are equivalent:
+    \begin{enumerate}
+        \item[(1)] $A^*$ satisfies $\HL(\ell)$ and $\HR(\ell)$;
+        \item[(2)] $(-1)^{q(q+1)/2}\det Q^q_\ell > 0$ for every $0 \leq q \leq d_1$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    The implication (1) $\Rightarrow$ (2) is the signature calculation above. Conversely, assume (2).
+
+    We first prove $\HL(\ell)$. For $0 \leq q \leq d_1$, the determinant is nonzero, so $Q^q_\ell$ is nondegenerate, and the degreewise argument in the proof of \cref{lem:HL-iff-nondeg-stmt} shows that $L^q_\ell$ is an isomorphism. It remains to treat $d_1 < q \leq d/2$. In degree $d_1$, the isomorphism just established is
+    $$L^{d_1}_\ell = \ell^{d_2-d_1}\colon A^{d_1} \to A^{d_2},$$
+    which factors as
+    $$A^{d_1} \xrightarrow{\ell} A^{d_1+1} \xrightarrow{\ell} \cdots \xrightarrow{\ell} A^{d_2}.$$
+    Every space in this sequence has dimension $d_1 + 1$. The first map is injective because the composite is, and hence it is an isomorphism; removing it, the remaining composite is again an isomorphism. Repeating this argument shows that every map in the sequence is an isomorphism. For $d_1 < q \leq d/2$, both $q$ and $d - q$ lie between $d_1$ and $d_2$, so $L^q_\ell$ is a composite of maps in this sequence, and hence is an isomorphism. This proves $\HL(\ell)$.
+
+    Now we prove $\HR(\ell)$. By \cref{cor:tensor-primitive-dimensions}, each $P^q_\ell$ with $0 \leq q \leq d_1$ is one-dimensional. In degree zero, $P^0_\ell = A^0$ and $\det Q^0_\ell > 0$, so $Q^0_\ell$ is positive definite on $P^0_\ell$.
+
+    Let $1 \leq q \leq d_1$. By \cref{lem:primitive-splitting,lem:decomp-orthogonal-stmt},
+    $$A^q = P^q_\ell \oplus \ell A^{q-1}$$
+    is an orthogonal decomposition for $Q^q_\ell$, and for $a, b \in A^{q-1}$, we have $Q^q_\ell(\ell a, \ell b) = -Q^{q-1}_\ell(a, b)$. Choose $0 \neq z \in P^q_\ell$ and a basis $a_1, \dots, a_q$ of $A^{q-1}$. Since multiplication by $\ell$ is injective on $A^{q-1}$, the vectors $z, \ell a_1, \dots, \ell a_q$ form a basis of $A^q$, and in these bases, orthogonality gives
+    $$\det Q^q_\ell = Q^q_\ell(z, z)(-1)^q\det Q^{q-1}_\ell.$$
+    Therefore
+    $$Q^q_\ell(z, z) = \frac{(-1)^{q(q+1)/2}\det Q^q_\ell}{(-1)^{(q-1)q/2}\det Q^{q-1}_\ell} > 0,$$
+    since $q(q+1)/2 - (q-1)q/2 = q$. Thus $Q^q_\ell$ is positive definite on $P^q_\ell$. Finally, $P^q_\ell = 0$ for $d_1 < q \leq d/2$, so there is nothing more to check in these degrees. Hence $\HR(\ell)$ holds. \qed
+\end{proof}
+
+\subsection{The Gram matrices}\label{subsec:tensor-gram}
+
+We return to the specific case $\ell = x + y$. By \cref{lem:tensor-determinant-criterion}, it is enough to calculate the signs of the determinants $\det Q^q_\ell$ for $0 \leq q \leq d_1$. Fix such a $q$. A basis of $A^q$ is given by
+$$e_i := x^iy^{q-i}, \qquad 0 \leq i \leq q.$$
+
+\begin{lemma}\label{lem:tensor-gram}
+    For $0 \leq i, j \leq q$,
+    $$Q^q_\ell(e_i, e_j) = (-1)^q\binom{d_1+d_2-2q}{d_1-i-j},$$
+    where we take $\binom{N}{r} := 0$ when $r < 0$ or $r > N$.
+\end{lemma}
+
+\begin{proof}
+    By definition, $Q^q_\ell(e_i, e_j) = (-1)^q\Vol((x+y)^{d-2q}x^{i+j}y^{2q-i-j})$, and $\Vol$ picks out the coefficient of $x^{d_1}y^{d_2}$. This is the coefficient of $x^{d_1-i-j}y^{d_2-2q+i+j}$ in $(x+y)^{d-2q}$, which is $\binom{d_1+d_2-2q}{d_1-i-j}$ by the binomial theorem. \qed
+\end{proof}
+
+Set
+$$M_q := \left[\binom{d_1+d_2-2q}{d_1-i-j}\right]_{0 \leq i, j \leq q}.$$
+By \cref{lem:tensor-gram}, the Gram matrix of $Q^q_\ell$ is $(-1)^qM_q$. It has $q + 1$ rows, so
+$$\det Q^q_\ell = (-1)^{q(q+1)}\det M_q = \det M_q.$$
+Thus we must show that
+$$(-1)^{q(q+1)/2}\det M_q > 0.$$
+Recall that $\binom{N}{r}$ counts lattice paths with $r$ east steps and $N - r$ north steps, since we may choose which $r$ of the $N$ steps go east. We will build a graph-theoretic interpretation of the matrix $M_q$ based on this idea, and use it to show that $M_q$ has the desired property.
+
+\subsection{The Lindstr\"om--Gessel--Viennot lemma}\label{subsec:tensor-lgv}
+
+\begin{definition}\label{def:tensor-path-matrix}
+    A \emph{directed graph} is a graph with a direction assigned to each edge; it is \emph{acyclic} if it has no directed cycle. Let $\Gamma$ be a finite directed acyclic graph, and give each edge $e$ a weight $w(e) \in \R$. A \emph{directed path} is a path that follows the directions of its edges. If $\gamma = e_1\cdots e_m$ is such a path, its \emph{weight} is
+    $$w(\gamma) := w(e_1)\cdots w(e_m),$$
+    and a path of length zero has weight $1$. Choose distinct starting vertices $P_0, \dots, P_{n-1} \in V(\Gamma)$ and distinct ending vertices $T_0, \dots, T_{n-1} \in V(\Gamma)$; a starting vertex is allowed to be an ending vertex. The \emph{path matrix} is the matrix $M$ with entries
+    $$M_{ij} := \sum_{\gamma\colon P_i \to T_j} w(\gamma).$$
+\end{definition}
+
+By the definition of the determinant,
+$$\det M = \sum_{\sigma \in S_n}\operatorname{sgn}(\sigma)\prod_{i=0}^{n-1}\Big(\sum_{\gamma_i\colon P_i \to T_{\sigma(i)}} w(\gamma_i)\Big).$$
+Expanding a product on the right amounts to choosing one path from each $P_i$ to $T_{\sigma(i)}$ and multiplying their weights. This leads to the following terminology.
+
+\begin{definition}\label{def:path-system}
+    A \emph{path system} is a permutation $\sigma \in S_n$ together with paths $\gamma_i\colon P_i \to T_{\sigma(i)}$ for $0 \leq i \leq n-1$; we denote it by $(\sigma, \vec\gamma)$. Its \emph{weight} is $w(\vec\gamma) := \prod_i w(\gamma_i)$, and its \emph{sign} is $\operatorname{sgn}(\sigma)$. It is \emph{nonintersecting} if no two of its paths share a vertex, including their endpoints.
+\end{definition}
+
+Thus $\det M$ is the signed sum of the weights of all path systems. The next theorem says that only the nonintersecting path systems contribute to this sum.
+
+\begin{theorem}[Lindstr\"om--Gessel--Viennot]\label{thm:tensor-lgv}
+    With the notation above,
+    $$\det M = \sum_{(\sigma, \vec\gamma) \text{ nonintersecting}} \operatorname{sgn}(\sigma)w(\vec\gamma).$$
+\end{theorem}
+
+\begin{proof}
+    We define a sign-reversing involution $\varphi$ on the set of intersecting path systems. Let $(\sigma, \vec\gamma)$ be an intersecting path system. Let $i$ be the lowest index such that $\gamma_i$ shares a vertex with another path in $\vec\gamma$, let $v$ be the first vertex along $\gamma_i$ that lies on another path, and let $j$ be the lowest index other than $i$ such that $v$ lies on $\gamma_j$. By the minimality of $i$, we have $j > i$. Write
+    $$\gamma_i = \alpha_i\beta_i, \qquad \gamma_j = \alpha_j\beta_j,$$
+    where $\alpha_i$ and $\alpha_j$ end at $v$, and $\beta_i$ and $\beta_j$ start at $v$, and set
+    $$\tilde\gamma_i := \alpha_i\beta_j, \qquad \tilde\gamma_j := \alpha_j\beta_i.$$
+    Let $\tau := \sigma \circ (i\ j)$, and let $\varphi(\sigma, \vec\gamma)$ be the path system with permutation $\tau$ obtained by replacing $\gamma_i$ and $\gamma_j$ with $\tilde\gamma_i$ and $\tilde\gamma_j$, respectively, leaving all other paths unchanged. An example is illustrated below.
+
+    \begin{center}
+    \begin{tikzpicture}[x=0.85cm,y=0.8cm,font=\small]
+        \begin{scope}
+            \draw[thick,blue!70!black,->] (0,1)--(1.5,0)--(3,1);
+            \draw[thick,orange!85!black,dashed,->] (0,-1)--(1.5,0)--(3,-1);
+            \fill (1.5,0) circle (2pt) node[above] {$v$};
+            \node[left] at (0,1) {$P_i$}; \node[left] at (0,-1) {$P_j$};
+            \node[right] at (3,1) {$T_{\sigma(i)}$}; \node[right] at (3,-1) {$T_{\sigma(j)}$};
+            \node at (1.5,-1.6) {before};
+        \end{scope}
+        \node at (5,0) {$\longrightarrow$};
+        \begin{scope}[xshift=6cm]
+            \draw[thick,blue!70!black,->] (0,1)--(1.5,0)--(3,-1);
+            \draw[thick,orange!85!black,dashed,->] (0,-1)--(1.5,0)--(3,1);
+            \fill (1.5,0) circle (2pt) node[above] {$v$};
+            \node[left] at (0,1) {$P_i$}; \node[left] at (0,-1) {$P_j$};
+            \node[right] at (3,1) {$T_{\sigma(i)}$}; \node[right] at (3,-1) {$T_{\sigma(j)}$};
+            \node at (1.5,-1.6) {after};
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+
+    The new path system is again intersecting, since $\tilde\gamma_i$ and $\tilde\gamma_j$ both pass through $v$, and $\varphi$ chooses the same $i$, $v$ and $j$ for it. Indeed, the paths with index less than $i$ are unchanged and meet neither $\gamma_i$ nor $\gamma_j$, hence neither $\tilde\gamma_i$ nor $\tilde\gamma_j$. The vertices of $\tilde\gamma_i$ before $v$ are those of $\gamma_i$ before $v$, which lie on no other path of $\vec\gamma$, and also not on $\beta_i$, since $\gamma_i$ has no repeated vertices. Finally, the set of indices of paths through $v$ is unchanged. It follows that $\varphi$ is an involution.
+
+    The same edges occur with the same multiplicities, so the weight is unchanged, while the permutation changes from $\sigma$ to $\sigma \circ (i\ j)$, which has the opposite sign. Thus
+    $$\operatorname{sgn}(\sigma)w(\vec\gamma) = -\operatorname{sgn}(\tau)w(\varphi(\sigma, \vec\gamma)).$$
+    Since $\varphi$ is an involution without fixed points, the intersecting path systems in the sum cancel in pairs. The result follows. \qed
+\end{proof}
+
+\subsection{The lattice-path calculation}\label{subsec:tensor-path-application}
+
+Recall that $(M_q)_{ij} = \binom{d_1+d_2-2q}{d_1-i-j}$. To show that $(-1)^{q(q+1)/2}\det M_q > 0$ using \cref{thm:tensor-lgv}, it is enough to find a directed graph $\Gamma$ with starting vertices $P_0, \dots, P_q$ and ending vertices $T_0, \dots, T_q$ such that the path matrix is $M_q$, every nonintersecting path system has sign $(-1)^{q(q+1)/2}$, and at least one nonintersecting path system exists.
+
+Since $\binom{N}{r}$ counts lattice paths with $r$ east steps and $N - r$ north steps, we want vertices of $\Z^2$ such that $T_j$ is $d_1 - i - j$ steps east and $d_2 - 2q + i + j$ steps north of $P_i$, so that every path has length $N := d_1 + d_2 - 2q$. So we set
+$$P_i := (i - d_1, q - i), \qquad T_j := (-j, d_2 - q + j), \qquad 0 \leq i, j \leq q.$$
+Then $T_j - P_i = (d_1 - i - j, d_2 - 2q + i + j)$, as required.
+
+Let $\Gamma$ be the lattice graph on the points of $\Z^2$ in the rectangle $[-d_1, 0] \times [0, d_2]$, with horizontal edges directed east and vertical edges directed north, and give every edge weight $1$. This is a finite acyclic graph, since the coordinate sum increases along each edge. Since $q \leq d_1 \leq d_2$, all the vertices $P_i$ and $T_j$ lie in the rectangle, and every north-and-east path between them stays in the rectangle. A path from $P_i$ to $T_j$ is determined by choosing which of its $N$ steps are its $d_1 - i - j$ east steps, so
+$$\#\{\gamma\colon P_i \to T_j\} = \binom{d_1+d_2-2q}{d_1-i-j} = (M_q)_{ij}.$$
+If either coordinate of $T_j - P_i$ is negative, no such path exists, and the binomial coefficient is zero. Thus $M_q$ is the path matrix of $\Gamma$ for these starting and ending vertices.
+
+For example, with $d_1 = 3$, $d_2 = 5$ and $q = 2$, the following is a nonintersecting path system.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7,font=\small]
+    \draw[step=1,gray!30,very thin] (-3,0) grid (0,5);
+    \draw[dashed,gray] (-3,2)--(-1,0);
+    \draw[dashed,gray] (-2,5)--(0,3);
+    \draw[very thick,blue!70!black,->] (-3,2)--(-2,2)--(-2,5);
+    \draw[very thick,orange!85!black,->] (-2,1)--(-1,1)--(-1,4);
+    \draw[very thick,teal!70!black,->] (-1,0)--(0,0)--(0,3);
+    \foreach \x/\y/\lab in {-3/2/P_0,-2/1/P_1,-1/0/P_2} {
+        \fill (\x,\y) circle (2pt) node[below left] {$\lab$};
+    }
+    \foreach \x/\y/\lab in {-2/5/T_2,-1/4/T_1,0/3/T_0} {
+        \fill (\x,\y) circle (2pt) node[above right] {$\lab$};
+    }
+\end{tikzpicture}
+\end{center}
+
+To use \cref{thm:tensor-lgv}, we must determine which endpoint permutations can occur in a nonintersecting path system.
+
+\begin{lemma}\label{lem:tensor-path-systems}
+    Let $\Gamma$, $P_i$ and $T_j$ be as above. Every nonintersecting path system has endpoint permutation $\sigma(i) = q - i$, and at least one nonintersecting path system exists.
+\end{lemma}
+
+\begin{proof}
+    Each step of a path increases the coordinate sum by $1$. All starting vertices have coordinate sum $q - d_1$, and all ending vertices have coordinate sum $d_2 - q$, so every path in a path system has exactly $N$ steps, and after $t$ steps it is at a vertex with coordinate sum $q - d_1 + t$. Write $X_i(t)$ for the first coordinate of the vertex of $\gamma_i$ after $t$ steps.
+
+    Let $(\sigma, \vec\gamma)$ be nonintersecting, and let $i < j$. Then $X_i(0) = i - d_1 < j - d_1 = X_j(0)$. At each step, each of $X_i$ and $X_j$ increases by $0$ or $1$, so $X_j(t) - X_i(t)$ changes by at most $1$ at each step. If it ever became negative, it would be $0$ at some time $t$, and then $\gamma_i$ and $\gamma_j$ would both be at the vertex with first coordinate $X_i(t)$ and coordinate sum $q - d_1 + t$, which is impossible. Hence $X_i(N) < X_j(N)$, i.e., $-\sigma(i) < -\sigma(j)$. So $\sigma$ is decreasing, and $\sigma(i) = q - i$.
+
+    For existence, let $\gamma_i$ go east $d_1 - q$ steps from $P_i = (i - d_1, q - i)$ and then north $d_2 - q$ steps, ending at $(i - q, d_2 - i) = T_{q-i}$. Let $i < j$. The horizontal segments of $\gamma_i$ and $\gamma_j$ are at different heights, and their vertical segments are at different first coordinates $i - q < j - q$. The horizontal segment of $\gamma_i$ lies to the left of the first coordinate $j - q$ of the vertical segment of $\gamma_j$, and the horizontal segment of $\gamma_j$ lies below the height $q - i$ at which the vertical segment of $\gamma_i$ starts. So these paths are pairwise disjoint. \qed
+\end{proof}
+
+We may now finish the proof that $A^*$ satisfies $\HL(\ell)$ and $\HR(\ell)$.
+
+\begin{proof}[Proof of \cref{prop:two-truncated-kahler}]
+    By \cref{lem:tensor-path-systems}, every nonintersecting path system has the reversing permutation of $q + 1$ objects. This permutation has $\binom{q+1}{2}$ inversions, so its sign is $(-1)^{q(q+1)/2}$. Since every edge has weight $1$, \cref{thm:tensor-lgv} gives
+    $$(-1)^{q(q+1)/2}\det M_q = \#\{\text{nonintersecting path systems}\},$$
+    and the right side is positive by the existence part of \cref{lem:tensor-path-systems}. Since $\det Q^q_\ell = \det M_q$, we obtain $(-1)^{q(q+1)/2}\det Q^q_\ell > 0$ for every $0 \leq q \leq d_1$. By \cref{lem:tensor-determinant-criterion}, $A^*$ satisfies $\HL(\ell)$ and $\HR(\ell)$. \qed
+\end{proof}
+
+\begin{corollary}\label{cor:two-truncated-char-zero}
+    Let $\Bbbk$ be any field of characteristic zero, and let $0 < d_1 \leq d_2$. Then $\Bbbk[x, y]/(x^{d_1+1}, y^{d_2+1})$ satisfies $\HL(x + y)$.
+\end{corollary}
+
+\begin{proof}
+    The computation in \cref{lem:tensor-gram} works over any field, so the Gram matrices of the forms $Q^q_{x+y}$ are $\pm M_q$, which have integer entries. The proof of \cref{prop:two-truncated-kahler} shows that their determinants are nonzero integers, and these remain nonzero in $\Bbbk$. Thus the forms are nondegenerate in degrees $0 \leq q \leq d_1$, and the argument with the constant-dimensional graded pieces in the proof of \cref{lem:tensor-determinant-criterion} gives $\HL(x + y)$ in every degree $q \leq d/2$. \qed
+\end{proof}
+
+\subsection{The tensor product theorem}\label{subsec:tensor-general}
+
+Let $A_1^*$ and $A_2^*$ be PDAs of dimensions $d_1$ and $d_2$, respectively, with volume maps
+$$\Vol_1\colon A_1^{d_1} \to \R, \qquad \Vol_2\colon A_2^{d_2} \to \R.$$
+By \cref{lem:tensor-PDA}, $A^* := A_1^* \otimes_\R A_2^*$ is a PDA of dimension $d = d_1 + d_2$, with volume map
+$$\Vol\colon A^d = A_1^{d_1} \otimes_\R A_2^{d_2} \to \R, \qquad \Vol(a_1 \otimes a_2) = \Vol_1(a_1)\Vol_2(a_2).$$
+
+\begin{theorem}\label{thm:tensor-kahler}
+    Let $\ell_1 \in A_1^1$ and $\ell_2 \in A_2^1$, and set
+    $$\ell := \ell_1 \otimes 1 + 1 \otimes \ell_2.$$
+    \begin{enumerate}
+        \item[(1)] If $A_1^*$ satisfies $\HL(\ell_1)$ and $A_2^*$ satisfies $\HL(\ell_2)$, then $A^*$ satisfies $\HL(\ell)$.
+        \item[(2)] If $A_1^*$ satisfies $\HR(\ell_1)$ and $A_2^*$ satisfies $\HR(\ell_2)$, then $A^*$ satisfies $\HR(\ell)$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    By \cref{rem:string-decomp}, the strings give decompositions of graded $\R[t]$-modules
+    $$A_1^* \cong \bigoplus_{0 \leq i \leq d_1/2}\big((\R[t]/(t^{d_1-2i+1}))(-i)\big)^{\oplus m_i}, \qquad A_2^* \cong \bigoplus_{0 \leq j \leq d_2/2}\big((\R[t]/(t^{d_2-2j+1}))(-j)\big)^{\oplus n_j},$$
+    where $t$ acts by $\ell_1$ and $\ell_2$, respectively, $m_i = \dim P^i_{\ell_1}$ and $n_j = \dim P^j_{\ell_2}$. These are decompositions of graded modules, not of algebras. Tensoring them gives a decomposition of $A^*$ into graded summands, one for each pair consisting of a string of $A_1^*$ and a string of $A_2^*$, and each summand is stable under multiplication by $\ell$.
+
+    Consider the summand coming from the strings of basis vectors $z_1 \in P^i_{\ell_1}$ and $z_2 \in P^j_{\ell_2}$, and set $a := d_1 - 2i$ and $b := d_2 - 2j$. By \cref{lem:power-injective}, it has basis $\ell_1^rz_1 \otimes \ell_2^sz_2$ for $0 \leq r \leq a$ and $0 \leq s \leq b$. Since $\ell_1^{a+1}z_1 = 0$ and $\ell_2^{b+1}z_2 = 0$, the map
+    $$\ell_1^rz_1 \otimes \ell_2^sz_2 \mapsto X^rY^s$$
+    identifies this summand with $B^* := \R[X, Y]/(X^{a+1}, Y^{b+1})$, shifted up in degree by $i + j$, in such a way that multiplication by $\ell$ corresponds to multiplication by $X + Y$. Note that $a + b = d - 2(i + j)$, so the summand occupies degrees $i + j$ through $d - i - j$, and for $p$ in this range, $d - 2p = (a + b) - 2(p - i - j)$.
+
+    (1) For $p \leq d/2$, the map $L^p_\ell = \ell^{d-2p}\colon A^p \to A^{d-p}$ is the direct sum of its restrictions to the summands. A summand with $i + j > p$ is zero in degrees $p$ and $d - p$. For a summand with $i + j \leq p$, the restriction is identified with $L^{p-i-j}_{X+Y}$ on $B^*$, which is an isomorphism: by \cref{prop:two-truncated-kahler} if $a, b > 0$ (interchanging $X$ and $Y$ if necessary), and by \cref{ex:truncated-kahler} if $a = 0$ or $b = 0$. The hard Lefschetz property of $B^*$ does not depend on its volume map. Hence $A^*$ satisfies $\HL(\ell)$.
+
+    (2) Now suppose both factors satisfy the Hodge--Riemann property, and choose the primitive bases to be orthogonal, so that $c_1 := Q^i_{\ell_1}(z_1, z_1) > 0$ and $c_2 := Q^j_{\ell_2}(z_2, z_2) > 0$. Extend $\Vol_1$ and $\Vol_2$ by $0$ outside the top degree. If $u$ and $w$ lie in different strings of $A_1^*$, then $\Vol_1(\ell_1^euw) = 0$ for all $e$: by primitivity if the strings start in different degrees, and by the orthogonality of the primitive basis otherwise, as in the proof of \cref{lem:string-orthogonal}. On the other hand, $\Vol_1(\ell_1^{a-r-r'}(\ell_1^rz_1)(\ell_1^{r'}z_1)) = (-1)^ic_1$. The same holds for $A_2^*$. Expanding $\ell^{d-2p}$ by the binomial theorem, only the terms of bidegree $(d_1, d_2)$ contribute to $\Vol$. So distinct summands are orthogonal for $Q^p_\ell$, and within the summand above, for $r + s = r' + s' = p - i - j =: q$,
+    $$Q^p_\ell(\ell_1^rz_1 \otimes \ell_2^sz_2, \ell_1^{r'}z_1 \otimes \ell_2^{s'}z_2) = (-1)^p\binom{d-2p}{a-r-r'}(-1)^ic_1(-1)^jc_2 = c_1c_2(-1)^q\binom{a+b-2q}{a-r-r'}.$$
+    As in the proof of \cref{lem:tensor-gram}, this is $c_1c_2Q^q_{X+Y}(X^rY^s, X^{r'}Y^{s'})$, where $B^*$ has volume map $\Vol(X^aY^b) = 1$. Since the identification with $B^*$ commutes with multiplication by $\ell$, it identifies the primitive vectors of the summand in degree $p$ with $P^q_{X+Y}$, on which $Q^q_{X+Y}$ is positive definite by \cref{prop:two-truncated-kahler} or \cref{ex:truncated-kahler}. Finally, since $\ell$ preserves each summand, $P^p_\ell$ is the direct sum of the primitive vectors of the summands, and this sum is orthogonal for $Q^p_\ell$. Hence $Q^p_\ell$ is positive definite on $P^p_\ell$ for every $p \leq d/2$, and together with (1), $A^*$ satisfies $\HR(\ell)$. \qed
+\end{proof}
+
+\begin{remark}
+    Part (1) also holds over any field $\Bbbk$ of characteristic zero, with the same proof, using \cref{cor:two-truncated-char-zero} in place of \cref{prop:two-truncated-kahler}. (\Cref{ex:truncated-kahler} shows $\HL(x)$ for $\Bbbk[x]/(x^{d+1})$ over any field.) No choice of orthogonal bases is needed to prove $\HL$.
+\end{remark}

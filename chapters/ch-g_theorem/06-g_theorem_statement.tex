@@ -1,0 +1,119 @@
+\section{Statement of the $g$-theorem}
+\label{sec:state_g_theorem}
+\sectionmetadata{A0}{V0}
+
+\begin{theorem}[$g$-theorem]\label{thm:g-theorem}
+    A vector $(h_0, h_1, \dots, h_d)$ of positive integers is the $h$-vector of some simplicial $d$-dimensional convex polytope if and only if
+    \begin{enumerate}
+        \item[(1)] $h_0 = 1$;
+        \item[(2)] $h_i = h_{d-i}$ for $i = 0, \dots, \floor{(d-1)/2}$;
+        \item[(3)] $(g_0, g_1, \dots, g_{\floor{d/2}})$ is an $M$-sequence, where $g_0 := 1$ and $g_i := h_i - h_{i-1}$ for $i \geq 1$.
+    \end{enumerate}
+\end{theorem}
+% The notes call this the g-conjecture (McMullen); necessity is due to Stanley and sufficiency to Billera--Lee. The notes write g_{d/2} for g_{\floor{d/2}}. Positivity of the h_i is automatic from (1)--(3).
+
+Condition (3) means that $g_k \geq 0$ and $g_{k-1} \geq \del^k(g_k)$ for all $1 \leq k \leq \floor{d/2}$. By Macaulay's theorem, this condition implies that there is a standard graded Artinian algebra $A$ with
+$$\operatorname{Hilb}(A, t) = \sum_{i=0}^{\floor{d/2}} g_i t^i.$$
+% The notes omit g_k \geq 0. As in the remark in the Reisner section, \del^k(g_k) is the multicomplex lower shadow of g_k, and g_{k-1} \geq \del^k(g_k) is equivalent to g_k \leq g_{k-1}^{<k-1>}. The notes have \floor{(d-1)/2} as the upper limit of the sum; it should be \floor{d/2}.
+
+\begin{remark}[Strategy for $\Rightarrow$]\label{rem:g-necessity-strategy}
+    We only need to check (3), since (1) is clear and (2) is the Dehn--Sommerville relations. Let $\Delta$ be the boundary complex of the polytope, and consider
+    $$A := \Bbbk[\Delta]/(\theta_1, \dots, \theta_d),$$
+    where $\theta_1, \dots, \theta_d$ is an l.s.o.p., which is a regular sequence by \cref{thm:hsop-regular}. Show that there is a \emph{Lefschetz element} $\ell \in A_1$, i.e., an element such that
+    $$\ell^{d-2i}\colon A_i \to A_{d-i}$$
+    is an isomorphism for all $i \leq d/2$. This implies that $\ell\colon A_i \to A_{i+1}$ is injective for $i < d/2$ and surjective for $i + 1 > d/2$. Hence
+    $$\operatorname{Hilb}(A/(\ell), t) = g_0 + g_1t + \cdots + g_{\floor{d/2}}t^{\floor{d/2}},$$
+    so (3) follows from Macaulay's theorem, since $A/(\ell)$ is standard graded.
+\end{remark}
+% Since \theta_1, \dots, \theta_d is a regular sequence of linear forms, \operatorname{Hilb}(A, t) = h(\Delta, t). A Lefschetz element exists over \Q or \R when the polytope is rational, by the hard Lefschetz theorem for the associated toric variety (Stanley), and every simplicial polytope is combinatorially equivalent to a rational one. The notes write A^i for the graded pieces; I used A_i, as in the previous sections. The notes don't mention the surjectivity or the final appeal to Macaulay's theorem.
+
+\begin{remark}[Strategy for $\Leftarrow$]
+    Construct a simplicial sphere with the given $h$-vector, and then show that it is the boundary of a polytope.
+\end{remark}
+
+\subsection{Sufficiency for simplicial spheres}
+
+Recall that for a $(d-1)$-dimensional simplicial complex $\Delta$, $f_i$ denotes the number of $i$-dimensional faces of $\Delta$,
+$$f(t) := \sum_{j=-1}^{d-1} f_j t^{j+1},$$
+and the $h$-polynomial $h(t) = \sum_{i=0}^d h_i t^i$ of $\Delta$ is
+$$h(t) := (1-t)^d f\Big(\frac{t}{1-t}\Big) = \sum_{j=0}^d f_{j-1}t^j(1-t)^{d-j}.$$
+We write $f(\Delta, t)$, $h(\Delta, t)$, $f_j(\Delta)$ and $h_i(\Delta)$ when we need to specify $\Delta$, and we set $g_0(\Delta) := h_0(\Delta)$ and $g_i(\Delta) := h_i(\Delta) - h_{i-1}(\Delta)$ for $i \geq 1$.
+% The notes write f(t) = \sum_j f_j t^{j-1}; the exponent must be j + 1 for the formula for h(t) to hold.
+
+Dehn--Sommerville: if $\Delta$ is the boundary of a polytope, then $h_i = h_{d-i}$. By Gorensteinity arguments, this is also true for simplicial spheres (\cref{rem:gorenstein-plan,thm:gorenstein-star}).
+
+Let $\Delta$ be shellable, with shelling order of facets $F_1, F_2, \dots, F_w$, and set
+$$\Delta_k := \bigcup_{j=1}^k F_j.$$
+Then $\Delta_{k-1} \cap F_k$ is a union of $\sigma(F_k)$ facets $G^k_1, \dots, G^k_{\sigma(F_k)}$ of $\del F_k$. These are exactly the facets of $\del F_k$ that contain the $(d-1-\sigma(F_k))$-face $\bigcap_{i=1}^{\sigma(F_k)} G^k_i$. Now
+$$h(\Delta_k, t) = h(\Delta_{k-1}, t) + t^{\sigma(F_k)},$$
+so
+$$h_i(\Delta) = \#\{k : \sigma(F_k) = i\}.$$
+% The notes write "(d-1-k)-face"; it should be (d-1-\sigma(F_k)). They write h_i = \{k : \sigma(F_k) = i\}, missing the #. Here \Delta_0 is void, so \sigma(F_1) = 0, and all h-polynomials are taken with respect to d. The faces added at step k are exactly the faces of F_k containing the complement F_k \setminus \bigcap_i G^k_i, which has \sigma(F_k) vertices; this gives the recursion.
+
+Now we want each $\Delta_k$ to be a ball. By what we discussed earlier, it suffices that each codimension-$1$ face of $\Delta$ is contained in at most two facets, and that at least one codimension-$1$ face is contained in a single facet. In this case, we will have a sphere $\del\Delta$, and we want to understand $h(\del\Delta, t)$.
+% "What we discussed earlier" is presumably the Danaraj--Klee theorem: a shellable pseudomanifold is a (PL) ball if some codimension-1 face lies in a single facet, and a (PL) sphere otherwise [ref]. Each \Delta_k is again a shellable pseudomanifold, and for k < w it cannot be a sphere (otherwise F_{k+1} would create a codimension-1 face in three facets), so each \Delta_k is a ball.
+
+For a polynomial $p(t) = \sum_{i=0}^m a_i t^i$, write
+$$\tau_{\leq k}\, p(t) := \sum_{i=0}^k a_i t^i$$
+for its truncation.
+
+From now on, $\Delta$ is a $d$-dimensional ball, so $\del\Delta$ is a $(d-1)$-dimensional sphere. The facets of $\Delta$ have $d + 1$ vertices, the face $\bigcap_i G^k_i$ above has dimension $d - \sigma(F_k)$, and $h(\Delta, t)$ is taken with respect to $d + 1$.
+
+\begin{lemma}\label{lem:shellable-ball-boundary}
+    Suppose $\Delta$ is a shellable $d$-ball such that $h_i(\Delta) = 0$ for all $i \geq q$. Then $f_j(\Delta) = f_j(\del\Delta)$ for all $-1 \leq j \leq d - q$. Hence
+    $$\tau_{\leq d-q+1}\big((1-t)h(\del\Delta, t)\big) = \tau_{\leq d-q+1}\big(h(\Delta, t)\big).$$
+    Moreover, if $q \leq \ceil{d/2} + 1$, then $g_i(\del\Delta) = h_i(\Delta)$ for all $i \leq \floor{d/2}$.
+\end{lemma}
+% The notes state f_j(\Delta) = f_j(\del\Delta) only for j < d - q, but the proof gives j \leq d - q, and that is what the truncation at d - q + 1 needs.
+
+\begin{proof}
+    For a simplicial ball $\Delta$, the \emph{interior faces} of $\Delta$ are the faces not contained in $\del\Delta$. Note that a face is interior exactly when all codimension-$1$ faces containing it are interior. Using the notation above, for each $k$,
+    $$\{\text{interior faces of } \Delta_k\} = \{\text{interior faces of } \Delta_{k-1}\} \sqcup \Big\{\text{faces of } F_k \text{ containing } \bigcap_{i=1}^{\sigma(F_k)} G^k_i\Big\},$$
+    and the faces in the second set have dimension at least $d - \sigma(F_k)$. Since $h_i(\Delta) = 0$ for all $i \geq q$, we have $\sigma(F_k) \leq q - 1$ for all $k$. Hence at each step we add no interior faces of dimension at most $d - q$, so $\Delta$ has no interior faces of dimension at most $d - q$. Therefore $f_j(\Delta) = f_j(\del\Delta)$ for all $j \leq d - q$.
+
+    Since $\dim \Delta = d$ and $\dim \del\Delta = d - 1$, it follows that
+    $$h(\Delta, t) - (1-t)h(\del\Delta, t) = (1-t)^{d+1}f\Big(\Delta, \frac{t}{1-t}\Big) - (1-t)^{d+1}f\Big(\del\Delta, \frac{t}{1-t}\Big) = \sum_{j=0}^{d+1}\big(f_{j-1}(\Delta) - f_{j-1}(\del\Delta)\big)t^j(1-t)^{d+1-j},$$
+    which is divisible by $t^{d-q+2}$, since the terms with $j \leq d - q + 1$ vanish. This proves the second statement. Now
+    $$(1-t)h(\del\Delta, t) = h_0(\del\Delta) + \big(h_1(\del\Delta) - h_0(\del\Delta)\big)t + \cdots + \big(h_d(\del\Delta) - h_{d-1}(\del\Delta)\big)t^d - h_d(\del\Delta)t^{d+1}$$
+    $$= g_0(\del\Delta) + g_1(\del\Delta)t + \cdots + g_{\floor{d/2}}(\del\Delta)t^{\floor{d/2}} + (\text{higher-order terms}).$$
+    If $q \leq \ceil{d/2} + 1$, then $d - q + 1 \geq \floor{d/2}$, so this matches the first $\floor{d/2} + 1$ coefficients of $h(\Delta, t)$. \qed
+\end{proof}
+% The notes' "Note" says "all facets containing it are interior"; facets of a ball are always interior, so this must mean codimension-1 faces. The decomposition of interior faces uses that \Delta_{k-1} and \Delta_k are balls: a face G \subseteq F_k lies in a new boundary ridge of F_k exactly when it does not contain \bigcap_i G^k_i; and if \bigcap_i G^k_i \subseteq G \subsetneq F_k, then \lk_{\Delta_k} G is obtained from the ball \lk_{\Delta_{k-1}} G by gluing on the simplex F_k \setminus G along its whole boundary, hence is a sphere. The notes write the sum up to j = d, missing the term f_d(\Delta)t^{d+1}; they say "divisible by t^{d-q+1}", but the truncation needs t^{d-q+2}; and they write -t^{d+1}h_d(\del\Delta)t^{d+1} for -h_d(\del\Delta)t^{d+1}.
+
+\begin{remark}[Strategy]\label{rem:billera-lee-strategy}
+    Now we have a plan. Set $n := \floor{d/2}$. Given $(h_0, \dots, h_d)$ satisfying the hypotheses of \cref{thm:g-theorem}, take
+    $$g_0 = 1, \quad g_1 = h_1 - h_0, \quad \dots, \quad g_n = h_n - h_{n-1}.$$
+    Try to find a shellable $d$-ball $\Delta$ with $h$-vector $(g_0, g_1, \dots, g_n, 0, \dots, 0)$. Then apply \cref{lem:shellable-ball-boundary} with $q = n + 1$. We'll have
+    $$g_i(\del\Delta) = h_i(\Delta) = g_i$$
+    for all $i \leq n$, so $h_i(\del\Delta) = h_i$ for all $i \leq n$. By Dehn--Sommerville for the sphere $\del\Delta$, together with condition (2) for $(h_0, \dots, h_d)$, we get $h_i(\del\Delta) = h_i$ for all $i$.
+\end{remark}
+
+How do we build the ball $\Delta$? First, we construct an algebra out of monomials. Set $g_k := 0$ for $k > n$. For a multiset $G$ of indices, write $x^G := \prod_{e \in G} x_e$ (with multiplicity). For each $k \geq 0$, list the monomials of degree $k$ in reverse lexicographic order as $x^{F_1(k)}, x^{F_2(k)}, \dots$, and set
+$$I_k := \Span\big(x^G : G \text{ a } k\text{-multiset with } G \geq F_{g_k+1}(k)\big).$$
+
+\begin{claim}
+    \begin{enumerate}
+        \item[(1)] $I := \bigoplus_k I_k$ is an ideal of $\Bbbk[x_1, \dots, x_N]$ for $N \gg 0$.
+        \item[(2)] $\operatorname{Hilb}(\Bbbk[x_1, \dots, x_N]/I, t) = \sum_{k=0}^\infty g_k t^k$.
+    \end{enumerate}
+\end{claim}
+% (1) is Macaulay's theorem: since (g_0, \dots, g_n) is an M-sequence, the first g_k monomials of each degree k in revlex form an order ideal of monomials. (2) is immediate from the construction. Since S_1 (below) is \{x_1, \dots, x_{g_1}\}, N = g_1 suffices. The notes don't fix the revlex convention; it should be the one with x_1 < x_2 < \cdots, so that initial segments involve only the first variables. I dropped the tildes on the multisets, which the notes use inconsistently.
+
+Now $g_k$ counts the monomials of degree $k$ not in $I_k$, i.e., those in
+$$S_k := \{x^{F_1(k)}, \dots, x^{F_{g_k}(k)}\}.$$
+
+Idea: consider all of these monomials, and associate to each monomial in $S_k$ a $d$-simplex, so that in a shelling order it contributes $t^k$ to the $h$-polynomial. These simplices will be facets of a $(d+1)$-dimensional cyclic polytope. Recall that for the cyclic polytope $C(v, d+1)$ with $v$ vertices, labeled $1, \dots, v$ in order, the facets are indexed by the $(d+1)$-element subsets of $[v]$ satisfying \emph{Gale's evenness condition}: $S \subseteq [v]$ is a facet if and only if for any $i < j$ in $[v] \setminus S$, the number $|(i, j] \cap S|$ is even. For example, the pattern
+$$\ast\,\ast\,\ast\,\cdot\,\ast\,\ast\,\cdot\,\cdot\,\cdot\,\ast\,\ast\,\cdot\,\ast\,\ast\,\ast,$$
+where the $\ast$s mark the elements of $S$ and the dots mark the elements of $[v] \setminus S$, satisfies Gale's evenness condition: every maximal run of elements of $S$, other than the first and the last, has even length.
+% The notes write i, j \in S \setminus [v]; it should be [v] \setminus S.
+
+Set $V' := \{v_1\}$ if $d$ is even, and $V' := \{v_1, v_2\}$ if $d$ is odd. We can write a monomial of degree at most $n$ as $x^F$, where $F$ is a multiset $\{e_1 \leq e_2 \leq \cdots\}$, and prepend zeros to $F$ to make sure it has length $n$. Equivalently, introduce a slack variable $x_0$, and multiply the monomial by a power of $x_0$ to make it have degree $n$. Thus each monomial corresponds to some $x_{e_1}x_{e_2}\cdots x_{e_n}$ with $0 \leq e_1 \leq \cdots \leq e_n$. Write $i_j := e_j + 2j - 1$. Now consider the vertex set
+$$V := V' \cup \{u_1, \dots, u_{v'}\}, \qquad \text{where } v' := g_1 + 2n,$$
+ordered with $V'$ first. To $x_{e_1}x_{e_2}\cdots x_{e_n}$ associate the face
+$$F := V' \cup \{u_{i_1}, u_{i_1+1}\} \cup \cdots \cup \{u_{i_n}, u_{i_n+1}\};$$
+for example,
+$$1 = x_0^n \mapsto V' \cup \{u_1, \dots, u_{2n}\}, \qquad x_0^{n-1}x_1 \mapsto V' \cup \{u_1, \dots, u_{2n-2}, u_{2n}, u_{2n+1}\}, \qquad x_1^n \mapsto V' \cup \{u_2, \dots, u_{2n+1}\}.$$
+% F has |V'| + 2n = d + 1 elements, and since i_{j+1} \geq i_j + 2, the pairs are disjoint and the runs of F after V' have even length; so F is a facet of C(|V|, d+1) by Gale's evenness condition. Since e_n \leq g_1, the largest index used is i_n + 1 \leq g_1 + 2n = v'. The notes write V' \cup \{u_2, \dots, u_{2n}\} for the image of x_0^n; it should be \{u_1, \dots, u_{2n}\}. They write the last pair as \{i_n, i_n+1\} for \{u_{i_n}, u_{i_n+1}\}.
+
+We order the monomials in $S_0 \cup \cdots \cup S_n$ in revlex, and make that a shelling order for the corresponding faces; let $\Delta$ be the complex they generate. Each element of $S_i$ contributes $t^i$ to $h(\Delta, t)$, so $h(\Delta, t) = \sum_{i=0}^n g_i t^i$. The result is a ball.
+% After homogenizing with x_0, all these monomials have degree n, so revlex compares them directly. The shelling, the contribution t^i, and the ball property are the main claims of Billera--Lee [ref]; the notes don't prove them. Since \Delta is a subcomplex of the boundary of C(|V|, d+1), each codimension-1 face of \Delta lies in at most two facets, as needed. By \cref{rem:billera-lee-strategy}, \del\Delta is then a simplicial (d-1)-sphere with h-vector (h_0, \dots, h_d). Showing that \del\Delta is the boundary of a polytope is the remaining step of the strategy for \Leftarrow.

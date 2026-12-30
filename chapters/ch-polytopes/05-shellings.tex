@@ -1,0 +1,85 @@
+\section{Shellings}
+\label{sec:shellings}
+\sectionmetadata{A0}{V0}
+
+\begin{definition}\label{def:shelling}
+    Let $\Pi$ be a pure $k$-dimensional polytopal complex. A \emph{shelling} of $\Pi$ is a linear ordering $F_1, F_2, \dots, F_s$ of the facets of $\Pi$ such that either $\Pi$ is $0$-dimensional, or it satisfies the following:
+    \begin{enumerate}
+        \item[(1)] $\del F_1$ has a shelling;
+        \item[(2)] for $2 \leq j \leq s$, the intersection
+        $$F_j \cap \Big(\bigcup_{i<j} F_i\Big)$$
+        is nonempty and is a beginning segment of a shelling of $\del F_j$, i.e.,
+        $$F_j \cap \Big(\bigcup_{i<j} F_i\Big) = G_1 \cup G_2 \cup \cdots \cup G_r$$
+        for some shelling $G_1, G_2, \dots, G_t$ of $\del F_j$ and some $r \leq t$. In particular, $\del F_j$ has a shelling.
+    \end{enumerate}
+\end{definition}
+% For \Pi 0-dimensional, every ordering of its points is a shelling. The notes end with "shelling G_1, \dots, G_t of \del F_i"; it should be \del F_j. Here \del F_j is the boundary complex of the polytope F_j.
+
+\begin{example}
+    For a square, ordering its edges cyclically (left, bottom, right, top) is a shelling, but the ordering left, right, bottom, top is not, because $F_2 \cap F_1 = \varnothing$.
+\end{example}
+% [Figures: a square with edges labeled 1--4 cyclically; a square with opposite edges labeled 1 and 2.]
+
+\begin{example}
+    For the boundary of a simplex, any ordering of the facets is a shelling. The idea is to prove this by induction; this will show that any union of facets of the boundary of a simplex is the beginning segment of a shelling.
+\end{example}
+
+For simplicial complexes, the definition reduces to (2), which becomes the following:
+\begin{enumerate}
+    \item[(2)] for $2 \leq j \leq s$, the intersection $F_j \cap \big(\bigcup_{i<j} F_i\big)$ is a nonempty union of facets of $\del F_j$.
+\end{enumerate}
+So you can build up your polytope facet by facet.
+% [Figures: the boundary of a bipyramid over a triangle, with facets numbered in a shelling order, and a numbering that is not a shelling.]
+% The notes say "facets of F_j", meaning the facets of the simplex F_j, i.e., of \del F_j. Condition (1), and the "beginning segment" part of (2), are automatic by the previous example.
+
+We can rephrase (2) as follows: $F_1, \dots, F_s$ is a shelling order if and only if for every $i < j$, there exist $k < j$ and $v \in F_j \setminus F_i$ such that
+$$F_i \cap F_j \subseteq F_k \cap F_j = F_j \setminus \{v\}.$$
+In other words, each face $F_i \cap F_j$ of $\big(\bigcup_{\ell<j} F_\ell\big) \cap F_j$ is contained in a facet $F_j \setminus \{v\}$ of $\big(\bigcup_{\ell<j} F_\ell\big) \cap F_j$.
+% This is the definition of shelling order used in the Reisner section. The notes write F_1, \dots, F_m here; I kept s. The notes' "In other words" sentence is garbled; this is my best guess.
+
+\begin{theorem}[Bruggesser--Mani]\label{thm:bruggesser-mani}
+    For any polytope $P$, the boundary $\del P$ has a shelling.
+\end{theorem}
+
+\begin{proof}[Idea of proof: proof by rocketship]
+    Pretend your polytope is a planet. Your rocketship takes off from the planet in some direction; list the facets as they become visible. Then come back from $\infty$ along the same line, from the other side, and list the facets as they disappear from view. For the proof, see Ziegler's \emph{Lectures on Polytopes}. \qed
+\end{proof}
+% [Figures: a pentagon with a rocket leaving through F_1, with F_2 becoming visible further out; coming back from the other side, F_3, F_4, F_5 are listed as they disappear.]
+% The notes say "list the faces"; it is the facets. The rocket travels along a generic line through the interior of P.
+
+\begin{remark}\label{rem:reverse-shelling}
+    For a simplicial polytope $P$, the reverse of a shelling order of $\del P$ is a shelling order. Why? Let $F_1, F_2, \dots, F_s$ be a shelling order, so that for $2 \leq j \leq s$, $F_j \cap \big(\bigcup_{i<j} F_i\big)$ is a union of facets of $\del F_j$. Hence $F_j \cap \big(\bigcup_{i>j} F_i\big)$ is the closure of its complement, hence a union of facets of $\del F_j$.
+\end{remark}
+% This uses that \del P is a sphere: each facet of \del F_j lies in exactly one other facet of \del P, so the facets of \del F_j split into those shared with earlier and with later F_i, and "the closure of its complement" is the union of the latter. That F_j \cap \bigcup_{i>j} F_i is exactly this union, and is nonempty for j < s, needs an argument; for line shellings it is immediate, since reversing the line reverses the shelling [ref: Ziegler].
+
+\subsection{Face numbers and shellings}
+
+Recall that for a simplicial $d$-polytope $P$,
+$$f(t) = \sum_{i=0}^d f_{i-1}t^i \qquad \text{and} \qquad h(t) = (1-t)^d f\Big(\frac{t}{1-t}\Big) = \sum_{i=0}^d f_{i-1}t^i(1-t)^{d-i} = \sum_{i=0}^d h_it^i.$$
+So
+$$(1+x)^d h\Big(\frac{x}{1+x}\Big) = (1+x)^d\Big(1 - \frac{x}{1+x}\Big)^d f(x) = f(x).$$
+Consequently,
+$$f(x) = \sum_{i=0}^d h_ix^i(1+x)^{d-i},$$
+and hence
+$$f_{k-1} = [x^k]f(x) = [x^k]\sum_{i=0}^d h_ix^i(1+x)^{d-i} = \sum_{i=0}^k h_i\binom{d-i}{k-i}.$$
+
+We'll come up with an interpretation of the $h_i$ in terms of shellings. Let $F_1, \dots, F_s$ be a shelling order of $\del P$. Writing each facet of $\del F_j$ by its complementary vertex, set
+$$R_j := \{\text{facets of } \del F_j \text{ in } F_j \cap \textstyle\bigcup_{i<j} F_i\} = \{v \in F_j : F_j \setminus \{v\} \subseteq F_i \text{ for some } 1 \leq i < j\},$$
+the \emph{restriction set} of $F_j$.
+
+\begin{proposition}\label{prop:h-shelling}
+    $h_i = |\{j : |R_j| = i, \ 1 \leq j \leq s\}|$ for all $i$.
+\end{proposition}
+
+\begin{proof}
+    The faces of $\del P$ that get added when you add $F_j$ are
+    $$\{G : R_j \subseteq G \subseteq F_j\},$$
+    since $R_j$ is the minimal face of $F_j$ not in $\bigcup_{i<j} F_i$, and all new faces contain it. Alternatively, for $G' \subseteq F_j$,
+    $$R_j \not\subseteq G' \iff \exists\, v \in R_j \setminus G' \iff \exists\, v \in F_j \text{ such that } G' \subseteq F_j \setminus \{v\} \subseteq \textstyle\bigcup_{i<j} F_i \iff G' \subseteq \textstyle\bigcup_{i<j} F_i.$$
+    If we set $r_j := |R_j|$, adding $F_j$ adds $\binom{d - r_j}{k - r_j}$ new $(k-1)$-faces. Hence, if we set
+    $$\tilde{h}_i := |\{j : |R_j| = i, \ 1 \leq j \leq s\}|,$$
+    then
+    $$f_{k-1} = \sum_{i=0}^k \tilde{h}_i\binom{d-i}{k-i}.$$
+    Hence, if we set $\tilde{h}(t) := \tilde{h}_0 + \tilde{h}_1t + \cdots + \tilde{h}_dt^d$, then $f(x) = \sum_i \tilde{h}_ix^i(1+x)^{d-i}$, so $\tilde{h}(t) = (1-t)^d f\big(\frac{t}{1-t}\big)$, and $\tilde{h}_i = h_i$. \qed
+\end{proof}
+% The notes present this as a derivation; I stated the conclusion as a proposition. It is the formula h_i = \#\{k : \sigma(F_k) = i\} used in the g-theorem section, with \sigma(F_k) = |R_k|. In the orange aside, the notes write R_j \not\subseteq F_j; it should be R_j \not\subseteq G'. The last equivalence uses the shelling condition (2).

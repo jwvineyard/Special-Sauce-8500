@@ -1,0 +1,127 @@
+\section{Spaces of polytopes}
+\label{sec:spaces_of_polytopes}
+\sectionmetadata{A0}{V0}
+
+We'll consider the space of all polytopes with $n$ vertices in $\R^d$, to get a bound on the number of ``distinct'' such polytopes. Label the vertices $1, 2, \dots, n$, so that a polytope gives an $n$-tuple of vertices $(\vec{x}_1, \dots, \vec{x}_n) \in (\R^d)^n$.
+
+\begin{definition}\label{def:space-of-polytopes}
+    The \emph{space of polytopes with $n$ vertices} in $\R^d$ is
+    $$\Poly_n(\R^d) := \{(\vec{x}_1, \dots, \vec{x}_n) \in (\R^d)^n : \Conv(\vec{x}_1, \dots, \vec{x}_n) \text{ is a } d\text{-polytope with vertices } \vec{x}_1, \dots, \vec{x}_n\}.$$
+\end{definition}
+% The notes don't say d-dimensional; I added it, since we consider polytopes with nonempty interior.
+
+\begin{example}
+    Quadrilaterals in $\R^2$ form an open set in $(\R^2)^4$. A convex quadrilateral with vertices labeled $1, 2, 3, 4$ is an element, but a triangle $1, 2, 3$ with the point $4$ inside is not.
+\end{example}
+% [Figures: a convex quadrilateral 1234; a triangle 123 with 4 in its interior.]
+
+\begin{definition}
+    The \emph{isotopy type} of $P$ is the connected component of $\Poly_n(\R^d)$ containing it.
+\end{definition}
+
+\begin{example}
+    A triangular prism and [a deformation of it] are of the same isotopy type.
+\end{example}
+% [Figures: a triangular prism, and a second polytope that is hard to read in the notes; best guess: a deformed prism.]
+
+If we want to restrict to simplicial polytopes, we can think of points in ``general position''.
+
+\begin{definition}\label{def:simple-configuration}
+    A \emph{simple configuration of points} is a set of $n$ points in $\R^d$ such that no $d+1$ of them lie on an affine hyperplane.
+\end{definition}
+
+\begin{remark}
+    If the vertices of a polytope $P$ form a simple configuration of points, then $P$ is simplicial. The converse is not true: in the regular octahedron, the four vertices of the equator lie in an affine hyperplane.
+\end{remark}
+% Why P is simplicial: a proper face lies in a hyperplane, so it has at most d vertices, and these are affinely independent.
+
+\begin{definition}\label{def:chirotope}
+    For $n$ points $\vec{x}_1, \dots, \vec{x}_n$ in $\R^d$, their \emph{chirotope} is the function
+    $$\chi\colon \binom{[n]}{d+1} \to \{+, 0, -\}, \qquad \chi(i_0, i_1, \dots, i_d) := \operatorname{sign}\det\begin{pmatrix} 1 & 1 & \cdots & 1 \\ \vec{x}_{i_0} & \vec{x}_{i_1} & \cdots & \vec{x}_{i_d} \end{pmatrix}$$
+    for $i_0 < i_1 < \cdots < i_d$.
+\end{definition}
+% The notes write \vec{x}_0, \vec{x}_1, \dots, \vec{x}_d in the matrix; it should be \vec{x}_{i_0}, \dots, \vec{x}_{i_d}. The same formula defines \chi on ordered tuples of distinct indices, which the lemma below uses. Note the clash with the Euler characteristic \chi from the section on face numbers.
+
+Note that $\chi(i_0, \dots, i_d) = 0$ if and only if $\vec{x}_{i_0}, \dots, \vec{x}_{i_d}$ lie on an affine hyperplane. The \emph{space of simple configurations of points} is
+$$\operatorname{Simple}_n(\R^d) := \Big\{(\vec{x}_1, \dots, \vec{x}_n) \in (\R^d)^n : \chi(I) \neq 0 \text{ for all } I \in \binom{[n]}{d+1}\Big\}.$$
+
+\begin{lemma}\label{lem:chirotope-facets}
+    The face lattice of a polytope $P = \Conv(\vec{x}_1, \dots, \vec{x}_n)$ can be recovered from its chirotope. Specifically, $F \subseteq [n]$ is the vertex set of a facet of $P$ if and only if
+    \begin{enumerate}
+        \item[(1)] $\chi(J) = 0$ for all $J \subseteq F$ with $|J| = d+1$, and
+        \item[(2)] there is $J \subseteq F$ with $|J| = d$ such that $\chi(J, i_1) = \chi(J, i_2) \neq 0$ for all $i_1, i_2 \notin F$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    These conditions say exactly that $F$ is a facet of $P$, i.e., (1) the points of $F$ lie in an affine hyperplane $H$, and (2) every point not in $F$ lies strictly on the same side of $H$. \qed
+\end{proof}
+% The notes state (2) for all J \subseteq F with |J| = d. That is right for simple configurations, but in general a d-subset of a facet can be affinely dependent, making \chi(J, i) = 0 for all i. In (2), \chi(J, i) means \chi evaluated on the elements of J in increasing order followed by i; \chi(J, i) \neq 0 forces J to be affinely independent, so J spans H, and then (1) puts F in H. Since every face of P is an intersection of facets, the facets determine the face lattice.
+
+\begin{definition}
+    The \emph{isotopy type} of a simple configuration of points is the connected component of $\operatorname{Simple}_n(\R^d)$ containing it.
+\end{definition}
+
+\begin{lemma}\label{lem:types-isotopy}
+    The number of combinatorial types of labeled simplicial polytopes with $n$ vertices in $\R^d$ is at most the number of isotopy types of simple configurations of $n$ points in $\R^d$.
+\end{lemma}
+
+\begin{proof}
+    Let $\calZ$ be the set of isotopy types of simple configurations of $n$ points whose convex hulls are polytopes with $n$ vertices. Then $|\calZ|$ is at most the right-hand side, and we must show that the left-hand side is at most $|\calZ|$. Consider
+    $$\pi\colon \calZ \to \{\text{combinatorial types}\}, \qquad [(\vec{x}_1, \dots, \vec{x}_n)] \mapsto \calL(\Conv(\vec{x}_1, \dots, \vec{x}_n)),$$
+    where $\calL$ denotes the face lattice.
+
+    \begin{claim}
+        $\pi$ is well defined.
+    \end{claim}
+
+    This follows from \cref{lem:chirotope-facets}, since you can read off $\calL$ from $\chi$, and $\chi$ is constant on connected components of $\operatorname{Simple}_n(\R^d)$.
+
+    \begin{claim}
+        $\pi$ is surjective.
+    \end{claim}
+
+    \begin{proof}[Proof of claim]
+        Let $\calF$ be a combinatorial type achieved by a simplicial polytope $P = \Conv(\vec{x}_1, \dots, \vec{x}_n) \subseteq \R^d$. Now $\vec{x} = (\vec{x}_1, \dots, \vec{x}_n)$ may not be a simple configuration; we'll perturb it to make it so. For $I = \{i_0 < \cdots < i_d\} \in \binom{[n]}{d+1}$, the function
+        $$\det\nolimits_I\colon (\R^d)^n \to \R, \qquad (\vec{y}_1, \dots, \vec{y}_n) \mapsto \det\begin{pmatrix} 1 & \cdots & 1 \\ \vec{y}_{i_0} & \cdots & \vec{y}_{i_d} \end{pmatrix}$$
+        is a polynomial in the coordinates of the $\vec{y}_i$, hence continuous. Pick
+        $$0 < \eps < \min\{|\det\nolimits_I(\vec{x})| : I \text{ such that } \det\nolimits_I(\vec{x}) \neq 0\},$$
+        and pick $\delta > 0$ such that $|\vec{y} - \vec{x}| < \delta$ implies $|\det\nolimits_I(\vec{y}) - \det\nolimits_I(\vec{x})| < \eps$ for all $I$. Then $|\vec{y} - \vec{x}| < \delta$ ensures that $\chi_I(\vec{x}) \neq 0$ implies $\chi_I(\vec{y}) = \chi_I(\vec{x})$. Now pick
+        $$\vec{y} \in B(\vec{x}, \delta) \cap \operatorname{Simple}_n(\R^d),$$
+        which is possible since $B(\vec{x}, \delta)$ is an $nd$-dimensional open set, while the complement of $\operatorname{Simple}_n(\R^d)$, the configurations in special position, is an $(nd-1)$-dimensional algebraic variety. Then $\Conv(\vec{x}_1, \dots, \vec{x}_n)$ and $\Conv(\vec{y}_1, \dots, \vec{y}_n)$ are polytopes with the same face lattice. Why? Also, $[\vec{y}] \in \calZ$.
+
+        Answer to why: if $J \in \binom{[n]}{d}$ is a nonface of $P$, there are $j_1, j_2 \notin J$ such that $\chi_{Jj_1}(\vec{x}) = +$ and $\chi_{Jj_2}(\vec{x}) = -$, i.e., there are points on either side of the affine span of $J$. The same is true of $\vec{y}$, so $J$ is also a nonface of $\Conv(\vec{y}_1, \dots, \vec{y}_n)$. \qed
+    \end{proof}
+
+    So $\pi$ is a well-defined surjection, and the left-hand side is at most $|\calZ|$. \qed
+\end{proof}
+% The notes write \pi((\vec{x}_1, \dots, \vec{x}_n)); \pi is defined on isotopy types. Here \chi_I and \chi_{Jj} denote \chi(I) and \chi(J, j) at the given configuration. The "why" needs two more observations. Facets of P (the d-subsets J with all \chi(J, j) of the same nonzero sign, since P is simplicial) stay facets. The notes' argument covers an affinely independent nonface J, which has points strictly on both sides of its span (otherwise that span would support a face of P with more than d vertices). If J is affinely dependent, then \Conv(J) meets the interior of P (otherwise the minimal face containing a relative-interior point of \Conv(J) would contain J and not be a simplex); this persists under small perturbation, so J is not a face of \Conv(\vec{y}) either. Then [\vec{y}] \in \calZ because \Conv(\vec{y}) has the same face lattice, hence n vertices.
+
+To bound the number of isotopy classes of simple configurations, we use a theorem proved by Milnor using Morse theory.
+
+\begin{theorem}[Milnor, 1964]\label{thm:milnor}
+    Let $X \subseteq \R^m$ be cut out by polynomial inequalities $f_1 \geq 0, \dots, f_p \geq 0$, and set $D := \deg(f_1) + \cdots + \deg(f_p)$. Then the number of connected components of $X$ is at most
+    $$\frac{1}{2}(2 + D)(1 + D)^{m-1}.$$
+\end{theorem}
+% Milnor in fact bounds the sum of all Betti numbers of X by this quantity.
+
+\begin{theorem}\label{thm:polytope-count}
+    The number of combinatorial types of labeled simplicial polytopes with $n$ vertices in $\R^d$ is at most
+    $$\frac{1}{2}\Big(2d\binom{n}{d+1} + 2\Big)^{nd}.$$
+\end{theorem}
+
+\begin{proof}
+    By \cref{lem:types-isotopy}, it suffices to bound the number of connected components of $\operatorname{Simple}_n(\R^d)$. This set is cut out by $\det\nolimits_I(\vec{x}) \neq 0$ for all $I \in \binom{[n]}{d+1}$; equivalently, $\det\nolimits_I(\vec{x})^2 > 0$. Now
+    $$\det\nolimits_I(\vec{x}) = \det\begin{pmatrix} 1 & \cdots & 1 \\ \vec{x}_{i_0} & \cdots & \vec{x}_{i_d} \end{pmatrix}$$
+    is of degree $d$ in the components of $\vec{x} = (\vec{x}_1, \dots, \vec{x}_n)$, so
+    $$\sum_I \deg\big(\det\nolimits_I(\vec{x})^2\big) = 2d\binom{n}{d+1}.$$
+    By \cref{thm:milnor} with $m = nd$, the number of components of $\operatorname{Simple}_n(\R^d)$ is at most
+    $$\frac{1}{2}\Big(2d\binom{n}{d+1} + 2\Big)\Big(2d\binom{n}{d+1} + 1\Big)^{nd-1} \leq \frac{1}{2}\Big(2d\binom{n}{d+1} + 2\Big)^{nd}.$$
+    \qed
+\end{proof}
+% Gap: \cref{thm:milnor} is for non-strict inequalities, but \operatorname{Simple}_n(\R^d) is cut out by strict ones. Fix: \operatorname{Simple}_n(\R^d) is semialgebraic, so it has finitely many components; choose \eps > 0 so small that each meets X_\eps := \{\det_I(\vec{x})^2 \geq \eps \text{ for all } I\} \subseteq \operatorname{Simple}_n(\R^d). Each component of X_\eps lies in a single component of \operatorname{Simple}_n(\R^d), so the latter has at most as many components as X_\eps, and \cref{thm:milnor} applies to X_\eps with the same degrees.
+
+We record
+$$\log(p(n, d)) \leq nd\log\Big(2d\binom{n}{d+1} + 2\Big) \leq d(d+1)n\log(n) \quad \text{for } n \gg 0,$$
+where $p(n, d)$ is the number of combinatorial types of labeled simplicial $d$-polytopes with $n$ vertices.
+% The notes write p(d, n); I used p(n, d), to match C(n, d) and ss(n, d). The second inequality holds since 2d\binom{n}{d+1} + 2 \leq n^{d+1} for n large. This is Goodman and Pollack's bound.

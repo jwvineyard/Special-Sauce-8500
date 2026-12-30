@@ -1,0 +1,196 @@
+\section{Gorenstein rings}
+\label{sec:gorenstein}
+\sectionmetadata{A0}{V0}
+
+
+Throughout this section, all rings are graded local, with $\fkm := R_{>0}$; think of a quotient of $\Bbbk[x_1, \dots, x_n]$ by a homogeneous ideal.
+% "Graded local": R = \bigoplus_{i \geq 0} R_i with R_0 = \Bbbk, so that \fkm is the unique homogeneous maximal ideal.
+
+Recall that if $R$ is a $d$-dimensional Cohen--Macaulay ring, then $\omega_R = H^d_\fkm(R)^\vee$ (\cref{def:canonical-module}), and for every finitely generated graded $R$-module $M$, local duality (\cref{thm:local-duality}) gives
+$$H^i_\fkm(M) \cong \Ext^{d-i}_R(M, \omega_R)^\vee.$$
+
+\begin{lemma}\label{lem:regular-quotient-cm}
+    If $R$ is a $d$-dimensional Cohen--Macaulay ring and $\theta_1, \dots, \theta_i \in \fkm$ is a homogeneous regular sequence, then $R/(\theta_1, \dots, \theta_i)$ is a $(d-i)$-dimensional Cohen--Macaulay ring.
+\end{lemma}
+
+Do you see why?
+% By induction on i: if \theta \in \fkm is a homogeneous nonzerodivisor on R, then \depth(R/\theta R) = \depth(R) - 1 by \cref{cor:depth-quotient} and \dim(R/\theta R) = \dim(R) - 1 by \cref{lem:dim-drop}. The notes don't say "homogeneous"; it's needed for R/(\theta_1, \dots, \theta_i) to be graded.
+
+Recall from \cref{lem:H0} that
+$$H^0_\fkm(M) = \{m \in M : \fkm^N m = 0 \text{ for some } N \in \Z_{\geq 1}\}.$$
+
+\begin{definition}\label{def:socle}
+    The \emph{socle} of $M$ is
+    $$\operatorname{Soc}(M) := \{m \in M : \fkm m = 0\} \cong \Hom_R(\Bbbk, M),$$
+    where $\Bbbk = R/\fkm$.
+\end{definition}
+
+Do you see where the isomorphism comes from?
+% An R-linear map \varphi\colon R/\fkm \to M is determined by \varphi(1), which must be killed by \fkm, and every element of M killed by \fkm arises this way; so \varphi \mapsto \varphi(1) is the isomorphism. The notes write = instead of \cong.
+
+\begin{definition}\label{def:gorenstein}
+    A Cohen--Macaulay ring $R$ is \emph{Gorenstein} if $\omega_R \cong R(a)$ as graded $R$-modules for some $a \in \Z$.
+\end{definition}
+
+\begin{example}\label{ex:polynomial-gorenstein}
+    The polynomial ring $R = \Bbbk[x_1, \dots, x_n]$ is Gorenstein, since $\omega_R \cong R(-n)$ by \cref{ex:canonical-polynomial}.
+\end{example}
+
+If $R$ is $0$-dimensional, then $R$ is already Cohen--Macaulay, and $H^0_\fkm(R) = R$ since $\fkm$ is nilpotent. In that case, local duality with $i = d = 0$ gives
+$$R = H^0_\fkm(R) \cong \Hom_R(R, \omega_R)^\vee = \omega_R^\vee$$
+as graded $R$-modules, where $\Hom_R(R, \omega_R) = \omega_R$ since a homomorphism $R \to \omega_R$ is determined by where $1$ goes. In particular,
+$$R_i \cong (\omega_R^\vee)_i = \Hom_\Bbbk((\omega_R)_{-i}, \Bbbk).$$
+
+What can we say if $R$ is Gorenstein?
+
+\begin{proposition}\label{prop:artinian-gorenstein}
+    If $R$ is an Artinian graded Gorenstein ring, then there exists $a \in \Z_{\geq 0}$ such that
+    \begin{enumerate}
+        \item[(1)] $R$ is graded in degrees $0, 1, \dots, a$;
+        \item[(2)] there is an isomorphism $\operatorname{Vol}\colon R_a \to \Bbbk$;
+        \item[(3)] for all $i$, the pairing
+        $$R_i \otimes_\Bbbk R_{a-i} \to \Bbbk, \qquad x \otimes y \mapsto \operatorname{Vol}(xy)$$
+        is nondegenerate.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    Since $R$ is Gorenstein, $\omega_R \cong R(a)$ for some $a \in \Z$, so the isomorphism $R \cong \omega_R^\vee$ above becomes $R \cong R(a)^\vee$. Then
+    $$R_i \cong \Hom_\Bbbk((\omega_R)_{-i}, \Bbbk) \cong \Hom_\Bbbk(R(a)_{-i}, \Bbbk) = \Hom_\Bbbk(R_{a-i}, \Bbbk);$$
+    for $x \in R_i$, write $x^* \in \Hom_\Bbbk(R_{a-i}, \Bbbk)$ for the image of $x$ under this isomorphism.
+
+    Since $R$ is Artinian, it is finite-dimensional, so this tells us that $\dim_\Bbbk R_i = \dim_\Bbbk R_{a-i}$ for all $i$. As $R_i = 0$ for $i < 0$, we get $R_i = 0$ for $i > a$; as $R_0 = \Bbbk \neq 0$, we get $R_a \neq 0$, so $a \geq 0$. Therefore $R$ is graded in degrees $0, 1, \dots, a$, proving (1).
+
+    For $i = 0$, the isomorphism gives $\Bbbk \cdot 1 = R_0 \cong \Hom_\Bbbk(R_a, \Bbbk)$. Let $\operatorname{Vol}\colon R_a \to \Bbbk$ denote the image $1^*$ of $1$. Since $\operatorname{Vol} \neq 0$ and $\dim_\Bbbk R_a = \dim_\Bbbk R_0 = 1$, the map $\operatorname{Vol}$ is an isomorphism, proving (2).
+
+    Now let $x \in R_i$ and $y \in R_{a-i}$, and let us compute $x^*y$. Write $x = x \cdot 1$, viewing $R$ as an $R$-module. Since the isomorphism $R \cong R(a)^\vee$ is $R$-linear, and $R$ acts on graded duals by $(x \cdot \varphi)(y) = \varphi(xy)$ (\cref{def:graded-dual}),
+    $$x^*y = (x \cdot 1)^*y = 1^*(x \cdot y) = 1^*(xy) = \operatorname{Vol}(xy).$$
+    So the isomorphism $x \mapsto x^*$ can be written as
+    $$R_i \to \Hom_\Bbbk(R_{a-i}, \Bbbk), \qquad x \mapsto [y \mapsto \operatorname{Vol}(xy)].$$
+    Since this map is an isomorphism and $\dim_\Bbbk R_i = \dim_\Bbbk R_{a-i}$, the pairing $x \otimes y \mapsto \operatorname{Vol}(xy)$ is nondegenerate, proving (3). \qed
+\end{proof}
+% Reordered: in the notes, this computation comes before the statement of the proposition.
+
+We say that $R$ is a \emph{Poincar\'e duality algebra} (PDA): a graded $\Bbbk$-algebra satisfying (1)--(3) of \cref{prop:artinian-gorenstein}.
+% The notes say only "We have a Poincaré duality algebra"; this definition is my best guess at the intended one.
+
+\begin{remark}\label{rem:artinian-gorenstein-socle}
+    In the situation of \cref{prop:artinian-gorenstein}, $\operatorname{Soc}(R) = R_a$, and it is $1$-dimensional. Indeed, $\fkm R_a \subseteq R_{>a} = 0$, so $R_a \subseteq \operatorname{Soc}(R)$. Conversely, $\operatorname{Soc}(R)$ is a homogeneous ideal, so it suffices to consider homogeneous elements. If $0 \neq x \in R_i$ for some $i < a$, then by (3) there exists $y \in R_{a-i}$ such that $\operatorname{Vol}(xy) \neq 0$. Hence $xy \neq 0$, and $y \in \fkm$ since $a - i > 0$. Hence $x \notin \operatorname{Soc}(R)$.
+\end{remark}
+% The notes only give the second half (elements of degree less than a are not in the socle).
+
+\begin{proposition}\label{prop:gorenstein-quotient}
+    If $R$ is a $d$-dimensional graded Gorenstein $\Bbbk$-algebra and $\theta \in R_e$ (for some $e > 0$) is a nonzerodivisor, then $\ol{R} := R/\theta R$ is a graded Gorenstein $\Bbbk$-algebra.
+\end{proposition}
+
+\begin{proof}
+    We have an exact sequence
+    $$0 \to R(-e) \xrightarrow{\theta} R \to \ol{R} \to 0.$$
+    By \cref{lem:regular-quotient-cm}, $\ol{R}$ is $(d-1)$-dimensional Cohen--Macaulay: quotienting by $\theta$ drops both dimension and depth by $1$, so they stay equal. Taking $H^\bullet_\fkm$ (\cref{lem:les}) gives an exact sequence
+    $$0 \to H^{d-1}_\fkm(\ol{R}) \to H^d_\fkm(R(-e)) \xrightarrow{\theta} H^d_\fkm(R) \to 0,$$
+    since $H^{d-1}_\fkm(R) = 0$ because $R$ is Cohen--Macaulay (\cref{thm:depth-lc}), and $H^d_\fkm(\ol{R}) = 0$ because $\dim \ol{R} = d - 1$ (\cref{rem:vanishing-above-dim}). Taking graded duals, and using $H^d_\fkm(R(-e)) = H^d_\fkm(R)(-e)$, we get an exact sequence
+    $$0 \leftarrow \omega_{\ol{R}} \leftarrow \omega_R(e) \xleftarrow{\theta} \omega_R \leftarrow 0.$$
+    Therefore
+    $$\omega_{\ol{R}} \cong (\omega_R/\theta\omega_R)(e).$$
+    Since $\omega_R \cong R(a)$ for some $a \in \Z$, it follows that
+    $$\omega_{\ol{R}} \cong (R/\theta R)(a + e) = \ol{R}(a + e).$$
+    \qed
+\end{proof}
+% Dualizing uses (V(-e))^\vee = V^\vee(e), and that the dual of multiplication by \theta is multiplication by \theta. The local cohomology of \ol{R} computed over R agrees with that computed over \ol{R}, by the argument in the proof of \cref{lem:restriction} (which works for any finite graded morphism). The final isomorphism is one of graded R-modules, hence of graded \ol{R}-modules. The notes write R/\theta for R/\theta R.
+
+\begin{remark}[Plan]\label{rem:gorenstein-plan}
+    Let $\Delta$ be a simplicial complex, and suppose we can show that $R := \Bbbk[\Delta]$ is Gorenstein. Then:
+    \begin{enumerate}
+        \item[(1)] take a linear system of parameters (l.s.o.p.) $\theta_1, \dots, \theta_d$ of $R$, i.e., a homogeneous system of parameters consisting of elements of degree $1$ (assuming $\Bbbk$ is infinite);
+        \item[(2)] set $A := R/(\theta_1, \dots, \theta_d)$.
+    \end{enumerate}
+    Then $A$ is a PDA. This proves the Dehn--Sommerville relations for $\Delta$.
+\end{remark}
+% Why A is a PDA: \theta_1, \dots, \theta_d is a regular sequence by \cref{thm:hsop-regular}, so A is an Artinian graded Gorenstein ring by \cref{prop:gorenstein-quotient} (applied d times), hence a PDA by \cref{prop:artinian-gorenstein}.
+% The notes say h.s.o.p.; for Dehn--Sommerville the \theta_i must be linear, so that \dim_\Bbbk A_i = h_i. The PDA structure then gives h_i = h_{a-i}. The classical relations h_i = h_{d-i} need a = d, i.e., h_d \neq 0; this holds, e.g., for homology spheres, where h_d = (-1)^{d-1}\tilde{\chi}(\Delta) = 1.
+
+\subsection{Gorenstein$^*$ complexes}
+
+\begin{definition}\label{def:gorenstein-star}
+    A simplicial complex $\Delta$ is \emph{Gorenstein$^*$} over $\Bbbk$ if for all $F \in \Delta$ (including $F = \varnothing$, for which $\lk_\Delta F = \Delta$),
+    $$\tilde{H}_i(\lk_\Delta F; \Bbbk) \cong \begin{cases} \Bbbk & \text{if } i = \dim \lk_\Delta F, \\ 0 & \text{otherwise.} \end{cases}$$
+\end{definition}
+
+By Reisner's criterion (\cref{thm:reisner}), this implies Cohen--Macaulayness. Every Cohen--Macaulay complex is pure. Just because I owe it to you:
+
+\begin{lemma}\label{lem:cm-pure}
+    Every Cohen--Macaulay complex is pure.
+\end{lemma}
+
+\begin{proof}
+    We induct on $\dim \Delta$. If $\dim \Delta \leq 0$, this is trivial. Suppose $\dim \Delta \geq 1$. By Reisner's criterion, $\tilde{H}_0(\Delta; \Bbbk) = 0$, so the $1$-skeleton of $\Delta$ is connected. For each vertex $v$, the link $\lk_\Delta(v)$ is Cohen--Macaulay, so it is pure by induction. Therefore every facet of $\Delta$ containing $v$ has the same dimension $d_v$. Now if $v$ and $w$ are contained in an edge $e$, pick a facet containing $e$; hence $d_v = d_w$. Since the $1$-skeleton of $\Delta$ is connected and every facet contains a vertex, all facets of $\Delta$ have the same dimension. \qed
+\end{proof}
+% \lk_\Delta(v) is Cohen--Macaulay by \cref{thm:reisner}, since \lk_{\lk_\Delta(v)}(G) = \lk_\Delta(G \cup \{v\}) for G \in \lk_\Delta(v). The notes write \tilde{H}^0(\Delta) = 0, which is equivalent over a field, and start the induction at \dim \Delta = 0; the induction also passes through links of dimension -1. This is the argument in the % note on purity at the end of the Reisner section, which can now cite \cref{lem:cm-pure}.
+
+\begin{remark}\label{rem:homology-spheres-gorenstein-star}
+    Simplicial homology spheres are Gorenstein$^*$. (Isn't it the same thing?)
+\end{remark}
+% Yes: a \Bbbk-homology sphere is usually defined as a complex all of whose links \lk_\Delta F (including \lk_\Delta \varnothing = \Delta) have the \Bbbk-homology of a sphere of dimension \dim \lk_\Delta F, which is exactly \cref{def:gorenstein-star}. In particular, triangulations of spheres are Gorenstein^* over every field.
+
+\begin{theorem}\label{thm:gorenstein-star}
+    If $\Delta$ is Gorenstein$^*$ over $\Bbbk$, then $R := \Bbbk[\Delta]$ is Gorenstein.
+\end{theorem}
+
+The converse holds in the following form: if $\Bbbk[\Delta]$ is Gorenstein, then $\Delta$ is an iterated cone over a Gorenstein$^*$ complex.
+% Stated without proof in the notes; this is due to Stanley [ref].
+
+For the rest of this section, let $\Delta$ be Gorenstein$^*$, let $d := \dim \Delta + 1 = \dim \Bbbk[\Delta]$, and write $\Delta_{(i)}$ for the set of $i$-dimensional faces of $\Delta$. For a $\Z^{V(\Delta)}$-graded module $M$, we write $M^\vee$ for the multigraded dual, $(M^\vee)_a := \Hom_\Bbbk(M_{-a}, \Bbbk)$ for $a \in \Z^{V(\Delta)}$.
+% For H^d_\fkm(\Bbbk[\Delta]), the multigraded dual agrees with the graded dual of \cref{def:graded-dual}, since each \Z-graded piece of H^d_\fkm(\Bbbk[\Delta]) is a finite sum of multigraded pieces (by the computation below). For the localizations \Bbbk[\Delta]_F in the proof it does not, since their \Z-graded pieces are infinite-dimensional; the multigraded dual is the one that makes the dualized \v{C}ech complex compute \omega_R there. The notes write \Delta_{(0)} for the vertex set; I used V(\Delta) as in the Reisner section.
+
+From the proof of Reisner's criterion, for $a \in \Z^{V(\Delta)}$ we set
+$$G_a := \{v_i : a_i < 0\}, \qquad H_a := \{v_i : a_i > 0\}.$$
+By \cref{lem:graded-piece} and the proof of \cref{thm:reisner},
+$$H^d_\fkm(\Bbbk[\Delta])_a \cong \tilde{H}^{d-|G_a|-1}(\lk_{\st_\Delta H_a} G_a) \cong \begin{cases} 0 & \text{if } H_a \neq \varnothing \text{ or } G_a \notin \Delta, \\ \tilde{H}^{d-|G_a|-1}(\lk_\Delta G_a) \cong \Bbbk & \text{otherwise.} \end{cases}$$
+% In the last case, \Delta is pure by \cref{lem:cm-pure}, so \dim \lk_\Delta G_a = d - 1 - |G_a|, and \tilde{H}^{d-|G_a|-1}(\lk_\Delta G_a) \cong \Hom_\Bbbk(\tilde{H}_{d-|G_a|-1}(\lk_\Delta G_a), \Bbbk) \cong \Bbbk.
+
+So $\omega_R \cong H^d_\fkm(\Bbbk[\Delta])^\vee$ is supported on the $a \in \Z^{V(\Delta)}_{\geq 0}$ with $\operatorname{supp}(a) \in \Delta$, and $\dim_\Bbbk(\omega_R)_a = 1$ for those $a$.
+% (\omega_R)_a = \Hom_\Bbbk(H^d_\fkm(R)_{-a}, \Bbbk); here H_{-a} = \varnothing iff a \geq 0, and G_{-a} = \operatorname{supp}(a). The notes write Supp(a); I used \operatorname{supp} as in the Reisner section, to avoid a clash with \Supp of a module.
+
+Recall that an \emph{orientation class} of $\Delta$ is a generator of $\tilde{H}_{d-1}(\Delta; \Bbbk) \cong \Bbbk$. We can write it explicitly as follows. For $F \in \Delta_{(d-1)}$, write
+$$\del[F] = \sum_{\substack{G \in \Delta_{(d-2)} \\ G \subset F}} [F : G][G],$$
+where $[F]$ and $[G]$ are basis elements of $\tilde{C}_{d-1}(\Delta)$ and $\tilde{C}_{d-2}(\Delta)$, and $[F : G]$ is the incidence number. We can express our orientation class as
+$$\sum_{F \in \Delta_{(d-1)}} \eps_F[F], \qquad \text{where } \sum_{\substack{F \in \Delta_{(d-1)} \\ F \supset G}} \eps_F[F : G] = 0 \text{ for all } G \in \Delta_{(d-2)}.$$
+Moreover, every $\eps_F$ is nonzero. Indeed, each $G \in \Delta_{(d-2)}$ lies in exactly two facets $F_1, F_2$, since $\lk_\Delta G$ is $0$-dimensional with $\tilde{H}_0(\lk_\Delta G; \Bbbk) \cong \Bbbk$, i.e., it consists of two points. So the condition above gives $\eps_{F_1} = \pm\eps_{F_2}$, and any two facets of $\Delta$ are joined by a sequence of facets in which consecutive facets share a $(d-2)$-face [ref].
+% The notes write H^{d-1}(\Delta). Since the class is the cycle \sum \eps_F[F], it lives in reduced homology \tilde{H}_{d-1}(\Delta; \Bbbk), which is \Bbbk by \cref{def:gorenstein-star} with F = \varnothing; every (d-1)-cycle is a class, since there are no d-faces. With \del[w_0, \dots, w_p] = \sum_j (-1)^j [w_0, \dots, \hat{w}_j, \dots, w_p], the incidence number [F : G] is the sign of the corresponding component of the \v{C}ech differential (\cref{def:cech}). The nonvanishing of the \eps_F is not in the notes, but it is needed at the end of the proof below; the [ref] is for strong connectedness of Cohen--Macaulay complexes.
+
+\begin{proof}[Proof of \cref{thm:gorenstein-star}]
+    By \cref{thm:reisner}, $R$ is Cohen--Macaulay. We use $\omega_R = H^d_\fkm(R)^\vee$, and we will construct an isomorphism $R \to \omega_R$. We compute $H^\bullet_\fkm(R)$ using $\{x_v : v \in V(\Delta)\}$. Since $R$ is Cohen--Macaulay of dimension $d$, all local cohomology of $R$ outside cohomological degree $d$ vanishes. Pick an orientation class $\sum_F \eps_F[F]$ of $\Delta$.
+
+    The $(d-1)$- and $d$-parts of the \v{C}ech complex are
+    $$\bigoplus_{G \in \Delta_{(d-2)}} \Bbbk[\Delta]_G \xrightarrow{\varphi} \bigoplus_{F \in \Delta_{(d-1)}} \Bbbk[\Delta]_F,$$
+    for which $H^d_\fkm(\Bbbk[\Delta])$ is the cokernel, since $\Delta$ has no faces with more than $d$ vertices. Each $G \in \Delta_{(d-2)}$ is contained in exactly two facets; write them as $F_1 = G \sqcup \{v_1\}$ and $F_2 = G \sqcup \{v_2\}$. By \cref{lem:localization},
+    $$\Bbbk[\Delta]_F = \Bbbk[x_v^{\pm 1} : v \in F]$$
+    for $F$ a facet, and
+    $$\Bbbk[\Delta]_G = \Bbbk[x_v^{\pm 1} : v \in G][x_{v_1}, x_{v_2}]/(x_{v_1}x_{v_2}).$$
+    We can compute $\omega_R$ by taking (multigraded) duals:
+    $$\omega_R = \ker\Big(\bigoplus_{F \in \Delta_{(d-1)}} \Bbbk[\Delta]_F^\vee \xrightarrow{\varphi^\vee} \bigoplus_{G \in \Delta_{(d-2)}} \Bbbk[\Delta]_G^\vee\Big),$$
+    where $\varphi^\vee$ is given by restriction and simplicial boundary, i.e., its $F \to G$ component (for $G \subset F$) is $[F : G]$ times restriction along the localization map $\Bbbk[\Delta]_G \to \Bbbk[\Delta]_F$.
+
+    There is a preferred element $\delta = (\delta_F)_F \in \bigoplus_{F \in \Delta_{(d-1)}} \Bbbk[\Delta]_F^\vee$ given by
+    $$\delta_F(x^b) = \begin{cases} \eps_F & \text{if } b = 0, \\ 0 & \text{otherwise,} \end{cases}$$
+    for monomials $x^b \in \Bbbk[\Delta]_F$. By the definition of an orientation class, $\delta \in \ker(\varphi^\vee)$: for $G \in \Delta_{(d-2)}$ and a monomial $x^b \in \Bbbk[\Delta]_G$, we have $\varphi^\vee(\delta)_G(x^b) = 0$ if $b \neq 0$, and $\varphi^\vee(\delta)_G(1) = \sum_{F \supset G} \eps_F[F : G] = 0$. So $\delta$ induces an element $\delta \in (\omega_R)_0$. Now we define $\Psi\colon R \to \omega_R$ by
+    $$\Psi(r) := r\delta.$$
+    This is $R$-linear and, since $\delta$ has multidegree $0$, multidegree preserving.
+
+    \begin{claim}
+        $\Psi$ is injective.
+    \end{claim}
+
+    \begin{proof}[Proof of claim]
+        Observe that for any $a \in \Z^{V(\Delta)}$,
+        $$\dim_\Bbbk R_a = \begin{cases} 1 & \text{if } a \in \Z^{V(\Delta)}_{\geq 0} \text{ and } \operatorname{supp}(a) \in \Delta, \\ 0 & \text{otherwise} \end{cases} = \dim_\Bbbk(\omega_R)_a.$$
+        Hence, since $\Psi$ is multidegree preserving, if it is injective, it is an isomorphism.
+
+        Let $r = \sum_a r_a x^a \in \Bbbk[\Delta]$ be nonzero, and let $x^a$ be a monomial with nonzero coefficient $r_a$ in $r$, for some $a \in \Z^{V(\Delta)}_{\geq 0}$. Let $F'$ be a facet of $\Delta$ containing $\operatorname{supp}(a)$. Now $\Psi(r) = r\delta \in \bigoplus_{F \in \Delta_{(d-1)}} \Bbbk[\Delta]_F^\vee$; consider its $F'$ component $\Psi(r)_{F'}$. Since $\operatorname{supp}(a) \subseteq F'$, we have $x^{-a} \in \Bbbk[\Delta]_{F'}$, and the image of $rx^{-a}$ in $\Bbbk[\Delta]_{F'}$ has constant term $r_a$. Then
+        $$\Psi(r)_{F'}(x^{-a}) = \delta_{F'}(rx^{-a}) = \eps_{F'}r_a \neq 0,$$
+        since $\eps_{F'} \neq 0$. Therefore $\Psi(r) \neq 0$. \qed
+    \end{proof}
+
+    Hence $\Psi$ is an isomorphism, so $\omega_R \cong R$, and $R$ is Gorenstein. \qed
+\end{proof}
+% Corrections to the notes: they write \Bbbk[\Delta]_G = \Bbbk[\{x_v^\pm : v \in G\}, x_{v_1}, x_{v_2}], missing the relation x_{v_1}x_{v_2} = 0 (G \cup \{v_1, v_2\} is not a face). They write \delta_F \in \ker(d) for \delta \in \ker(\varphi^\vee), and x^{-a} \in \Bbbk[\Delta]_F^\vee for x^{-a} \in \Bbbk[\Delta]_{F'}. They give \delta(rx^{-a}) = r_a, but the value is \eps_{F'}r_a. The formula for \dim_\Bbbk R_a needs a \geq 0. I read "Not each G is contained in some F_1, F_2" as "Note each G is contained in exactly two facets F_1, F_2". I renamed the \v{C}ech differential from d to \varphi to avoid a clash with d = \dim \Bbbk[\Delta].

@@ -1,0 +1,93 @@
+\section{Cyclic polytopes}
+\label{sec:cyclic_polytopes}
+\sectionmetadata{A0}{V0}
+
+Cyclic polytopes form a class of polytopes that have a lot of faces for their number of vertices. The \emph{moment curve} is
+$$\kappa\colon \R \to \R^d, \qquad t \mapsto (t, t^2, \dots, t^d).$$
+Pick $n \geq d+1$ real numbers $t_1 < t_2 < \cdots < t_n$.
+
+\begin{definition}\label{def:cyclic-polytope}
+    The \emph{cyclic polytope} is
+    $$C(n, d) := \Conv(\kappa(t_1), \dots, \kappa(t_n)).$$
+\end{definition}
+
+It turns out that the cyclic polytope maximizes face numbers among polytopes of a given dimension and number of vertices.
+
+\begin{theorem}[McMullen's Upper Bound Theorem]\label{thm:upper-bound}
+    Let $P$ be a $d$-dimensional simplicial polytope with $n$ vertices. Then $f_i(P) \leq f_i(C(n, d))$ for $i = 0, 1, \dots, d$.
+\end{theorem}
+% McMullen's theorem holds for all d-polytopes with n vertices, not just simplicial ones.
+
+\begin{lemma}\label{lem:cyclic-simplicial}
+    The cyclic polytope is simplicial.
+\end{lemma}
+
+\begin{proof}
+    It suffices to show that any $d+1$ points on the moment curve are affinely independent. Then any $k+1 \leq d+1$ of them are affinely independent, so every proper face, which lies in a hyperplane and hence contains at most $d$ of the points $\kappa(t_i)$, is a simplex.
+
+    Suppose that there were an affine relation: for some $i_1 < i_2 < \cdots < i_{d+1}$, there exist $\lambda_1, \dots, \lambda_{d+1}$, not all zero, with $\lambda_1 + \cdots + \lambda_{d+1} = 0$ and
+    $$\lambda_1\kappa(t_{i_1}) + \lambda_2\kappa(t_{i_2}) + \cdots + \lambda_{d+1}\kappa(t_{i_{d+1}}) = 0.$$
+    This means that there is some $k$ such that
+    $$\kappa(t_{i_k}) = \sum_{j \neq k} \mu_j\kappa(t_{i_j}), \qquad \text{where } \sum_{j \neq k}\mu_j = 1,$$
+    i.e., $\kappa(t_{i_k})$ lies in the affine hull of $\{\kappa(t_{i_j}) : j \neq k\}$. Then $(\lambda_1, \dots, \lambda_{d+1})^T$ is in the kernel of
+    $$\begin{pmatrix} 1 & 1 & \cdots & 1 \\ t_{i_1} & t_{i_2} & \cdots & t_{i_{d+1}} \\ \vdots & \vdots & & \vdots \\ t_{i_1}^d & t_{i_2}^d & \cdots & t_{i_{d+1}}^d \end{pmatrix}.$$
+    But the determinant of this Vandermonde matrix is
+    $$\prod_{1 \leq j < k \leq d+1}(t_{i_k} - t_{i_j}) \neq 0,$$
+    a contradiction. \qed
+\end{proof}
+% The notes say "any d+1 points on C(n, d)"; it should be on the moment curve. I added why a proper face contains at most d of the points.
+
+How do we recognize the faces of $C(n, d)$? I'll tell you how to recognize the facets, i.e., the $(d-1)$-dimensional faces; since $C(n, d)$ is simplicial, these correspond to certain subsets of $[n]$ of cardinality $d$.
+% The notes switch between C(d, n) and C(n, d); I used C(n, d) throughout.
+
+The idea is that $S$ is a facet of $C(n, d)$ if and only if there is an affine function $\ell\colon \R^d \to \R$ such that
+$$\ell(\kappa(t_i)) = 0 \text{ for } i \in S \qquad \text{and} \qquad \ell(\kappa(t_i)) < 0 \text{ for } i \notin S,$$
+so that $\ell$ is maximized on $S$. If $S = \{i_1 < \cdots < i_d\}$, set $\ell_S\colon \R^d \to \R$ to be
+$$\ell_S(\vec{x}) := \det\begin{pmatrix} 1 & 1 & \cdots & 1 \\ \vec{x} & \kappa(t_{i_1}) & \cdots & \kappa(t_{i_d}) \end{pmatrix}.$$
+This is an affine function (linear plus constant). Do you see why? It vanishes at $\vec{x} = \kappa(t_{i_j})$ for $i_j \in S$. Do you see why? Up to a constant multiple, it's the unique such function. So $S$ is a facet if and only if $\ell_S$ has the same strict sign on $\{\kappa(t_j) : j \notin S\}$.
+% Answers: expanding along the first column shows \ell_S is affine in \vec{x}; at \vec{x} = \kappa(t_{i_j}) the matrix has two equal columns. Uniqueness: the affine functions vanishing on d affinely independent points form a 1-dimensional space, and \ell_S \neq 0 by \cref{lem:cyclic-simplicial}. The notes say "the same sign"; it must be strict.
+
+\begin{lemma}[Gale's evenness criterion]\label{lem:gale}
+    A $d$-element subset $S \subseteq [n]$ is a facet of $C(n, d)$ if and only if for all $i < j$ not in $S$, the set $\{k \in S : i < k < j\}$ has even cardinality.
+\end{lemma}
+
+In other words, $S$ looks like
+$$\bullet\bullet\bullet\,\circ\circ\,\bullet\bullet\bullet\bullet\,\circ\,\bullet\bullet\,\circ\circ\circ\,\bullet,$$
+where $\bullet$ marks the elements of $S$ and $\circ$ the elements of $[n] \setminus S$: the elements of $S$ form an initial segment, then (repeated as desired) a jump followed by an even number of consecutive elements, and then a terminal segment.
+% The pattern in the notes is hard to read; this is a valid example (initial segment of length 3, runs of length 4 and 2, terminal segment of length 1 ending at n).
+
+\begin{proof}
+    Consider $\ell_S \circ \kappa\colon \R \to \R$, which is given by
+    $$\ell_S(\kappa(t)) = \det\begin{pmatrix} 1 & 1 & \cdots & 1 \\ t & t_{i_1} & \cdots & t_{i_d} \\ t^2 & t_{i_1}^2 & \cdots & t_{i_d}^2 \\ \vdots & \vdots & & \vdots \\ t^d & t_{i_1}^d & \cdots & t_{i_d}^d \end{pmatrix}.$$
+    This is a polynomial of degree $d$ in $t$ with roots at $\{t_j : j \in S\}$. There are $d$ roots, so each root is simple. Hence $\ell_S \circ \kappa$ changes sign exactly at the $t_j$ with $j \in S$. Now
+    \begin{align*}
+        \{\ell_S = 0\} \text{ cuts out a facet of } C(n, d) &\iff \ell_S \text{ has the same non-strict sign on } C(n, d) \\
+        &\iff \ell_S \text{ has the same strict sign on the } \kappa(t_j) \text{ for } j \notin S \\
+        &\iff \ell_S \circ \kappa \text{ changes sign an even number of times between } t_i \text{ and } t_j \text{ for all } i < j \text{ with } i, j \notin S \\
+        &\iff \text{Gale's evenness criterion is satisfied.}
+    \end{align*}
+    \qed
+\end{proof}
+% The leading coefficient of \ell_S(\kappa(t)) is \pm a nonzero Vandermonde determinant, so the degree is exactly d. The notes write the roots as \{t_{i_j} : j \in S\}, mixing the two indexings. The second equivalence uses that \ell_S(\kappa(t_j)) \neq 0 for j \notin S.
+
+\begin{corollary}\label{cor:cyclic-type}
+    The combinatorial type of $C(n, d)$ does not depend on the $t_i$.
+\end{corollary}
+% The facets, which determine the face poset since C(n, d) is simplicial, are given by Gale's criterion, which does not involve the t_i.
+
+\begin{corollary}\label{cor:cyclic-neighborly}
+    Let $S \subseteq [n]$ satisfy $|S| \leq d/2$. Then $\{\kappa(t_j) : j \in S\}$ is the vertex set of a face of $C(n, d)$.
+\end{corollary}
+
+\begin{proof}
+    It suffices to find $T \supseteq S$ with $|T| = d$ satisfying the evenness condition. But this is easy. Do you see why? \qed
+\end{proof}
+% Working from left to right, make each maximal run of consecutive elements of S that does not end at n even, by adding the element just after it (this may merge runs). This gives at most 2|S| \leq d elements. Then add the smallest elements of [n] not yet chosen until there are d; these merge into an initial segment, so the result satisfies Gale's criterion. Then S is a face of the simplex T.
+
+\begin{corollary}\label{cor:cyclic-faces}
+    For $i \leq d/2 - 1$,
+    $$f_i(C(n, d)) = \binom{n}{i+1}.$$
+\end{corollary}
+
+So $C(n, d)$ maximizes the number of $i$-faces for $i \leq d/2 - 1$, since a simplicial polytope with $n$ vertices has at most $\binom{n}{i+1}$ faces of dimension $i$. McMullen says this is true for $i > d/2 - 1$ as well.
+% The notes don't give the reason for the maximality, which I added.

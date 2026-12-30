@@ -1,0 +1,151 @@
+\section{Local Duality}
+\label{sec:local_duality}
+\sectionmetadata{A0}{V0}
+
+
+Throughout this section, $R$ is a finitely generated standard graded $\Bbbk$-algebra, i.e., a quotient of $\Bbbk[x_1, \dots, x_n]$ (with $\deg x_i = 1$) by a homogeneous ideal, and $\fkm := R_{>0}$ is the ideal of positive degree elements. Let $M$ be a finitely generated graded $R$-module.
+
+Recall that if $x_1, \dots, x_t \in \fkm$ are homogeneous with $\sqrt{(x_1, \dots, x_t)R} = \fkm$, then the \v{C}ech complex $C^\bullet(M) = C^\bullet(x_1, \dots, x_t; M)$ of \cref{def:cech},
+$$0 \to M \to \bigoplus_i M_{x_i} \to \bigoplus_{i<j} M_{x_ix_j} \to \cdots \to M_{x_1 \cdots x_t} \to 0,$$
+computes $H^\bullet_\fkm(M)$, and this is independent of the choice of $x_1, \dots, x_t$ (\cref{rem:independence}).
+% The notes write \sqrt{(x_1, \dots, x_m)R} = R; this should be \fkm. Renamed x_1, ..., x_m to x_1, ..., x_t to avoid a clash with \fkm.
+
+If $d = \dim R$, then there exist homogeneous $x_1, \dots, x_d \in \fkm$ with $\sqrt{(x_1, \dots, x_d)R} = \fkm$, i.e., a homogeneous system of parameters; this is a consequence of \cref{thm:krull} together with graded prime avoidance. Hence $H^i_\fkm(R) = 0$ for all $i > d$ (\cref{rem:vanishing-above-dim}).
+% Again the notes write = R instead of = \fkm. Over a finite field, the x_i may need to have degree greater than 1.
+
+Suppose now that $\dim R = d$ and $R$ is Cohen--Macaulay. Then $H^i_\fkm(R) = 0$ for all $i < d$ by \cref{thm:depth-lc}, so $H^d_\fkm(R)$ is the only nonzero local cohomology module of $R$.
+
+\begin{definition}\label{def:graded-dual}
+    For a graded $R$-module $M$, the \emph{graded dual} of $M$ is the graded $R$-module $M^\vee := \bigoplus_a (M^\vee)_a$, where
+    $$(M^\vee)_a := \Hom_\Bbbk(M_{-a}, \Bbbk).$$
+    This is an $R$-module via $(r\cdot\varphi)(m) := \varphi(rm)$ for $r \in R$, $\varphi \in M^\vee$ and $m \in M$; if $r \in R_b$ and $\varphi \in (M^\vee)_a$, then $r\cdot\varphi \in (M^\vee)_{a+b}$.
+\end{definition}
+% The notes write (M^\vee)_i := \Hom_\Bbbk(M_{-a}, \Bbbk); the two indices should agree.
+
+\begin{definition}\label{def:canonical-module}
+    The \emph{canonical module} of $R$ is $\omega_R := H^d_\fkm(R)^\vee$.
+\end{definition}
+
+\begin{example}\label{ex:canonical-polynomial}
+    Let $R = \Bbbk[x_1, \dots, x_n]$. By \cref{ex:lc-polynomial-ring},
+    $$\omega_R = H^n_\fkm(R)^\vee \cong \big(\Bbbk[x_1^{-1}, \dots, x_n^{-1}](n)\big)^\vee \cong R(-n).$$
+\end{example}
+% For a graded module V, (V(n))^\vee = V^\vee(-n), and \Bbbk[x_1^{-1}, \dots, x_n^{-1}]^\vee \cong R: the degree a piece of the dual is dual to the span of the monomials of degree -a.
+
+\begin{example}\label{ex:canonical-dim-zero}
+    If $\dim R = 0$, then $\omega_R = H^0_\fkm(R)^\vee = R^\vee$.
+\end{example}
+% Here R is finite-dimensional, so \fkm^N = 0 for some N, and H^0_\fkm(R) = R by \cref{lem:H0}.
+
+\begin{theorem}[Local duality]\label{thm:local-duality}
+    Suppose $R$ is Cohen--Macaulay of dimension $d$. For every finitely generated graded $R$-module $M$, there is a canonical isomorphism
+    $$H^i_\fkm(M) \cong \Ext^{d-i}_R(M, \omega_R)^\vee.$$
+    This isomorphism is natural in $M$ and cohomological: for every short exact sequence $0 \to K \to M \to N \to 0$ of finitely generated graded $R$-modules, the diagram
+    $$\begin{tikzcd}[column sep=small]
+    \cdots \ar[r] & H^i_\fkm(K) \ar[r] \ar[d, "\cong"] & H^i_\fkm(M) \ar[r] \ar[d, "\cong"] & H^i_\fkm(N) \ar[r] \ar[d, "\cong"] & H^{i+1}_\fkm(K) \ar[r] \ar[d, "\cong"] & \cdots \\
+    \cdots \ar[r] & \Ext^{d-i}_R(K, \omega_R)^\vee \ar[r] & \Ext^{d-i}_R(M, \omega_R)^\vee \ar[r] & \Ext^{d-i}_R(N, \omega_R)^\vee \ar[r] & \Ext^{d-i-1}_R(K, \omega_R)^\vee \ar[r] & \cdots
+    \end{tikzcd}$$
+    commutes, where the top row is the long exact sequence of \cref{lem:les} and the bottom row is the dual of the long exact sequence of $\Ext^\bullet_R(-, \omega_R)$.
+\end{theorem}
+% The notes have n - i in the bottom row; it should be d - i. Here Ext is graded Ext, which for finitely generated M agrees with the usual Ext.
+
+\begin{lemma}\label{lem:lc-tor}
+    Suppose $R$ is Cohen--Macaulay of dimension $d$, and let $M$ be a finitely generated graded $R$-module. Then there is a canonical isomorphism
+    $$H^i_\fkm(M) \cong \Tor^R_{d-i}(M, H^d_\fkm(R)).$$
+\end{lemma}
+
+\begin{proof}
+    By the homological characterization of depth (\cref{thm:depth-lc}), $H^i_\fkm(R) = 0$ for all $i < d$. Let $x_1, \dots, x_d$ be a homogeneous system of parameters of $R$. Then $\sqrt{(x_1, \dots, x_d)R} = \fkm$. Indeed, $A := R/(x_1, \dots, x_d)R$ has dimension $0$, hence is finite-dimensional as a $\Bbbk$-vector space, so every element of positive degree in $A$ is nilpotent: $\sqrt{(0)} = A_{>0}$. Hence $\sqrt{(x_1, \dots, x_d)R} = \fkm$.
+
+    Form the \v{C}ech complex $C^\bullet(R) = C^\bullet(x_1, \dots, x_d; R)$. Every term is flat over $R$, since $R$ is flat over $R$ and localization preserves flatness. Since $H^d_\fkm(R)$ is the only nonzero cohomology module of $C^\bullet(R)$, the sequence
+    $$0 \to C^0(R) \to C^1(R) \to \cdots \to C^d(R) \to H^d_\fkm(R) \to 0$$
+    is exact. Define a chain complex $D_\bullet$ by $D_k := C^{d-k}(R)$:
+    $$0 \to D_d \to D_{d-1} \to \cdots \to D_0 \to 0.$$
+    Then $D_\bullet$ is a flat resolution of $H^d_\fkm(R)$. Since $M_{x_{i_1}\cdots x_{i_k}} \cong R_{x_{i_1}\cdots x_{i_k}} \otimes_R M$, the local cohomology $H^i_\fkm(M)$ is computed by $C^\bullet(R) \otimes_R M$, so
+    $$H^i_\fkm(M) \cong H^i(C^\bullet(R) \otimes_R M) \cong H_{d-i}(D_\bullet \otimes_R M) \cong \Tor^R_{d-i}(H^d_\fkm(R), M) \cong \Tor^R_{d-i}(M, H^d_\fkm(R)).$$
+    \qed
+\end{proof}
+% The notes say "pick a regular sequence"; any h.s.o.p. is a regular sequence by \cref{thm:hsop-regular}, but only \sqrt{(x_1, \dots, x_d)R} = \fkm is used. The notes write H^n_\fkm(R) in the last step; it should be H^d_\fkm(R).
+
+Recall that for graded $\Bbbk$-vector spaces $V$ and $W$, $\Hom^{\mathrm{Gr}}(V, W) := \bigoplus_a \Hom^{\mathrm{Gr}}(V, W)_a$ is the graded vector space with
+$$\Hom^{\mathrm{Gr}}(V, W)_a := \{\varphi \in \Hom_\Bbbk(V, W) : \varphi(V_j) \subseteq W_{j+a} \text{ for all } j\}.$$
+For graded $R$-modules $M$ and $N$, we set
+$$\Hom^{\mathrm{Gr}}_R(M, N) := \bigoplus_a \big(\Hom_R(M, N) \cap \Hom^{\mathrm{Gr}}(M, N)_a\big).$$
+For example, $M^\vee = \Hom^{\mathrm{Gr}}(M, \Bbbk)$ with $\Bbbk$ in degree $0$. There is a graded tensor--Hom adjunction
+$$(M \otimes_R N)^\vee \cong \Hom^{\mathrm{Gr}}_R(M, N^\vee),$$
+sending $\psi$ to the map $m \mapsto (n \mapsto \psi(m \otimes n))$; one checks this degree by degree.
+% The notes write \Hom_R(M, N) \cap \Hom^{\mathrm{Gr}}(V, W)_a; V and W should be M and N. Renamed the degree index from d to j to avoid a clash with d = \dim R. For M finitely generated, \Hom^{\mathrm{Gr}}_R(M, N) = \Hom_R(M, N).
+
+\begin{proof}[Proof of \cref{thm:local-duality}]
+    By \cref{lem:lc-tor}, and since $\omega_R = H^d_\fkm(R)^\vee$, it suffices to show that
+    $$\Tor^R_j(M, L) \cong \Ext^j_R(M, L^\vee)^\vee$$
+    for all $j$, naturally in $M$, where $L := H^d_\fkm(R)$. Let $P_\bullet \to M$ be a graded free resolution of $M$ by finitely generated free modules. Since $(-)^\vee$ is exact on graded $\Bbbk$-vector spaces,
+    $$\Tor^R_j(M, L) = H_j(P_\bullet \otimes_R L) \cong H^j\big((P_\bullet \otimes_R L)^\vee\big)^\vee \cong H^j\big(\Hom^{\mathrm{Gr}}_R(P_\bullet, L^\vee)\big)^\vee \cong \Ext^j_R(M, L^\vee)^\vee.$$
+    The compatibility with long exact sequences is straightforward. \qed
+\end{proof}
+% The first isomorphism uses V \cong V^{\vee\vee}, which needs the graded pieces of V = H_j(P_\bullet \otimes_R L) to be finite-dimensional. This holds because P_j is finitely generated free and H^d_\fkm(R) has finite-dimensional graded pieces [ref]. The notes write \Ext(P_\bullet, N^\vee) in the last step; it should be \Ext(M, N^\vee).
+
+\subsection{Trace maps}
+
+A graded $\Bbbk$-algebra $R$ is \emph{connected} if $R_0 \cong \Bbbk$. In this subsection, let $f\colon R \to S$ be a finite morphism of connected $d$-dimensional Cohen--Macaulay graded $\Bbbk$-algebras; recall that $f$ is \emph{finite} if $S$ is a finitely generated $R$-module via $f$. Suppose $f$ is \emph{$q$-graded} for some $q \in \Z_{\geq 1}$, i.e., $f(R_i) \subseteq S_{qi}$ for all $i \in \Z$. We modify the grading on $S$, and on graded $S$-modules, by dividing all degrees by $q$; then $f$ preserves degrees.
+% This makes S and its modules (1/q)\Z-graded, and R and S are only assumed connected, not standard graded. The results above go through in this generality.
+
+For an $S$-module $N$, write $f_*N$ for the $R$-module with the same underlying group and $r\cdot n := f(r)n$, and for $n \in N$, write $f_*n$ for $n$ regarded as an element of $f_*N$. If $N$ is graded, we grade $f_*N$ by $\deg(f_*n) := \deg(n)/q$. The functor $f_*$ is exact, since it does not change the underlying group of $N$.
+% The notes write "f_*n for n considered as an element of f_*S"; this should be f_*N.
+
+If $x_1, \dots, x_t \in R$ are homogeneous with $\sqrt{(x_1, \dots, x_t)R} = \fkm_R$, then $R/(x_1, \dots, x_t)R$ is finite-dimensional. Hence $S/(f(x_1), \dots, f(x_t))S$, which is a finitely generated module over $R/(x_1, \dots, x_t)R$, is finite-dimensional, and so $\sqrt{(f(x_1), \dots, f(x_t))S} = \fkm_S$ by the argument in the proof of \cref{lem:lc-tor}.
+
+\begin{lemma}\label{lem:restriction}
+    For every $S$-module $N$,
+    $$H^i_{\fkm_R}(f_*N) \cong f_*H^i_{\fkm_S}(N).$$
+\end{lemma}
+
+\begin{proof}
+    Let $x_1, \dots, x_t \in \fkm_R$ be homogeneous with $\sqrt{(x_1, \dots, x_t)R} = \fkm_R$. Then $H^i_{\fkm_R}(f_*N)$ is computed by $C^\bullet(x_1, \dots, x_t; R) \otimes_R f_*N$. Since $x_i \cdot f_*n = f_*(f(x_i)n)$, localizing $f_*N$ at a product of the $x_i$ is the same as localizing $N$ at the product of the corresponding $f(x_i)$, so
+    $$C^\bullet(x_1, \dots, x_t; R) \otimes_R f_*N = f_*\big(C^\bullet(f(x_1), \dots, f(x_t); S) \otimes_S N\big).$$
+    Since $\sqrt{(f(x_1), \dots, f(x_t))S} = \fkm_S$, the latter computes $f_*H^\bullet_{\fkm_S}(N)$. \qed
+\end{proof}
+
+We call this the \emph{restriction-of-scalars isomorphism}. Now we have the composition
+$$H^d_{\fkm_R}(R) \to H^d_{\fkm_R}(f_*S) \xrightarrow{\sim} f_*H^d_{\fkm_S}(S),$$
+where the first map is induced by $f\colon R \to f_*S$ (by functoriality) and the second is \cref{lem:restriction}.
+% The notes say "restriction-of-scalars homomorphism"; it is an isomorphism.
+
+\begin{definition}\label{def:trace}
+    The \emph{trace} of $f$ is the dual of this composition,
+    $$\operatorname{Tr}_f\colon f_*\omega_S \to \omega_R.$$
+\end{definition}
+% This uses (f_*V)^\vee = f_*(V^\vee) for a graded S-module V: both are the graded dual of the same graded vector space, with the same R-action.
+
+\begin{proposition}\label{prop:trace-compat}
+    Let $f\colon R \to S$ be as above, and let $N$ be a finitely generated graded $S$-module. Then the restriction-of-scalars isomorphism $H^i_{\fkm_R}(f_*N) \cong f_*H^i_{\fkm_S}(N)$ is compatible with local duality, in the sense that the diagram
+    $$\begin{tikzcd}
+    H^i_{\fkm_R}(f_*N) \ar[r] \ar[d, "\cong"'] & f_*H^i_{\fkm_S}(N) \ar[d, "\cong"] \\
+    \Ext^{d-i}_R(f_*N, \omega_R)^\vee \ar[r] & f_*\Ext^{d-i}_S(N, \omega_S)^\vee
+    \end{tikzcd}$$
+    commutes, where the vertical maps are given by \cref{thm:local-duality} and the bottom arrow is the dual of the composition
+    $$f_*\Ext^{d-i}_S(N, \omega_S) \to \Ext^{d-i}_R(f_*N, f_*\omega_S) \to \Ext^{d-i}_R(f_*N, \omega_R),$$
+    whose first map is the change-of-rings map (forgetting $S$-linearity) and whose second map is induced by $\operatorname{Tr}_f$.
+\end{proposition}
+% The notes write f^* H^i_{\fkm_S}(N); this should be f_*. "Finite weighted graded homomorphism of the same dimension d" means f is as in the setup above.
+
+\begin{proof}
+    Let $x_1, \dots, x_d$ be a homogeneous system of parameters of $R$, so that $\sqrt{(f(x_1), \dots, f(x_d))S} = \fkm_S$, and write $C^\bullet(x; -) := C^\bullet(x_1, \dots, x_d; -)$ and $C^\bullet(f(x); -) := C^\bullet(f(x_1), \dots, f(x_d); -)$. It suffices to prove that the diagram
+    $$\begin{tikzcd}
+    H^i_{\fkm_R}(f_*N) \ar[r] \ar[d, "\cong"'] & f_*H^i_{\fkm_S}(N) \ar[d, "\cong"] \\
+    \Tor^R_{d-i}(f_*N, H^d_{\fkm_R}(R)) \ar[r] & f_*\Tor^S_{d-i}(N, H^d_{\fkm_S}(S))
+    \end{tikzcd}$$
+    commutes, where the vertical maps are given by \cref{lem:lc-tor} and the bottom arrow is described below. Now, the top arrow is induced by the chain map
+    $$C^\bullet(x; f_*N) \to f_*C^\bullet(f(x); N)$$
+    coming from the identifications $(f_*N)_{x_{i_1}\cdots x_{i_k}} = f_*\big(N_{f(x_{i_1})\cdots f(x_{i_k})}\big)$. Under the identifications $C^\bullet(x; f_*N) = C^\bullet(x; R) \otimes_R f_*N$ and $C^\bullet(f(x); N) = C^\bullet(f(x); S) \otimes_S N$, this chain map is
+    $$C^\bullet(x; R) \otimes_R f_*N \to f_*\big(C^\bullet(f(x); S) \otimes_S N\big), \qquad r \otimes f_*n \mapsto f_*(f(r) \otimes n).$$
+    Now $C^{d-\bullet}(x; R) \to H^d_{\fkm_R}(R)$ is a flat resolution, as in the proof of \cref{lem:lc-tor}, and similarly $C^{d-\bullet}(f(x); S) \to H^d_{\fkm_S}(S)$ is a flat resolution, since $S$ is Cohen--Macaulay of dimension $d$. Hence, under the isomorphisms of \cref{lem:lc-tor}, the map $H^i_{\fkm_R}(f_*N) \to f_*H^i_{\fkm_S}(N)$ corresponds to the map on homology induced by the composition
+    $$C^{d-\bullet}(x; R) \otimes_R f_*N \xrightarrow{f \otimes \id} f_*C^{d-\bullet}(f(x); S) \otimes_R f_*N \to f_*\big(C^{d-\bullet}(f(x); S) \otimes_S N\big).$$
+    Taking homology gives
+    $$\Tor^R_{d-i}(H^d_{\fkm_R}(R), f_*N) \to \Tor^R_{d-i}(f_*H^d_{\fkm_S}(S), f_*N) \to f_*\Tor^S_{d-i}(H^d_{\fkm_S}(S), N).$$
+    By the graded duality in the proof of \cref{thm:local-duality}, this gives
+    $$f_*\Ext^{d-i}_S(N, \omega_S) \to \Ext^{d-i}_R(f_*N, f_*\omega_S) \to \Ext^{d-i}_R(f_*N, \omega_R).$$
+    \qed
+\end{proof}
+% The notes use x_1, ..., x_m here; there must be exactly d of them (an h.s.o.p.) for C^{d-\bullet} to be a resolution. The notes write Tor^i for Tor_{d-i}, and f_*H^d_{\fkm_R}(S) for f_*H^d_{\fkm_S}(S).
+% Gap: f_*C^{d-\bullet}(f(x); S) = C^{d-\bullet}(x; R) \otimes_R f_*S is flat over R only if f_*S is, which can fail (e.g., R = \Bbbk[x^2, xy, y^2] \subseteq S = \Bbbk[x, y] with q = 2, where f_*S is not free). So the homology of the middle complex is \Tor^R(H^d_{\fkm_R}(R), f_*S \otimes_R f_*N), which in general is not \Tor^R(f_*H^d_{\fkm_S}(S), f_*N). The conclusion still holds: map the double complex C^{d-\bullet}(x; R) \otimes_R P_\bullet, where P_\bullet \to f_*N is a graded free R-resolution, to f_*(C^{d-\bullet}(f(x); S) \otimes_S Q_\bullet), where Q_\bullet \to N is a graded free S-resolution and P_\bullet \to f_*Q_\bullet lifts the identity. One edge of this map is the chain map above; the other is the natural map followed by the change-of-rings map.

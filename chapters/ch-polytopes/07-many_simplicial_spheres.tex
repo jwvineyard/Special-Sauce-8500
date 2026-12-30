@@ -1,0 +1,139 @@
+\section{Many simplicial spheres}
+\label{sec:many_simplicial_spheres}
+\sectionmetadata{A0}{V0}
+
+
+We will show that for $n \gg 0$ and $d \geq 5$, there are many more combinatorial $(d-1)$-spheres with $n$ vertices than simplicial $d$-polytopes with $n$ vertices. Hence most simplicial $(d-1)$-spheres are not boundaries of polytopes. Let $\operatorname{ss}(n, d)$ denote the number of simplicial $(d-1)$-spheres with $n$ labeled vertices.
+
+\begin{theorem}[Kalai]\label{thm:kalai}
+    $$\log(\operatorname{ss}(n, d)) \geq C\frac{1}{(n-d)(d+1)}\binom{n - \floor{(d+2)/2}}{\floor{(d+1)/2}}.$$
+\end{theorem}
+% The notes say d > 3. Kalai's bound grows like n^{\floor{(d-1)/2}}, which beats the bound d(d+1)n\log n on \log p(n, d) only for d \geq 5; Kalai left d = 4 open, and Pfeifle--Ziegler later settled it with many triangulated 3-spheres. The notes write n + \floor{(d+2)/2} in the binomial coefficient; it should be n - \floor{(d+2)/2}.
+
+To recognize a $k$-sphere or a $k$-ball, we use the following.
+
+\begin{theorem}[Danaraj--Klee]\label{thm:danaraj-klee}
+    Let $\calC$ be a $k$-dimensional shellable simplicial complex such that each $(k-1)$-face is contained in at most two $k$-faces. Then $\calC$ is a $k$-ball or a $k$-sphere. Moreover, if $F_1, \dots, F_s$ is a shelling order, then
+    $$F_s \cap \Big(\bigcup_{i=1}^{s-1} F_i\Big) = \del F_s \iff \calC \text{ is a } k\text{-sphere}.$$
+\end{theorem}
+
+Think: if $\calC$ does not have a boundary, it's a sphere. I won't prove this; it uses some PL topology.
+% The notes use n for the dimension; I used k, since n is the number of vertices. "Ball" and "sphere" mean combinatorial (PL) balls and spheres. This is the result the g-theorem section refers to as "what we discussed earlier".
+
+It uses the following.
+
+\begin{proposition}\label{prop:ball-union}
+    Let $\calC$ be a simplicial complex, and let $\calX$ and $\calY$ be subcomplexes such that
+    \begin{enumerate}
+        \item[(1)] $\calX$ and $\calY$ are combinatorial $d$-balls, and
+        \item[(2)] $\calX \cap \calY$ is a combinatorial $(d-1)$-ball contained in $\del\calX \cap \del\calY$.
+    \end{enumerate}
+    Then $\calX \cup \calY$ is a combinatorial $d$-ball.
+\end{proposition}
+% [Figure: two triangulated 2-balls \calX and \calY glued along a boundary edge.]
+% The notes write "\calX \cup \calY is a combinatorial (d-1)-ball" in (2); it must be the intersection. Some condition like \calX \cap \calY \subseteq \del\calX \cap \del\calY is needed, since otherwise a (d-1)-face could lie in three d-faces.
+
+This uses PL topology.
+
+We'll prove the bound for $d$ odd; the case of $d$ even is similar. Let $\calF_d$ be the set of $(d+1)$-element subsets of $[n]$ of the form
+$$\{i_1, i_1 + 1, i_2, i_2 + 1, \dots, i_e, i_e + 1\}, \qquad \text{where } e = \frac{d+1}{2} \text{ and } i_1 + 1 < i_2,\ i_2 + 1 < i_3,\ \dots,\ i_{e-1} + 1 < i_e.$$
+We define a partial order on $\calF_d$ by
+$$\{j_1 < \cdots < j_{d+1}\} \leq \{k_1 < \cdots < k_{d+1}\} \iff j_1 \leq k_1, \ j_2 \leq k_2, \ \dots, \ j_{d+1} \leq k_{d+1}.$$
+% By Gale's evenness criterion (\cref{lem:gale}), the elements of \calF_d are facets of the cyclic polytope C(n, d+1): exactly those that are unions of disjoint pairs \{i, i+1\}.
+
+\begin{definition}\label{def:initial-set}
+    An \emph{initial set} of a poset $(\calP, \leq)$ is a subset $I \subseteq \calP$ such that for all $x, y \in \calP$, if $x \leq y$ and $y \in I$, then $x \in I$.
+\end{definition}
+
+\begin{example}
+    For $y \in \calP$, the principal order ideal $\calP_{\leq y} := \{x \in \calP : x \leq y\}$ is an initial set.
+\end{example}
+% The notes write P for the poset; I used \calP to avoid a clash with polytopes.
+
+For a nonempty initial set $I$ of $\calF_d$, let $B(I)$ be the simplicial complex of all subsets $X \subseteq F$ for $F \in I$. This is a subcomplex of the boundary complex of the cyclic polytope $C(n, d+1)$.
+% The notes say B(I) "is related to the order complex of a cyclic polytope"; my best guess is the boundary complex. I added "nonempty".
+
+\begin{lemma}\label{lem:squeezed-ball}
+    $B(I)$ is a combinatorial $d$-ball. Consequently, $\del B(I)$ is a combinatorial $(d-1)$-sphere.
+\end{lemma}
+
+\begin{lemma}\label{lem:squeezed-distinct}
+    Let $I_1, I_2$ be nonempty initial sets of $\calF_d$. Then $\del B(I_1) = \del B(I_2)$ if and only if $I_1 = I_2$.
+\end{lemma}
+
+\begin{lemma}\label{lem:initial-set-count}
+    There is a lower bound on the number of initial sets of $\calF_d$. (This is a straightforward enumerative lemma.)
+\end{lemma}
+% Placeholder: [precise bound]. Initial sets correspond to antichains (via their maximal elements), so there are at least 2^w of them, where w is the size of a largest antichain, and w \geq |\calF_d|/(\text{length of } \calF_d + 1). Here |\calF_d| = \binom{n - (d+1)/2}{(d+1)/2}, which is the binomial coefficient in \cref{thm:kalai}. Combined with \cref{lem:squeezed-ball,lem:squeezed-distinct}, this gives \cref{thm:kalai}.
+
+\begin{proof}[Proof of \cref{lem:squeezed-ball}]
+    We prove three claims; by \cref{thm:danaraj-klee}, they show that $B(I)$ is a ball.
+
+    \begin{claim}
+        $B(I)$ is shellable.
+    \end{claim}
+
+    \begin{proof}[Proof of claim]
+        Order the elements of $I$ as $F_1, \dots, F_s$, extending the partial order $\leq$, so that if $F_i \leq F_j$, then $i \leq j$. We claim this is a shelling order. Since $B(I)$ is a simplicial complex, any union of facets of $\del F_j$ is the initial segment of some shelling of $\del F_j$. Hence it suffices to show that for every $j \geq 2$, $F_j \cap \big(\bigcup_{i=1}^{j-1} F_i\big)$ is a nonempty union of facets of $\del F_j$. Write
+        $$F_j = [1, d+1-2p] \cup \{i_1, i_1 + 1, i_2, i_2 + 1, \dots, i_p, i_p + 1\}, \qquad \text{where } i_1 > d + 2 - 2p \text{ and } i_{m+1} > i_m + 1$$
+        (so we've combined the first bunch of pairs into an interval when there is no gap). For $1 \leq \ell \leq p$, let $G^\ell_j := F_j \setminus \{i_\ell + 1\}$, a facet of $\del F_j$. We claim that
+        $$\bigcup_{\ell=1}^p G^\ell_j = F_j \cap \Big(\bigcup_{i=1}^{j-1} F_i\Big).$$
+        Since $j \geq 2$, we have $F_j \neq F_1 = [1, d+1]$, so $p \geq 1$ and this is nonempty.
+
+        For $\subseteq$: let $u_\ell := \max([i_\ell] \setminus F_j)$. Then $G^\ell_j \cup \{u_\ell\}$ is an element of $\calF_d$ with $G^\ell_j \cup \{u_\ell\} < F_j$. Since $I$ is an initial set, $G^\ell_j \cup \{u_\ell\} = F_i$ for some $i < j$. Therefore $G^\ell_j \subseteq F_i$.
+
+        For $\supseteq$: let $i < j$ and $S := F_i \cap F_j$. If $S \not\subseteq G^\ell_j$ for all $\ell$, then $\{i_1 + 1, \dots, i_p + 1\} \subseteq S \subseteq F_i$. Then $F_j \leq F_i$, so $j \leq i$, a contradiction. Therefore $S \subseteq G^\ell_j$ for some $\ell$, a facet of $\del F_j$. \qed
+    \end{proof}
+    % The notes write i_2 > d + 2 - 2p; it should be i_1. They index the pairs by j, clashing with F_j; I used m. F_1 = [1, d+1] since [1, d+1] is the minimum of \calF_d and I is a nonempty initial set. Why G^\ell_j \cup \{u_\ell\} \in \calF_d: the elements of F_j from u_\ell + 1 to i_\ell - 1 form complete pairs, so replacing i_\ell + 1 by u_\ell keeps every run even, and u_\ell \geq d + 2 - 2p exists since d + 2 - 2p \notin F_j. Why F_j \leq F_i: F_i contains each i_\ell + 1 together with its partner i_\ell or i_\ell + 2, in distinct pairs, so |F_i \cap [x, n]| \geq |F_j \cap [x, n]| for all x, which is equivalent to F_j \leq F_i. The notes split the two inclusions into Claims A and B; Claim B is stated garbled ("G \supseteq F_j \cap (\cdots) for some \ell").
+
+    \begin{claim}
+        Each $(d-1)$-face of $B(I)$ is contained in at most two $d$-faces, i.e., $B(I)$ is a pseudomanifold (with boundary).
+    \end{claim}
+
+    \begin{proof}[Proof of claim]
+        Let $F \in \calF_d$; it is a union of runs of even length. A facet of $\del F$ is obtained by deleting an element, which leaves exactly one run of odd length. There is at most one other place to insert an element to get an element of $\calF_d$: at the other end of that odd run. This element of $\calF_d$ may or may not be in $I$. \qed
+    \end{proof}
+    % [Figures in the notes: F drawn as blocks of pairs; an example deleting an element (red x) and inserting one at the other end of the odd run (orange check).] The notes write "If F is a face"; it should be F \in \calF_d.
+
+    \begin{claim}
+        $B(I)$ has a $(d-1)$-face contained in exactly one $d$-face.
+    \end{claim}
+
+    \begin{proof}[Proof of claim]
+        Let $F$ be a maximal element of $I$, and let $u_1 := \min F$. If $F = [n-d, n]$, then $F \setminus \{u_1\}$ is not contained in any other element of $\calF_d$. Otherwise, let $u_2 := \min\{i \notin F : i \geq u_1\}$. The only other element of $\calF_d$ containing $F \setminus \{u_1\}$ is $(F \setminus \{u_1\}) \cup \{u_2\}$, which is larger than $F$, hence not in $I$. \qed
+    \end{proof}
+    % The notes omit "other". The last step uses that F is maximal in I.
+
+    By \cref{thm:danaraj-klee}, the three claims show that $B(I)$ is a ball. \qed
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:squeezed-distinct}]
+    We first observe that for $F \in \calF_d$, any facet of $\del F$ is contained in at most two elements of $\calF_d$, and these elements are comparable in $\leq$. For example (with $d = 11$),
+    $$\{1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 15, 16\} \geq \{1, 2, 3, 4, 5, 6, 8, 9, 11, 12, 15, 16\},$$
+    and these share the facet obtained by deleting $10$ from the first, or $8$ from the second.
+
+    Let $G$ be a $(d-1)$-face of $\del B(I)$. Exactly one element of $\calF_d$ containing $G$ is in $I$; call it $F(G)$. If two elements of $\calF_d$ contain $G$, then $F(G)$ must be the smaller one, because $I$ is an initial set. So $F(G)$ is determined by $G$ alone.
+
+    \begin{claim}
+        $I = \{F \in \calF_d : F \leq F(G) \text{ for some } (d-1)\text{-face } G \text{ of } \del B(I)\}$.
+    \end{claim}
+
+    This shows that $\del B(I)$ determines $I$.
+
+    \begin{proof}[Proof of claim]
+        Clearly $\supseteq$ holds, since $I$ is an initial set; we must show $\subseteq$. Note that $\del B(I)$ is the set of all faces of elements of
+        $$\calD := \{G : |G| = d \text{ and } G \text{ is contained in exactly one element of } I\}.$$
+        Let $F \in I$. If $F = [n-d, n]$, then $G := F \setminus \{n-d\} \in \calD$ and $F(G) = F$, so $F$ is in the right-hand side. Otherwise, we will find a chain
+        $$F = F^0 < F^1 < \cdots < F^{\ell+1}$$
+        in $\calF_d$ such that
+        \begin{enumerate}
+            \item[(1)] $F^i$ and $F^{i+1}$ share a facet,
+            \item[(2)] $F^0, F^1, \dots, F^\ell \in I$, and
+            \item[(3)] $F^{\ell+1} \notin I$.
+        \end{enumerate}
+        Then $G := F^\ell \cap F^{\ell+1} \in \calD$ and $F \leq F^\ell = F(G)$. It suffices to show that every $F \neq [n-d, n]$ in $\calF_d$ shares a facet with some $F' \in \calF_d$ with $F' > F$, since then we can find larger and larger elements until we eventually leave $I$ (or reach $[n-d, n] \in I$, which is handled by the first case). For this, let $u := \min F$ and $G := F \setminus \{u\}$; as in the proof of the third claim above, the other element of $\calF_d$ containing $G$ is larger than $F$. We're done. \qed
+    \end{proof}
+
+    Hence $\del B(I_1) = \del B(I_2)$ implies $I_1 = I_2$, and the converse is clear. \qed
+\end{proof}
+% The notes write G \subseteq F_1, F_2 for F_1, F_2 \in \calF_d, clashing with the shelling notation, and assume two elements contain G, although [n-d, n] \setminus \{n-d\} lies in only one. In the first case they write "F \in LHS"; it should be the right-hand side. Their final reduction ("\forall F, \exists a facet G such that if F' \supseteq G then F' \geq F") is garbled; what is needed is a strictly larger neighbor, which the third claim's argument provides. That F(G) is determined by G alone (the smaller of the at most two elements of \calF_d containing G) is what makes "\del B(I) determines I" work. The two elements in the observation are comparable because they differ by replacing one element.

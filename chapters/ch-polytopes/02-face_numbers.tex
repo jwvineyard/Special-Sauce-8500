@@ -1,0 +1,76 @@
+\section{Face numbers}
+\label{sec:face_numbers}
+\sectionmetadata{A0}{V0}
+
+We'll discuss Euler's theorem in a bit, but it says that for a $d$-dimensional polytope $P$,
+$$\chi(P) := \sum_{i=0}^d (-1)^i f_i(P) = 1.$$
+
+\begin{example}[Simplices]
+    The simplex $\Delta^d \subseteq \R^d$ has $d+1$ vertices, and any set of $k+1$ of them spans a distinct $k$-dimensional face, so
+    $$f_k(\Delta^d) = \binom{d+1}{k+1}.$$
+    Consequently,
+    $$\chi(\Delta^d) = \sum_{k=0}^d (-1)^k \binom{d+1}{k+1} = -\sum_{k=1}^{d+1} (-1)^k \binom{d+1}{k} = 1 - (1-1)^{d+1} = 1.$$
+\end{example}
+% The notes write \Delta_d; I used \Delta^d, as in \cref{ex:lc-polynomial-ring}.
+
+\begin{example}[Pyramids]
+    Let $Q \subset H$ be a $(d-1)$-polytope contained in a hyperplane $H$, and pick $v \notin H$. The \emph{pyramid} on $Q$ with apex $v$ is
+    $$\operatorname{Pyr}_v(Q) := \Conv(Q \cup \{v\}).$$
+    For $P := \operatorname{Pyr}_v(Q)$,
+    $$f_0(P) = f_0(Q) + 1, \qquad f_i(P) = f_i(Q) + f_{i-1}(Q) \text{ for } 1 \leq i \leq d-1, \qquad f_d(P) = f_{d-1}(Q).$$
+    So
+    $$\chi(P) = \chi(Q) - \chi(Q) + 1 = 1.$$
+\end{example}
+% The faces of P are the faces of Q and the pyramids over the faces of Q (the pyramid over \varnothing being \{v\}). This computation does not use \chi(Q) = 1.
+
+\begin{example}[Prisms]
+    Let $P := Q \times I$, where $Q$ is a $(d-1)$-polytope and $I$ is a segment. Then
+    $$f_0(P) = 2f_0(Q), \qquad f_i(P) = 2f_i(Q) + f_{i-1}(Q) \text{ for } 1 \leq i \leq d.$$
+    So, by induction on dimension,
+    $$\chi(P) = 2\chi(Q) - \chi(Q) = \chi(Q) = 1.$$
+\end{example}
+% [Figure: a square Q and the cube Q \times I, with the vertical edges highlighted.]
+% The faces of P are F \times \{0\}, F \times \{1\} and F \times I for nonempty faces F of Q. Unlike for pyramids, this uses \chi(Q) = 1.
+
+\begin{example}[Bipyramids]
+    Let $Q$ be a $(d-1)$-polytope, and let $P$ be the bipyramid over $Q$ with apexes $v_0$ and $v_1$ on either side of the hyperplane of $Q$, with the segment $[v_0, v_1]$ meeting the relative interior of $Q$. Then
+    $$f_0(P) = f_0(Q) + 2, \qquad f_i(P) = f_i(Q) + 2f_{i-1}(Q) \text{ for } 1 \leq i \leq d-2, \qquad f_{d-1}(P) = 2f_{d-2}(Q), \qquad f_d(P) = 1.$$
+    So
+    $$\chi(P) = \underbrace{\big(\chi(Q) - (-1)^{d-1}\big)}_{\text{equator}} - \underbrace{2\big(\chi(Q) - (-1)^{d-1}\big)}_{\text{top and bottom}} + \underbrace{(-1)^d}_{\text{top-dimensional face}} + \underbrace{2}_{\text{apexes}} = -\chi(Q) + 2 = 1.$$
+\end{example}
+% [Figure: a bipyramid over a quadrilateral Q, with apexes v_0 and v_1.]
+% Q itself is not a face of P, which is why f_{d-1}(P) has no f_{d-1}(Q) term. The last equality uses \chi(Q) = 1 by induction. The notes label the last term "vertices"; it counts the two apexes.
+
+\subsection{Cross-polytopes and cubes}
+
+Cross-polytopes can be produced by iterating the bipyramid construction.
+
+\begin{lemma}\label{lem:cross-polytope-f}
+    For $d \geq 1$ and $0 \leq k \leq d-1$,
+    $$f_k(\Diamond_d) = 2^{k+1}\binom{d}{k+1}.$$
+\end{lemma}
+
+For cubes, induct using $\square_d = \square_{d-1} \times I$ to get the following.
+
+\begin{lemma}\label{lem:cube-f}
+    For $0 \leq k \leq d$,
+    $$f_k(\square_d) = 2^{d-k}\binom{d}{k}.$$
+\end{lemma}
+% Neither lemma is proved in the notes. Directly: a k-face of \Diamond_d is \Conv(\pm e_{i_0}, \dots, \pm e_{i_k}) for k+1 distinct indices and a choice of signs; a k-face of \square_d is obtained by choosing k free coordinates and fixing each of the other d - k coordinates to \pm 1.
+
+We'll soon prove the Dehn--Sommerville relations. They're best phrased in terms of the $h$-polynomial. For a simplicial $d$-polytope, write the \emph{$f$-polynomial}
+$$f(t) := f_{-1} + f_0t + \cdots + f_{d-2}t^{d-1} + f_{d-1}t^d = \sum_{i=0}^d f_{i-1}t^i,$$
+and set
+$$h(t) := (1-t)^d f\Big(\frac{t}{1-t}\Big) = \sum_{i=0}^d f_{i-1}t^i(1-t)^{d-i},$$
+where we write $h(t) = h_0 + h_1t + \cdots + h_{d-1}t^{d-1} + h_dt^d$.
+% The notes use the variable x for f(x) and for labeling h; I used t throughout, as in the g-theorem section. Here f counts the proper faces of P, i.e., the faces of \del P.
+
+The \emph{Dehn--Sommerville relations} say that the $h$-polynomial is symmetric: $h_i = h_{d-i}$ for all $i$. Let's look at $h_0 = h_d$. We have
+$$h_0 = h(0) = 1^d f(0) = f_{-1} = 1,$$
+$$h_d = [t^d]h(t) = [t^d]\Big(\sum_{i=0}^d f_{i-1}t^i(1-t)^{d-i}\Big) = \sum_{i=0}^d f_{i-1}(-1)^{d-i} = (-1)^d\sum_{i=0}^d (-1)^i f_{i-1} = (-1)^{d+1}\sum_{i=-1}^{d-1}(-1)^i f_i.$$
+Hence $h_0 = h_d$ means
+$$1 = (-1)^{d+1}\sum_{i=-1}^{d-1}(-1)^i f_i = (-1)^d f_{-1} + (-1)^{d+1}\sum_{i=0}^{d-1}(-1)^i f_i,$$
+and since $f_{-1} = 1$, this says
+$$\sum_{i=0}^{d-1}(-1)^i f_i = (-1)^{d+1} + 1.$$
+Since $f_d = 1$, this is equivalent to $\sum_{i=0}^d (-1)^i f_i = 1$, i.e., to Euler's theorem.
+% Here [t^d] denotes the coefficient of t^d. The notes stop at the last formula; the equivalence with Euler's theorem is the point of the computation.

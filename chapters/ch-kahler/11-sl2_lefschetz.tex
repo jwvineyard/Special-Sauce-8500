@@ -1,0 +1,54 @@
+\section{Hard Lefschetz and \texorpdfstring{$\mathfrak{sl}_2$}{sl2}-representations}\label{sec:HL-sl2}
+\sectionmetadata{A0}{V1}
+
+\begin{theorem}\label{thm:HL-sl2}
+    Let $\Bbbk$ be a field of characteristic zero, let $A^* = \bigoplus_{i=0}^d A^i$ be a finite-dimensional graded $\Bbbk$-algebra, and let $\ell \in A^1$. The following are equivalent:
+    \begin{enumerate}
+        \item[(1)] $A^*$ satisfies $\HL(\ell)$, i.e., $\ell^{d-2i}\colon A^i \to A^{d-i}$ is an isomorphism for all $0 \leq i \leq d/2$;
+        \item[(2)] there is an $\mathfrak{sl}_2$-action on $A^*$ such that $X$ acts as multiplication by $\ell$, and the $H$-weight space decomposition coincides with the grading decomposition, with $H$ acting on $A^i$ as multiplication by $2i - d$.
+    \end{enumerate}
+\end{theorem}
+% The notes leave implicit which weight each A^i gets; H must act on A^i by 2i - d. The \mathfrak{sl}_2-action is on the vector space A^*; only X is required to be related to the multiplication.
+
+\paragraph{Quick aside.} If $(A_1^*, \ell_1)$ and $(A_2^*, \ell_2)$ have hard Lefschetz, we showed in \cref{thm:tensor-kahler} that, in characteristic zero, $A_1^* \otimes A_2^*$ has $\HL(\ell_1 \otimes 1 + 1 \otimes \ell_2)$. How does that relate to $\mathfrak{sl}_2$-reps?
+
+Recall that Lie algebra representations are like derivatives of Lie group representations $\exp(tA)\colon V \to V$, $t \in \R$. If we tensor two such Lie group representations $U_1$ and $U_2$ together, we get, for $U_1 \otimes U_2$,
+$$t \mapsto \big[v_1 \otimes v_2 \mapsto \exp(tA_1)v_1 \otimes \exp(tA_2)v_2\big],$$
+where $A_1$ and $A_2$ are the actions of $A$ on $U_1$ and $U_2$. Differentiating with respect to $t$ and setting $t = 0$ gives
+$$\frac{d}{dt}\Big(\exp(tA_1)v_1 \otimes \exp(tA_2)v_2\Big)\Big|_{t=0} = \Big(\exp(tA_1)A_1v_1 \otimes \exp(tA_2)v_2 + \exp(tA_1)v_1 \otimes \exp(tA_2)A_2v_2\Big)\Big|_{t=0} = A_1v_1 \otimes v_2 + v_1 \otimes A_2v_2.$$
+% Renamed the notes' X, X_1, X_2 to A, A_1, A_2 to avoid a clash with the basis element X of \mathfrak{sl}_2; the notes' last term X v_2 should be X_2 v_2.
+So if $U_1$ and $U_2$ are $\mathfrak{sl}_2$-reps, we let each $A \in \mathfrak{sl}_2$ act on $U_1 \otimes U_2$ by $A \otimes 1 + 1 \otimes A$. This is a representation, since $A \otimes 1$ commutes with $1 \otimes B$, so
+$$[A \otimes 1 + 1 \otimes A, B \otimes 1 + 1 \otimes B] = [A, B] \otimes 1 + 1 \otimes [A, B].$$
+We return to the aside in \cref{rem:tensor-HL-sl2}.
+
+\begin{example}\label{ex:truncated-sl2}
+    Multiplication by $\ell = x$ on $\Bbbk[x]/(x^{n+1})$ has hard Lefschetz (\cref{ex:truncated-kahler}). We also have the representation $V^{(n)} = \mathrm{span}(x^n, x^{n-1}y, \dots, xy^{n-1}, y^n)$ from \cref{ex:sym-rep}, with
+    $$H(x^iy^{n-i}) = (2i - n)x^iy^{n-i}, \qquad X(x^iy^{n-i}) = (n-i)x^{i+1}y^{n-i-1}, \qquad Y(x^iy^{n-i}) = ix^{i-1}y^{n-i+1}.$$
+    Setting $y = 1$, up to some constants, this looks very similar. Explicitly, $x^i \mapsto x^iy^{n-i}/(n-i)!$ identifies $\Bbbk[x]/(x^{n+1})$ with $V^{(n)}$, carrying multiplication by $x$ to $X$ and the degree-$i$ part to the $(2i - n)$-weight space.
+\end{example}
+
+Note that we have similar problems in positive characteristic in both situations.
+% E.g., HL fails for \Bbbk[x, y]/(x^2, y^2) in characteristic two (\cref{sec:HL-HR}), and V^{(p)} is reducible in characteristic p (\cref{sec:sl2-reps}).
+
+Let us discuss how to get from hard Lefschetz to an $\mathfrak{sl}_2$-rep. The idea is to take the primitive decomposition of $A^*$, and then recognize it as an $\mathfrak{sl}_2$-rep.
+
+\begin{proof}[Proof of \cref{thm:HL-sl2}]
+    (1) $\Rightarrow$ (2): Recall that we need operators $H$, $X$ and $Y$ with $[H, X] = 2X$, $[H, Y] = -2Y$ and $[X, Y] = H$. Let $X$ be multiplication by $\ell$, and set $H|_{A^i} := (2i - d)\,\mathrm{Id}_{A^i}$. For $a \in A^i$,
+    $$[H, X]a = HXa - XHa = H(\ell a) - X((2i - d)a) = (2(i+1) - d)\ell a - (2i - d)\ell a = 2\ell a = 2Xa.$$
+    For $0 \leq i \leq d/2$, let $P^i := P^i_\ell = \ker(\ell^{d-2i+1}\colon A^i \to A^{d-i+1})$ be the primitive subspace. By \cref{prop:lefschetz-decomp-stmt}, $A^k = \bigoplus_{i \leq k} \ell^{k-i}P^i$ for $0 \leq k \leq d/2$. For $d/2 < k \leq d$, the map $\ell^{2k-d}\colon A^{d-k} \to A^k$ is an isomorphism by (1), so applying it to the decomposition of $A^{d-k}$ gives $A^k = \bigoplus_{i \leq d-k} \ell^{k-i}P^i$. In both cases,
+    $$A^k = \bigoplus_{i \leq \min(k, \lfloor d/2 \rfloor)} \ell^{k-i}P^i,$$
+    where the summands with $i > d - k$ are zero, since $\ell^{d-2i+1}P^i = 0$. Moreover, for $0 \leq j \leq d - 2i$, the map $P^i \to \ell^jP^i$, $a \mapsto \ell^ja$, is an isomorphism, since $\ell^{d-2i}\colon A^i \to A^{d-i}$ is injective by (1). Hence any element of $A^k$ can be written uniquely as a sum $\sum_{i \leq \min(k, \lfloor d/2 \rfloor)} \ell^{k-i}a_i$ with $a_i \in P^i$, and it suffices to define $Y$ on each summand $\ell^jP^i$. For $a_i \in P^i$, set $Ya_i := 0$, and for $1 \leq j \leq d - 2i$, set
+    $$Y(\ell^ja_i) := j(d - 2i - j + 1)\ell^{j-1}a_i.$$
+    Since $Y$ lowers degree by $1$, we get $[H, Y] = -2Y$ by a computation similar to the one above. Finally, for $a_i \in P^i$ and $0 \leq j \leq d - 2i$,
+    $$[X, Y]\ell^ja_i = XY\ell^ja_i - YX\ell^ja_i = j(d - 2i - j + 1)\ell^ja_i - (j+1)(d - 2i - j)\ell^ja_i = (2(i+j) - d)\ell^ja_i = H\ell^ja_i.$$
+    Here, for $j = d - 2i$, we used $YX\ell^ja_i = Y(\ell^{d-2i+1}a_i) = 0$, which agrees with $(j+1)(d - 2i - j) = 0$. Thus $H$, $X$ and $Y$ define an $\mathfrak{sl}_2$-action on $A^*$ with the required properties.
+
+    (2) $\Rightarrow$ (1): How do we go from an $\mathfrak{sl}_2$-rep to hard Lefschetz? We know what $\ell$ is, so we decompose into strings and check $\HL(\ell)$ on them. Precisely, regard $A^*$ as an $\mathfrak{sl}_2$-rep $V$, so that $A^i = V_{2i-d}$. For $0 \leq i \leq d/2$, set $j := d - 2i \geq 0$. If $j \geq 1$, then $X^j\colon V_{-j} \to V_j$ is an isomorphism by \cref{cor:sl2-lefschetz}, i.e., $\ell^{d-2i}\colon A^i \to A^{d-i}$ is an isomorphism; if $j = 0$, there is nothing to prove. \qed
+\end{proof}
+% Check that \cref{prop:lefschetz-decomp-stmt} only uses HL(\ell), not Poincare duality; if it assumes A^* is a PDA, either add that hypothesis here or note that its proof goes through.
+% The notes' final simplification has a sign error: j - (d - 2i - j) = 2(i+j) - d, not d - 2(i+j).
+% (1) => (2) works over any field. Characteristic zero is used only in (2) => (1). For example, in characteristic two, on \Bbbk[x, y]/(x^2, y^2) with d = 2 and \ell = x + y, the operators X = \ell, Y = 0 and H = 0 satisfy the relations (2i - d is even, hence 0), but HL(\ell) fails since \ell^2 = 0.
+
+\begin{remark}\label{rem:tensor-HL-sl2}
+    We can now answer the question from the aside. Suppose $(A_1^*, \ell_1)$ and $(A_2^*, \ell_2)$ satisfy hard Lefschetz, with top degrees $d_1$ and $d_2$. By \cref{thm:HL-sl2}, each $A_m^*$ carries an $\mathfrak{sl}_2$-action with $X = \ell_m$ and with $H$ acting on $A_m^i$ by $2i - d_m$. The tensor product action on $A_1^* \otimes A_2^*$ has $X = \ell_1 \otimes 1 + 1 \otimes \ell_2$. Its $H$ acts on $A_1^i \otimes A_2^j$ by $(2i - d_1) + (2j - d_2) = 2(i+j) - (d_1 + d_2)$, hence on $(A_1^* \otimes A_2^*)^k$ by $2k - (d_1 + d_2)$. By \cref{thm:HL-sl2} again, $A_1^* \otimes A_2^*$ satisfies $\HL(\ell_1 \otimes 1 + 1 \otimes \ell_2)$. This gives another proof of \cref{thm:tensor-kahler}(1).
+\end{remark}

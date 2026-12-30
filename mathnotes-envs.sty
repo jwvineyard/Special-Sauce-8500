@@ -25,11 +25,11 @@
 %%   nocleveref           do not load cleveref; you load it yourself and then
 %%                        call \mncrefnames at the end of your preamble
 %%
-%% Version 1.0, 2026/09/14.
+%% Version 1.2, 2026/12/30.
 %%
 
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesPackage{mathnotes-envs}[2026/09/14 v1.0 Colour-coded theorem environments]
+\ProvidesPackage{mathnotes-envs}[2026/12/30 v1.2 Colour-coded theorem environments]
 
 \RequirePackage{etoolbox}
 \RequirePackage{keyval}
@@ -108,6 +108,164 @@
   \def\mn@headsepcmd{\hskip0.55em}%
 \fi
 
+% Lengths below are measured in body-line equivalents. Balance up to ten
+% lines. Prefer four lines on each page, accepting three in a short box
+% when four would make the whole box move. A separate heading costs extra.
+\newcommand{\mnminlines}{4}
+\newcommand{\mnbalancelines}{10}
+
+% List items. For a paragraph to break it must have at least three
+% lines before the cut and two after it. The penalties reset with the
+% list group. Use arrays so LaTeX's scalar club penalty cannot undo them.
+\newif\ifmn@itemlist
+% The list macros end paragraphs inside a group. Track the running count
+% at each nesting depth so several short paragraphs can still span pages.
+\def\mn@itemkey{mn@itemlines@\the\@listdepth}
+\AtBeginEnvironment{enumerate}{\mn@itemlisttrue}
+\AtBeginEnvironment{itemize}{\mn@itemlisttrue}
+\AtBeginEnvironment{description}{\mn@itemlisttrue}
+\AddToHook{para/begin}[mathnotes-envs]{%
+  \ifmn@itemlist\if@inlabel
+    \expandafter\gdef\csname\mn@itemkey\endcsname{0}%
+    \interlinepenalties 3 10000 10000 0\relax
+    \widowpenalties 2 10000 0\relax
+    \displaywidowpenalties 2 10000 0\relax
+    \brokenpenalty=10000 % never turn a page at a hyphenated word
+    \postdisplaypenalty=10000
+  \fi\fi}
+% Also protect paragraph boundaries inside short items. The next \item
+% and the end of the list supply their own legal breaks.
+\AddToHook{para/after}[mathnotes-envs]{%
+  \ifmn@itemlist
+    \ifcsname\mn@itemkey\endcsname
+      \expandafter\xdef\csname\mn@itemkey\endcsname{%
+        \the\numexpr\csname\mn@itemkey\endcsname+\prevgraf\relax}%
+      \ifnum\csname\mn@itemkey\endcsname<4 \nobreak\fi
+    \fi
+  \fi}
+
+% tcolorbox checks "lines before break" before it tries to split, but
+% does not check the remainder. Probe TeX's actual break on a copy of
+% the typeset material. Labels, counters and the body execute just once.
+\newbox\mn@prefix
+\newbox\mn@tail
+\newdimen\mn@goal
+\newdimen\mn@minimum
+\newdimen\mn@heading
+\newdimen\mn@balance
+
+\def\mn@trial{%
+  \setbox\mn@tail=\copy\tcb@totalupperbox
+  \setbox\mn@prefix=\vsplit\mn@tail to\mn@goal
+  % Repack for natural height instead of the requested split height.
+  \setbox\mn@prefix=\vbox{\unvbox\mn@prefix}%
+}
+
+% #1 minimum number of lines, #2 upper bound for this search.
+\def\mn@search#1#2{%
+  \mn@minimum=\dimexpr#1\baselineskip-.75\baselineskip\relax
+  \mn@goal=#2\relax
+  \@whiledim\mn@goal>\dimexpr\mn@minimum+\mn@heading\relax\do{%
+    \mn@trial
+    \ifdim\dimexpr\ht\mn@tail+\dp\mn@tail\relax<\mn@minimum
+      \advance\mn@goal by -.25\baselineskip
+    \else
+      \ifdim\dimexpr\ht\mn@prefix+\dp\mn@prefix\relax
+           >\dimexpr\mn@minimum+\mn@heading\relax
+        \edef\mn@target{\the\mn@goal}%
+      \fi
+      \mn@goal=\z@
+    \fi
+  }%
+}
+
+\def\mn@choosebreak{%
+  \begingroup
+    \vfuzz=\maxdimen \vbadness=10000
+    \mn@heading=\z@
+    \ifnum\c@tcbbreakpart<2 \ifmn@breakhead
+      \mn@heading=\baselineskip
+    \fi\fi
+    \let\mn@target\@empty
+    \mn@balance=\tcb@split@dim\relax
+    \ifdim\tcb@h@upper<\dimexpr\mnbalancelines\baselineskip+\mn@heading\relax
+      \@tempdima=\dimexpr(\tcb@h@upper+\mn@heading+\baselineskip)/2\relax
+      \ifdim\@tempdima<\mn@balance \mn@balance=\@tempdima \fi
+    \fi
+    \mn@search{\mnminlines}{\mn@balance}%
+    % A nested box or a protected list item may straddle the midpoint.
+    % Look beyond it before deciding to move the entire outer block.
+    \ifx\mn@target\@empty
+      \ifdim\mn@balance<\tcb@split@dim\relax
+        \mn@search{\mnminlines}{\tcb@split@dim}%
+      \fi
+    \fi
+    \ifx\mn@target\@empty
+      \ifnum\mnminlines=4 \ifdim\tcb@h@upper<\dimexpr10\baselineskip+\mn@heading\relax
+        \mn@search{3}{\mn@balance}%
+        \ifx\mn@target\@empty \mn@search{3}{\tcb@split@dim}\fi
+      \fi\fi
+    \fi
+    \edef\mn@next{\endgroup\def\noexpand\mn@target{\mn@target}}%
+  \mn@next
+}
+
+% A forced page break after the heading would leave it behind. Check the
+% first fragment while tcolorbox can still move the heading with its box.
+\def\mn@checkheading{%
+  \begingroup
+    \splittopskip=\z@ \splitmaxdepth=\z@
+    \tcb@comp@h@total@standalone
+    \edef\tcb@split@dim{\the\dimexpr\pagegoal-\pagetotal
+        -\tcb@h@padding-\tcb@h@padtitle-1.5\baselineskip-\parskip-\lineskip\relax}%
+    \ifdim\tcb@h@upper>\tcb@split@dim\relax
+      \setbox\tcb@totalupperbox=\copy\tcb@upperbox
+      \mn@choosebreak
+      \ifx\mn@target\@empty \aftergroup\mn@moveheading \fi
+    \fi
+  \endgroup
+}
+% Force the built-in nobreak check to reserve a whole column only when
+% the actual block offers no usable first fragment.
+\def\mn@moveheading{%
+  \edef\kvtcb@breakminlines{\the\numexpr\number\@colht/\number\dimexpr\baselineskip\relax+2\relax}}
+
+% Only install these adapters inside mn@env. On a page where the box
+% can still move, report a failed split to tcolorbox so it retries on
+% the next page. On a fresh page let it make progress in all cases.
+\def\mn@installbreaks{%
+  \let\mn@installbreaks\relax % nested environments inherit these definitions
+  \let\mn@origheading\tcb@handle@nobreak
+  \def\tcb@handle@nobreak{%
+    % Avoid overestimating the first page by the shrink of the heading
+    % glue or the leading before the frame.
+    \tcbset{compress page=none,shrink break goal=1.5pt}%
+    \let\mn@savedlines\kvtcb@breakminlines
+    \ifdim\pagegoal<\maxdimen \mn@checkheading\fi
+    \mn@origheading
+    \let\kvtcb@breakminlines\mn@savedlines}%
+  \let\mn@firstsplit\tcb@split@upper@box@and@assemble
+  \let\mn@latersplit\tcb@split@upper@box
+  \def\tcb@split@upper@box@and@assemble{%
+    \mn@choosebreak
+    \ifx\mn@target\@empty
+      \def\tcb@upper@box@badness{1000000}%
+    \else
+      \let\tcb@split@dim\mn@target
+      \mn@firstsplit
+    \fi}%
+  \def\tcb@split@upper@box{%
+    \mn@choosebreak
+    \ifx\mn@target\@empty\else \let\tcb@split@dim\mn@target \fi
+    \mn@latersplit}%
+}
+\ifboolexpr{not test {\ifcsdef{tcb@split@upper@box@and@assemble}}
+         or not test {\ifcsdef{tcb@split@upper@box}}
+         or not test {\ifcsdef{tcb@handle@nobreak}}}
+  {\let\mn@installbreaks\relax
+   \PackageWarningNoLine{mathnotes-envs}{Unrecognized tcolorbox splitter.
+     Using only the minimum space before a break}}{}
+
 % To let the rule hang in the margin instead of indenting the block, add
 %   \tcbset{mn@extra/.style={grow to left by=\mnbarsep}}
 % to your preamble.
@@ -120,6 +278,8 @@
     left=\mnbarsep, right=0pt, top=\mnenvtop, bottom=\mnenvbot,
     before skip=\mnenvskip, after skip=\mnenvskip,
     pad at break*=5pt,
+    lines before break=\mnminlines,
+    code={\mn@installbreaks},
     mn@extra,
   },
 }

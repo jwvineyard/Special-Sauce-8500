@@ -1,0 +1,94 @@
+\section{Counting graphs}\label{sec:counting-graphs}
+\sectionmetadata{A0}{V1}
+
+\begin{definition}\label{def:labelled-graph}
+    A \emph{labelled graph} on a finite set $V$ is a set $E$ of two-element subsets of $V$, i.e., a subset $E \subseteq \calP(V)$ such that $|e| = 2$ for all $e \in E$. (These are simple loopless graphs.)
+\end{definition}
+
+How many graphs on $V$ are there? Choosing the edges, there are $2^{\binom{|V|}{2}}$. Two labelled graphs $(V, E)$ and $(V', E')$ are \emph{isomorphic}, written $(V, E) \cong (V', E')$, if there is a bijection $\sigma\colon V \to V'$ such that $\sigma(E) = E'$, where $\sigma(E) := \{\sigma(e) : e \in E\}$. For $n \geq 1$ and $k \geq 0$, let $G_{n,k}$ denote the set of labelled graphs on $[n] := \{1, 2, \dots, n\}$ with $k$ edges.
+% The notes define G_{n,k} as all labelled graphs on [n]; the k-edge condition is implicit in the index.
+
+An \emph{unlabelled graph} is an isomorphism class of labelled graphs. Let $\calU_{n,k}$ denote the set of unlabelled graphs with $n$ vertices and $k$ edges. Let $S_n$ act on $G_{n,k}$ by permuting vertex labels, so that $\sigma(E) = \{\{\sigma(i), \sigma(j)\} : \{i, j\} \in E\}$. For example, with $n = 4$:
+% Renamed the notes' U_{n,k} (unlabelled graphs) to \calU_{n,k}, since U_{n,k} is used below for a vector space.
+\begin{center}
+\begin{tikzpicture}[vertex/.style={circle, fill, inner sep=1.5pt}]
+    \node[vertex, label=below:$1$] (a1) at (0, 0) {};
+    \node[vertex, label=below:$3$] (a3) at (1.5, 0) {};
+    \node[vertex, label=right:$4$] (a4) at (1.5, 1.2) {};
+    \node[vertex, label=above:$2$] (a2) at (0, 1.2) {};
+    \draw (a1) -- (a3) -- (a4);
+    \draw[->] (2.6, 0.6) -- node[above] {$(1\,2)$} (4.1, 0.6);
+    \node[vertex, label=below:$2$] (b2) at (5, 0) {};
+    \node[vertex, label=below:$3$] (b3) at (6.5, 0) {};
+    \node[vertex, label=right:$4$] (b4) at (6.5, 1.2) {};
+    \node[vertex, label=above:$1$] (b1) at (5, 1.2) {};
+    \draw (b2) -- (b3) -- (b4);
+\end{tikzpicture}
+\end{center}
+
+\begin{observation}
+    The set $\calU_{n,k}$ is in bijection with the orbit set $G_{n,k}/S_n$. Indeed, every graph with $n$ vertices is isomorphic to a graph on $[n]$, and two graphs on $[n]$ are isomorphic if and only if they lie in the same $S_n$-orbit.
+\end{observation}
+
+Write $g_{n,k} := |\calU_{n,k}|$ for the number of unlabelled graphs with $n$ vertices and $k$ edges. (For labelled graphs, the number would be $\binom{\binom{n}{2}}{k}$.) Throughout, let $M := \binom{n}{2}$.
+% The notes write the labelled count, and the index in the symmetry below, with 2^n in place of \binom{n}{2}.
+
+\begin{theorem}\label{thm:graphs-unimodal}
+    For every $n \geq 1$, the sequence $(g_{n,k})_{0 \leq k \leq M}$ is unimodal.
+\end{theorem}
+% [ref, e.g., Stanley, Algebraic Combinatorics, Ch. 5]
+
+\begin{observation}
+    The sequence is symmetric: $g_{n,k} = g_{n,M-k}$, since taking complements gives an $S_n$-equivariant bijection $G_{n,k} \to G_{n,M-k}$.
+\end{observation}
+
+We will construct an $\mathfrak{sl}_2$-rep $W_n$ such that $g_{n,k} = \dim (W_n)_{2k-M}$ for all $k$. Then, since the weights $2k - M$ all have the parity of $M$, the unimodality of $(g_{n,k})_k$ follows from \cref{prop:sl2-unimodal}.
+% The notes say g_{n,k} is identified with the "even" H-eigenspaces; the weights 2k - M are even only when M is.
+
+Let $U_{n,k} := \bbC^{G_{n,k}}$ denote the space of functions $G_{n,k} \to \bbC$. Let $S_n$ act on $U_{n,k}$ by permuting vertex labels: for $h\colon G_{n,k} \to \bbC$ and $\sigma \in S_n$, let $\sigma \cdot h\colon G_{n,k} \to \bbC$ be given by $(\sigma \cdot h)(\Gamma) := h(\sigma^{-1}\Gamma)$. Think: to $h$ corresponds the formal sum $\sum_{\Gamma \in G_{n,k}} h(\Gamma)\Gamma$, and then
+$$\sigma \cdot h = \sum_{\Gamma \in G_{n,k}} h(\Gamma)\sigma(\Gamma).$$
+We use this identification from now on, so that $G_{n,k}$ is a basis of $U_{n,k}$. Let $W_{n,k} := U_{n,k}^{S_n}$ denote the subspace of $S_n$-invariant elements of $U_{n,k}$.
+
+\begin{lemma}\label{lem:invariant-graph-basis}
+    For $\Gamma \in \calU_{n,k}$, pick a representative $\Gamma' \in G_{n,k}$, and set $\overline{\Gamma} := \sum_{\sigma \in S_n} \sigma\Gamma'$. Then $\overline{\Gamma}$ does not depend on the choice of $\Gamma'$, and $\{\overline{\Gamma} : \Gamma \in \calU_{n,k}\}$ is a basis of $W_{n,k}$. Hence $g_{n,k} = \dim_\bbC W_{n,k}$.
+\end{lemma}
+
+\begin{proof}
+    If $\tau\Gamma'$ is another representative, then $\sum_\sigma \sigma\tau\Gamma' = \sum_\sigma \sigma\Gamma'$. Each $\overline{\Gamma}$ is $S_n$-invariant, and equals $|\mathrm{Stab}(\Gamma')|$ times the sum of the graphs in the orbit $S_n\Gamma'$. An element $\sum_\Gamma h(\Gamma)\Gamma$ of $U_{n,k}$ is $S_n$-invariant if and only if $h$ is constant on $S_n$-orbits, i.e., if and only if it is a linear combination of orbit sums. Since distinct orbits are disjoint, the orbit sums are linearly independent. So the $\overline{\Gamma}$ form a basis of $W_{n,k}$, and the last statement follows from the observation that $\calU_{n,k} \cong G_{n,k}/S_n$. \qed
+\end{proof}
+% The notes index the basis by \Gamma \in G_{n,k}; it should be \Gamma \in \calU_{n,k}.
+
+Set $U_n := \bigoplus_k U_{n,k}$ and $W_n := \bigoplus_k W_{n,k}$, so that $U_n$ has basis the set of all labelled graphs on $[n]$. For a pair $p = \{i, j\}$ with $i \neq j \in [n]$, define linear operators $e_p = e_{i,j}$ and $f_p = f_{i,j}$ on $U_n$ by
+$$e_{i,j}\Gamma' := \begin{cases} \Gamma' \cup \{\{i, j\}\} & \text{if } \{i, j\} \notin \Gamma', \\ 0 & \text{otherwise,} \end{cases} \qquad f_{i,j}\Gamma' := \begin{cases} \Gamma' \setminus \{\{i, j\}\} & \text{if } \{i, j\} \in \Gamma', \\ 0 & \text{otherwise.} \end{cases}$$
+That is, $e_{i,j}$ adds the edge $\{i, j\}$ if it is not there, and otherwise sends the graph to $0$, and $f_{i,j}$ deletes $\{i, j\}$ if it is there, and otherwise sends the graph to $0$. Set
+$$X := \sum_{i<j} e_{i,j}, \qquad Y := \sum_{i<j} f_{i,j},$$
+so that
+$$X\Gamma' = \sum_{\substack{\Gamma'' \text{ obtained from } \Gamma' \\ \text{by adding one edge}}} \Gamma'', \qquad Y\Gamma' = \sum_{\substack{\Gamma'' \text{ obtained from } \Gamma' \\ \text{by deleting one edge}}} \Gamma''.$$
+Set $H := [X, Y]$.
+% The notes write e_{i,j}\Gamma' and f_{i,j}\Gamma' on the left of these two displays; they should be X\Gamma' and Y\Gamma'.
+
+\begin{lemma}\label{lem:graph-sl2}
+    For $\Gamma' \in G_{n,k}$, we have $H\Gamma' = (2k - M)\Gamma'$. Moreover, $[H, X] = 2X$ and $[H, Y] = -2Y$. Hence $H$, $X$ and $Y$ make $U_n$ into an $\mathfrak{sl}_2$-rep, with $(U_n)_{2k-M} = U_{n,k}$.
+\end{lemma}
+
+\begin{proof}
+    For distinct pairs $p \neq q$, the operators $e_p$ and $f_q$ commute: both $e_pf_q\Gamma'$ and $f_qe_p\Gamma'$ equal $(\Gamma' \setminus \{q\}) \cup \{p\}$ if $q \in \Gamma'$ and $p \notin \Gamma'$, and $0$ otherwise. On the other hand, $e_pf_p\Gamma'$ is $\Gamma'$ if $p \in \Gamma'$ and $0$ otherwise, while $f_pe_p\Gamma'$ is $\Gamma'$ if $p \notin \Gamma'$ and $0$ otherwise. Hence
+    $$H\Gamma' = \sum_p [e_p, f_p]\Gamma' = (\#\text{edges of } \Gamma' - \#\text{nonedges of } \Gamma')\Gamma' = (k - (M - k))\Gamma' = (2k - M)\Gamma'.$$
+    Next, $X\Gamma'$ is a linear combination of graphs with $k+1$ edges, so
+    $$(HX - XH)\Gamma' = (2(k+1) - M)X\Gamma' - (2k - M)X\Gamma' = 2X\Gamma'.$$
+    Similarly, $(HY - YH)\Gamma' = -2Y\Gamma'$. Since $[X, Y] = H$ by definition, $H$, $X$ and $Y$ satisfy the relations of $\mathfrak{sl}_2$. \qed
+\end{proof}
+% The notes count XY - YX directly: in XY\Gamma' and YX\Gamma', the terms that delete one edge and add a different one cancel, leaving one copy of \Gamma' for each edge (from XY) and for each nonedge (from YX). Their middle step for [H, X] is also missing the factor 2: it should read 2((k+1) - k)X\Gamma'.
+% Conceptually, U_n \cong (\bbC^2)^{\otimes M}, with one tensor factor per pair p, where "p is an edge" corresponds to x and "p is a nonedge" to y. Then e_p and f_p are X and Y on the p-th factor, and U_n is the tensor product of M copies of the standard representation (\cref{ex:standard-rep}), as in \cref{sec:HL-sl2}. Also, X is the order-raising operator of the Boolean lattice B_M from \cref{sec:sperner}.
+
+\begin{lemma}\label{lem:graph-sl2-invariants}
+    The operators $H$, $X$ and $Y$ commute with the action of each $\sigma \in S_n$. Hence $W_n$ is a subrepresentation of $U_n$, with $(W_n)_{2k-M} = W_{n,k}$.
+\end{lemma}
+
+\begin{proof}
+    For $\sigma \in S_n$, we have $\sigma e_{i,j}\sigma^{-1} = e_{\sigma(i),\sigma(j)}$ and $\sigma f_{i,j}\sigma^{-1} = f_{\sigma(i),\sigma(j)}$, so conjugation by $\sigma$ permutes the summands of $X$ and of $Y$. Hence $X$ and $Y$ commute with $\sigma$, and so does $H = [X, Y]$. So if $w$ is $S_n$-invariant, then $\sigma(Xw) = X(\sigma w) = Xw$, and similarly for $H$ and $Y$. The last statement follows from \cref{lem:graph-sl2}. \qed
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:graphs-unimodal}]
+    By \cref{lem:invariant-graph-basis,lem:graph-sl2-invariants}, $g_{n,k} = \dim W_{n,k} = \dim (W_n)_{2k-M}$. The lowest weight of $W_n$ is $-M$, since $W_{n,0}$ is spanned by the empty graph. So $(g_{n,k})_{0 \leq k \leq M}$ is the sequence $h_{-M}, h_{-M+2}, \dots, h_M$ of \cref{prop:sl2-unimodal} for $V = W_n$, which is symmetric and unimodal. \qed
+\end{proof}

@@ -1,0 +1,71 @@
+% !TEX root = ../main.tex
+\section{Cohen-Macaulay rings}
+\label{sec:CM_rings}
+\sectionmetadata{A3}{V2}
+
+Throughout this section, $R = \bigoplus_{i \geq 0} R_i$ is a graded Noetherian ring with $R_0 = \Bbbk$ a field, and $\fkm := R_{\geq 1}$.
+
+
+\begin{definition}
+    $R$ is \emph{Cohen-Macaulay} if $\depth(R) = \dim(R)$.
+\end{definition}
+
+\begin{definition}\label{def:hsop}
+    A \emph{partial homogeneous system of parameters} is a sequence $\theta_1, \dots, \theta_r$ of homogeneous elements of $R$ of positive degree such that
+    $$\dim R/(\theta_1, \dots, \theta_r) = \dim R - r.$$
+    If $r = \dim R$, then $\theta_1, \dots, \theta_r$ is a \emph{homogeneous system of parameters} (h.s.o.p.).
+\end{definition}
+
+Our goal in this section is to show that if $R$ is Cohen-Macaulay, then every h.s.o.p.\ of $R$ is a regular sequence.
+
+We first prove some lemmas. You like lemmas, don't you? You'd better.
+\begin{lemma}\label{lem:dim-drop}
+    Let $M$ be a nonzero finitely generated graded $R$-module, and let $a \in \fkm$ be a homogeneous nonzerodivisor on $M$. Then $\dim(M/aM) = \dim(M) - 1$.
+\end{lemma}
+
+\begin{proof}
+    This is shown in the proof of \cref{prop:depth-dim} (with $a_1 = a$), which works in the graded setting. \qed
+\end{proof}
+% That argument uses that minimal primes of \Supp(M) are associated primes of M [ref].
+
+\begin{lemma}\label{lem:submodule-dim}
+    Suppose $R$ is a standard graded $\Bbbk$-algebra. Let $M$ be a nonzero finitely generated graded $R$-module, and let $N \subseteq M$ be a nonzero graded submodule. Then $\dim(N) \geq \depth(M)$.
+\end{lemma}
+
+\begin{proof}
+    We induct on $r = \depth(M)$. The case $r = 0$ vacuous. 
+    
+    If $r \geq 1$, then $H^0_{\fkm}(M) = 0$ by \cref{thm:depth-lc}, so the proof of \cref{thm:depth-lc} gives a homogeneous nonzerodivisor $x \in \fkm$ on $M$. Since $\deg(x) \geq 1$, we have $\bigcap_n x^nM = 0$, so there exists $n$ such that $N \not\subseteq x^nM$. Then the image $(N\cap x^nM)/x^nM$ in $M/x^nM$ is a nonzero graded submodule. Moreover, it is a quotient of $N/x^nN$ by the third isomorphism theorem. Since $x^n$ is a nonzerodivisor on $M$, and thus also on $N$, \cref{cor:depth-quotient} and \cref{lem:dim-drop} give
+    $$r - 1 = \depth(M/x^nM) \leq \dim((N\cap x^nM)/x^nM) \leq \dim(N/x^nN) = \dim(N) - 1,$$
+    so $\dim(N) \geq r$. \qed
+\end{proof}
+
+\begin{lemma}\label{lem:ass-min}
+    Let $R$ be a Cohen-Macaulay standard graded $\Bbbk$-algebra of dimension $d$. Then, for any $\fkp \in \Ass (R)$, we have $\dim R/\fkp = d$. Moreover, $\Ass(R) = \operatorname{Min}(R)$, where $\operatorname{Min}(R)$ is the set of minimal primes of $R$.
+\end{lemma}
+
+\begin{proof}
+    For Noetherian rings, we already have $\operatorname{Min}(R) \subseteq \Ass(R)$.
+    
+    Let $\fkp \in \Ass(R)$. Since $R$ is graded, $\fkp = \ann_R(u)$ for some homogeneous $u \in R$, so $Ru \cong (R/\fkp)(-\deg u)$ is a nonzero graded submodule of $R$. By \cref{lem:submodule-dim},
+    $$d = \depth(R) \leq \dim(Ru) = \dim R/\fkp \leq \dim R = d,$$
+    so $\dim R/\fkp = d$. We get that $\fkp$ is minimal, since if $\fkq \subsetneq \fkp$ were prime, then $\dim R/\fkq \geq \dim R/\fkp + 1 = d + 1 > \dim R$. Thus $\Ass(R) \subseteq \operatorname{Min}(R)$. The result follows. \qed
+    \end{proof}
+Associated primes of a graded module are homogeneous, and each is the annihilator of a homogeneous element. See Bruns-Herzog, Section 1.5.
+
+\begin{theorem}\label{thm:hsop-regular}
+    Let $R$ be a Cohen-Macaulay standard graded $\Bbbk$-algebra of dimension $d$, and let $\theta_1, \dots, \theta_d$ be a homogeneous system of parameters. Then $\theta_1, \dots, \theta_d$ is a regular sequence.
+\end{theorem}
+
+\begin{proof}
+    We induct on $d$. For $d = 0$, this is vacuous. Suppose $d > 0$. By definition of an h.s.o.p., $\dim R/(\theta_1, \dots, \theta_d) = 0$, so applying \cref{thm:krull} to $R/(\theta_1, \dots, \theta_i)$ and $\theta_{i+1}$ for $1\leq i\leq d-1$ gives
+    $$0 = \dim R/(\theta_1, \dots, \theta_d) \geq \dim R/(\theta_1) - (d - 1),$$
+    so $\dim R/(\theta_1) \leq d - 1$. If $\theta_1 \in \fkp$ for some $\fkp \in \Ass(R)$, then $\dim R/\fkp \leq \dim R/(\theta_1) \leq d - 1$, contradicting \cref{lem:ass-min}. Hence $\theta_1$ lies in no associated prime of $R$, so it is a nonzerodivisor on $R$ by \cref{rem:zerodivisors}.
+    
+    Set $\ol{R} := R/\theta_1 R.$
+    By \cref{cor:depth-quotient} and \cref{lem:dim-drop}, we have
+    $$\depth \ol{R} = d - 1 = \dim \ol{R},$$
+    so $\ol{R}$ is a Cohen-Macaulay standard graded $\Bbbk$-algebra of dimension $d - 1$. Now the images of $\theta_2, \dots, \theta_d$ form a homogeneous system of parameters of $\ol{R}$, since
+    $$\dim \ol{R}/(\theta_2, \dots, \theta_d) = \dim R/(\theta_1, \dots, \theta_d) = 0.$$
+    By induction, $\theta_2, \dots, \theta_d$ is an $\ol{R}$-regular sequence. Hence $\theta_1, \dots, \theta_d$ is an $R$-regular sequence. \qed
+\end{proof}

@@ -1,0 +1,58 @@
+\section{Polytopal and simplicial complexes}
+\label{sec:complexes}
+\sectionmetadata{A0}{V0}
+
+
+\begin{definition}[Bakuradze--Gamkrelidze--Gubeladze]\label{def:polytopal-complex}
+    A \emph{polytopal complex} $\Pi$ is the data of
+    \begin{enumerate}
+        \item[(a)] a finite poset $\Lambda$;
+        \item[(b)] a collection of nonempty polytopes $\{P_\lambda \subseteq \R^{d_\lambda}\}_{\lambda \in \Lambda}$;
+        \item[(c)] for all $\lambda \leq \mu$, an affine map $\iota_{\lambda\mu}\colon P_\lambda \to P_\mu$ mapping $P_\lambda$ isomorphically onto a face of $P_\mu$,
+    \end{enumerate}
+    such that
+    \begin{enumerate}
+        \item[(i)] for all $\mu \in \Lambda$ and every nonempty face $F$ of $P_\mu$, there is a unique $\lambda \in \Lambda$ such that $\lambda \leq \mu$ and $\iota_{\lambda\mu}(P_\lambda) = F$;
+        \item[(ii)] $\iota_{\lambda\lambda} = \id_{P_\lambda}$ for all $\lambda$, and $\iota_{\mu\nu} \circ \iota_{\lambda\mu} = \iota_{\lambda\nu}$ for all $\lambda \leq \mu \leq \nu$.
+    \end{enumerate}
+\end{definition}
+% The notes say "face F of P_\mu" in (i); it must be nonempty, since the P_\lambda are nonempty. They write 1_{P_\lambda} for the identity.
+
+We have $\Pi \cong \Pi'$ if there are an order isomorphism $f\colon \Lambda \to \Lambda'$ and affine isomorphisms $a_\lambda\colon P_\lambda \to P'_{f(\lambda)}$ such that the diagram
+$$\begin{tikzcd}
+P_\lambda \ar[r, "\iota_{\lambda\mu}"] \ar[d, "a_\lambda"'] & P_\mu \ar[d, "a_\mu"] \\
+P'_{f(\lambda)} \ar[r, "\iota'_{f(\lambda)f(\mu)}"] & P'_{f(\mu)}
+\end{tikzcd}$$
+commutes for all $\lambda \leq \mu$.
+% The notes say "order preserving bijection"; the inverse must be order preserving too.
+
+\begin{example}
+    For a polytope $P$, the \emph{boundary} of $P$ is the polytopal complex with $\Lambda$ the set of nonempty proper faces of $P$, ordered by inclusion, with $P_F := F$ and $\iota_{FG}$ the inclusions.
+\end{example}
+% The notes only say "let \Pi be the boundary of P"; I spelled out the data. Including P itself in \Lambda gives the complex of all nonempty faces of P.
+
+\begin{definition}\label{def:simplicial-complex}
+    Let $S$ be a finite set. A \emph{simplicial complex} $\calC$ on $S$ is a collection of subsets of $S$ such that $\varnothing \in \calC$, and if $Y \in \calC$ and $X \subseteq Y$, then $X \in \calC$.
+\end{definition}
+
+We can produce the \emph{geometric realization} of $\calC$ as follows. Write $n := |S|$, fix a bijection $S \cong [n]$, and let $\vec{e}_1, \dots, \vec{e}_n$ be the standard unit basis vectors of $\R^n$. Set
+$$|\calC| := \bigcup_{X \in \calC} \Conv(\{\vec{e}_i : i \in X\}) \subseteq \R^n.$$
+
+\begin{example}
+    Let $S = [5]$, and let $\calC$ consist of all subsets of $\{1, 2\}$, $\{1, 3\}$, $\{2, 3\}$, $\{2, 3, 4\}$ and $\{4, 5\}$. Then $|\calC| \subseteq \R^5$ is the triangle $\{2, 3, 4\}$ with the edges $\{1, 2\}$, $\{1, 3\}$ and $\{4, 5\}$ attached.
+\end{example}
+% [Figure: vertices 1, 3, 4, 2 at the corners of a square (counterclockwise from bottom left), edges 12, 13, 23, the triangle 234 shaded, and an edge from 4 to 5.] The subsets of \{2, 3\} are already subsets of \{2, 3, 4\}.
+
+Any simplicial complex can be lifted uniquely (up to isomorphism) to a polytopal complex. Let $\Lambda := \calC \setminus \{\varnothing\}$, ordered by inclusion. For each $X \in \Lambda$, pick the standard simplex $P_X := \Delta^{|X|-1}$. The rest follows because any affine map $\Delta^k \to \Delta^{k'}$ is determined by where it sends the vertices.
+
+\begin{exercise}
+    Verify this.
+\end{exercise}
+
+The boundary of a simplicial polytope is (the polytopal complex of) a simplicial complex on its vertex set.
+% The notes say "lifted uniquely (up to isomorphism) to a simplicial complex"; it should be "to a polytopal complex". They take \Lambda := \calC, but \varnothing must be removed since the P_\lambda are nonempty. The notes write the standard simplex as \Delta_k.
+
+For a polytopal complex $\Pi$ and $\lambda \in \Lambda$, set $\dim(\lambda) := \dim(P_\lambda)$, and set
+$$\dim(\Pi) := \max_{\lambda \in \Lambda}\dim(\lambda).$$
+A polytopal complex is \emph{pure} if all of its maximal polytopes have the same dimension. We call the maximal-dimensional polytopes of $\Pi$ its \emph{facets}. Think of the boundary of a polytope.
+% The notes write \lambda \in \Pi for \lambda \in \Lambda. For a pure complex, the facets are exactly the maximal polytopes.

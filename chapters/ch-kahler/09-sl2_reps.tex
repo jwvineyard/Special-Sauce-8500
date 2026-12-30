@@ -1,0 +1,173 @@
+\section{\texorpdfstring{$\mathfrak{sl}_2$}{sl2} and combinatorics}
+\label{sec:sl2-reps}
+\sectionmetadata{A0}{V1}
+
+We will show that if $A^*$ has hard Lefschetz, then $A^*$ carries an action of $\mathfrak{sl}_2$ (see \cref{thm:HL-sl2}).
+
+Recall that $\mathrm{SL}_2$ is the group of $2 \times 2$ matrices with determinant $1$. When we pass from a Lie group to its Lie algebra, the determinant becomes the trace, so
+$$\mathfrak{sl}_2 = \{A \in \mathfrak{gl}_2 : \mathrm{tr}(A) = 0\},$$
+where $\mathfrak{gl}_2$ is the space of all $2 \times 2$ matrices. The basic operation on a Lie algebra is the \emph{Lie bracket}, which here is $[A, B] := AB - BA$.
+% The notes have A \in Gl_2. Trace-zero matrices need not be invertible (e.g., X below), so this should be \mathfrak{gl}_2, the Lie algebra of all 2x2 matrices.
+
+\begin{question}
+    Who was the screenwriter for \emph{The Empire Strikes Back}?
+\end{question}
+
+Answer: Leigh Brackett. The Lie bracket satisfies the \emph{Jacobi identity}
+$$[A, [B, C]] + [B, [C, A]] + [C, [A, B]] = 0.$$
+% Brackett shares the screenplay credit with Lawrence Kasdan.
+
+A basis for $\mathfrak{sl}_2$ is
+$$H = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}, \qquad X = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}, \qquad Y = \begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix},$$
+and one can check that
+$$[H, X] = 2X, \qquad [H, Y] = -2Y, \qquad [X, Y] = H.$$
+
+\begin{definition}\label{def:sl2-rep}
+    A \emph{representation} of $\mathfrak{sl}_2$ (or \emph{$\mathfrak{sl}_2$-rep}) on a finite-dimensional $\Bbbk$-vector space $V$ is a Lie algebra homomorphism $\rho\colon \mathfrak{sl}_2(\Bbbk) \to \mathrm{End}(V)$, where $\mathrm{End}(V)$ is the Lie algebra of linear endomorphisms of $V$, with bracket $[A, B] := AB - BA$.
+\end{definition}
+
+Think: if $\dim V = n$, then $\mathrm{End}(V)$ is the Lie algebra of $n \times n$ matrices. A representation is determined by the three operators $\rho(H)$, $\rho(X)$ and $\rho(Y)$, which can be any operators satisfying the three bracket relations above. We usually write $Hv$ for $\rho(H)v$, and similarly for $X$ and $Y$.
+
+\begin{fact}\label{fact:H-diagonalizable}
+    Suppose $\Bbbk$ has characteristic zero. For any finite-dimensional $\mathfrak{sl}_2$-rep $V$, the operator $\rho(H)$ is diagonalizable, with integer eigenvalues.
+\end{fact}
+% The notes ask whether \Bbbk must be algebraically closed, or whether the characteristic matters. Algebraic closure is not needed, since the eigenvalues are integers; characteristic zero is used throughout this section. [ref, e.g., Humphreys, Introduction to Lie Algebras and Representation Theory, Sec. 7]
+
+From now on, $\Bbbk$ has characteristic zero. Decompose $V$ into the eigenspaces of $H$:
+$$V = \bigoplus_\alpha V_\alpha, \qquad V_\alpha := \{v \in V : Hv = \alpha v\}.$$
+We call $V_\alpha$ the \emph{$\alpha$-weight space} of $V$.
+
+\begin{lemma}\label{lem:weight-shift}
+    If $v \in V_\alpha$, then $Xv \in V_{\alpha+2}$ and $Yv \in V_{\alpha-2}$.
+\end{lemma}
+
+\begin{proof}
+    Since $[H, X] = 2X$, we have $HXv - XHv = 2Xv$, so
+    $$H(Xv) = XHv + 2Xv = \alpha Xv + 2Xv = (\alpha + 2)Xv.$$
+    Likewise, $[H, Y] = -2Y$ gives $H(Yv) = (\alpha - 2)Yv$. \qed
+\end{proof}
+
+Think of $V$ as strings of weight spaces, with $X$ moving to the right and $Y$ moving to the left:
+$$0 \xleftarrow{Y} V_{\alpha-2m} \rightleftarrows \cdots \rightleftarrows V_\alpha \rightleftarrows V_{\alpha+2} \rightleftarrows \cdots \rightleftarrows V_{\alpha+2m} \xrightarrow{X} 0.$$
+
+\begin{definition}\label{def:subrep}
+    A \emph{subrepresentation} of $\rho$ is a subspace $W \subseteq V$ preserved by $\rho(A)$ for all $A \in \mathfrak{sl}_2$. A representation $V \neq 0$ is \emph{irreducible} (an \emph{irrep}) if its only subrepresentations are $0$ and $V$.
+\end{definition}
+
+By \cref{lem:weight-shift}, for any $V$ and any $\alpha$, the subspace $\bigoplus_{n \in \Z} V_{\alpha+2n}$ is a subrepresentation. Hence if $V$ is irreducible, its eigenvalues lie in $\{\alpha + 2n : n \in \Z\}$ for some $\alpha$.
+
+\begin{example}\label{ex:standard-rep}
+    The Lie algebra $\mathfrak{sl}_2$ acts on $\Bbbk^2$ by matrix multiplication. In the basis $x = (1, 0)^T$, $y = (0, 1)^T$, we have
+    $$Hx = x, \quad Xx = 0, \quad Yx = y, \qquad Hy = -y, \quad Xy = x, \quad Yy = 0.$$
+    So $X$ maps $\Bbbk y$ to $\Bbbk x$, and $Y$ maps $\Bbbk x$ to $\Bbbk y$.
+\end{example}
+% Fixed from the notes: Hy = -y (not y), and Yx = y.
+
+\begin{example}\label{ex:sym-rep}
+    Let $V^{(n)} := \mathrm{Sym}^n(\Bbbk^2) = \mathrm{span}(x^n, x^{n-1}y, \dots, xy^{n-1}, y^n)$, the space of homogeneous polynomials of degree $n$ in $x$ and $y$. Think: $\mathrm{Sym}^n(\Bbbk^2)$ is the quotient of $(\Bbbk^2)^{\otimes n}$ by the span of the differences $v_1 \otimes \cdots \otimes v_n - v_{\sigma(1)} \otimes \cdots \otimes v_{\sigma(n)}$. The operators $H$, $X$ and $Y$ act on $V^{(n)}$ as derivations extending \cref{ex:standard-rep}, i.e., $X(ab) = (Xa)b + a(Xb)$, and similarly for $H$ and $Y$. Concretely, $X = x\,\partial_y$, $Y = y\,\partial_x$ and $H = x\,\partial_x - y\,\partial_y$, and one checks the bracket relations directly. Think: $X$ turns a $y$ into an $x$, $Y$ turns an $x$ into a $y$, and $H$ gives each $x$ the eigenvalue $1$ and each $y$ the eigenvalue $-1$. Explicitly,
+    $$H(x^iy^{n-i}) = (i - (n-i))x^iy^{n-i} = (2i - n)x^iy^{n-i},$$
+    $$X(x^iy^{n-i}) = (n-i)x^{i+1}y^{n-i-1}, \qquad Y(x^iy^{n-i}) = ix^{i-1}y^{n-i+1},$$
+    so $V^{(n)}$ is the string
+    $$\Bbbk y^n \rightleftarrows \Bbbk xy^{n-1} \rightleftarrows \cdots \rightleftarrows \Bbbk x^{n-1}y \rightleftarrows \Bbbk x^n,$$
+    and its eigenvalues are $-n, -n+2, \dots, n-2, n$.
+\end{example}
+% The notes describe Sym^n V as "V^{\otimes n} modulo antisymmetric"; the precise statement is the one above. The derivation rule is the tensor product rule for representations, derived in \cref{sec:HL-sl2}. The middle term of the notes' string is illegible.
+
+These are all of the finite-dimensional irreps of $\mathfrak{sl}_2$ (\cref{cor:sl2-irreps}). What might this have to do with hard Lefschetz?
+% The notes ask whether this holds over all fields. It does not: in characteristic p, V^{(p)} is reducible, since x^p spans a subrepresentation (Hx^p = px^p = 0, Xx^p = 0 and Yx^p = px^{p-1}y = 0).
+
+Let $V$ be a finite-dimensional irrep. Pick a nonzero $v \in V_n$ such that $V_{n+2} = 0$. Such a $v$ exists since $V$ is finite-dimensional: by \cref{fact:H-diagonalizable}, $V$ has some eigenvalue $\alpha$, and only finitely many of the distinct numbers $\alpha, \alpha + 2, \alpha + 4, \dots$ are eigenvalues. For infinite-dimensional representations, there may be no such $v$.
+
+\begin{lemma}\label{lem:highest-weight-span}
+    Let $V$ be a finite-dimensional irrep, and let $v \in V_n$ be nonzero with $V_{n+2} = 0$. Then $v, Yv, Y^2v, \dots$ span $V$, and $X(Y^mv) = m(n-m+1)Y^{m-1}v$ for all $m \geq 1$.
+\end{lemma}
+
+\begin{proof}
+    We must show that $W := \mathrm{span}(v, Yv, Y^2v, \dots)$ is preserved by the $\mathfrak{sl}_2$-action; then $W = V$, since $V$ is irreducible and $v \neq 0$. Clearly, $W$ is preserved by $Y$, and by \cref{lem:weight-shift}, $H(Y^mv) = (n - 2m)Y^mv$, so $W$ is preserved by $H$. Does $X$ preserve $W$? First, $Xv \in V_{n+2} = 0$. Next,
+    $$X(Yv) = [X, Y]v + Y(Xv) = Hv = nv,$$
+    $$X(Y^2v) = [X, Y]Yv + YX(Yv) = HYv + Y(nv) = (n-2)Yv + nYv = ((n-2) + n)Yv.$$
+    In general, by induction on $m$,
+    $$X(Y^mv) = [X, Y]Y^{m-1}v + YX(Y^{m-1}v) = (n - 2(m-1))Y^{m-1}v + (m-1)(n-m+2)Y^{m-1}v = m(n-m+1)Y^{m-1}v.$$
+    Equivalently, $X(Y^mv) = (n + (n-2) + \cdots + (n - 2(m-1)))Y^{m-1}v$. \qed
+\end{proof}
+
+\begin{lemma}\label{lem:highest-weight-integer}
+    In the setting of \cref{lem:highest-weight-span}, $n$ is a nonnegative integer, $Y^{n+1}v = 0$, and $v, Yv, \dots, Y^nv$ is a basis of $V$.
+\end{lemma}
+
+\begin{proof}
+    The nonzero vectors among $v, Yv, Y^2v, \dots$ are eigenvectors of $H$ with the distinct eigenvalues $n, n-2, n-4, \dots$ (here we use characteristic zero), so they are linearly independent. Since $V$ is finite-dimensional, some power of $Y$ annihilates $v$; let $m$ be the smallest such power. Then $m \geq 1$, since $v \neq 0$, and $Y^{m-1}v \neq 0$. By \cref{lem:highest-weight-span},
+    $$0 = X(Y^mv) = m(n-m+1)Y^{m-1}v,$$
+    so $m(n-m+1) = 0$ in $\Bbbk$. Since $\Bbbk$ has characteristic zero and $m \geq 1$, we get $n = m - 1$. Hence $n \in \Z_{\geq 0}$ and $Y^{n+1}v = 0$, while $v, Yv, \dots, Y^nv$ are nonzero and linearly independent, hence a basis by \cref{lem:highest-weight-span}. \qed
+\end{proof}
+% The notes conclude n = m + 1; it should be n = m - 1. The orange question "Why does m exist?" is answered by the linear independence at the start of the proof.
+
+Upshot: the $H$-eigenvalues in a finite-dimensional irrep are $n, n-2, \dots, -n+2, -n$, each with multiplicity one. Is that enough to show that the irrep is isomorphic to $V^{(n)}$? Yes:
+
+\begin{corollary}\label{cor:sl2-irreps}
+    Every finite-dimensional irrep of $\mathfrak{sl}_2$ is isomorphic to $V^{(n)}$ for a unique $n \geq 0$, and each $V^{(n)}$ is irreducible. Moreover, in $V^{(n)}$, the map $Y^{n-2j}\colon V^{(n)}_{n-2j} \to V^{(n)}_{-n+2j}$ is an isomorphism for $0 \leq j \leq n/2$.
+\end{corollary}
+
+\begin{proof}
+    Let $V$ be a finite-dimensional irrep, with $v$ as in \cref{lem:highest-weight-span}, and set $v_j := Y^jv$. By \cref{lem:highest-weight-span,lem:highest-weight-integer}, $v_0, \dots, v_n$ is a basis of $V$, with
+    $$Hv_j = (n - 2j)v_j, \qquad Yv_j = v_{j+1}, \qquad Xv_j = j(n-j+1)v_{j-1},$$
+    where $v_{n+1} := 0$. In $V^{(n)}$, the vector $w := x^n$ satisfies $Xw = 0$ and $Hw = nw$, and the computation in the proof of \cref{lem:highest-weight-span} used only these two facts. So $w_j := Y^jw = n(n-1)\cdots(n-j+1)x^{n-j}y^j$ satisfies the same three formulas, and $w_0, \dots, w_n$ is a basis of $V^{(n)}$. Thus $v_j \mapsto w_j$ is an isomorphism $V \cong V^{(n)}$, and $n = \dim V - 1$ is unique.
+
+    To see that $V^{(n)}$ is irreducible, let $W \neq 0$ be a subrepresentation. Then $H|_W$ is diagonalizable, and the weight spaces of $V^{(n)}$ are one-dimensional, so $W$ contains some monomial $x^iy^{n-i}$. Applying $X$ repeatedly reaches $x^n$, and then applying $Y$ repeatedly reaches every monomial, since all the coefficients in \cref{ex:sym-rep} are nonzero in characteristic zero. Hence $W = V^{(n)}$. Finally, $Y^{n-2j}$ maps $Y^jw$ to $Y^{n-j}w \neq 0$, and these span the one-dimensional spaces $V^{(n)}_{n-2j}$ and $V^{(n)}_{-n+2j}$. \qed
+\end{proof}
+% This answers the notes' two orange questions on this page.
+
+Recall that a sequence $h_0, h_1, \dots, h_d$ of real numbers is \emph{symmetric} if $h_i = h_{d-i}$ for all $i$, and \emph{unimodal} if there exists $j$ such that
+$$h_0 \leq h_1 \leq \cdots \leq h_j \geq h_{j+1} \geq \cdots \geq h_d.$$
+If the sequence is symmetric and unimodal, then the mode is in the middle. For example, $h_0 \leq h_1 \leq h_2 \geq h_3 = h_1 \geq h_4 = h_0$ when $d = 4$, and $h_0 \leq h_1 = h_2 \geq h_3 = h_0$ when $d = 3$.
+
+\begin{fact}[Weyl]\label{fact:complete-reducibility}
+    Every finite-dimensional $\mathfrak{sl}_2$-rep is a direct sum of irreps. (We need characteristic zero here.)
+\end{fact}
+% [ref, e.g., Humphreys, Sec. 6.3]
+
+\begin{proposition}\label{prop:sl2-unimodal}
+    Let $V \neq 0$ be a finite-dimensional $\mathfrak{sl}_2$-rep, write $V = \bigoplus_\alpha V_\alpha$, and set $h_\alpha := \dim V_\alpha$. Let $N := -\min\{\alpha : h_\alpha \neq 0\}$. Then the sequences
+    $$h_{-N}, h_{-N+2}, \dots, h_{N-2}, h_N \qquad \text{and} \qquad h_{-N+1}, h_{-N+3}, \dots, h_{N-3}, h_{N-1}$$
+    are symmetric and unimodal.
+\end{proposition}
+
+\begin{proof}
+    By \cref{fact:complete-reducibility} and \cref{cor:sl2-irreps}, we can write $V \cong \bigoplus_{i \geq 0} (V^{(i)})^{\oplus k_i}$ for some $k_i \geq 0$, almost all zero. Write
+    $$V_{\mathrm{even}} := \bigoplus_{i \text{ even}} (V^{(i)})^{\oplus k_i}, \qquad V_{\mathrm{odd}} := \bigoplus_{i \text{ odd}} (V^{(i)})^{\oplus k_i},$$
+    so that $V_{\mathrm{even}}$ has only even weights, $V_{\mathrm{odd}}$ has only odd weights, and the two sequences in the statement are the weight multiplicities of $V_{\mathrm{even}}$ and $V_{\mathrm{odd}}$, in some order. Since $V^{(i)}$ has a one-dimensional $\alpha$-weight space for each $\alpha \in \{-i, -i+2, \dots, i\}$ and no others, for every $i \geq 0$ we have
+    $$h_i = h_{-i} = \sum_{\substack{j \geq i \\ j \equiv i \pmod 2}} k_j \qquad \text{and} \qquad h_{-i} - h_{-i-2} = k_i \geq 0.$$
+    In particular, $N = \max\{i : k_i \neq 0\}$ is an integer, and all weights lie in $\{-N, \dots, N\}$. So each of the two sequences is symmetric and weakly increasing up to its middle, hence unimodal. \qed
+\end{proof}
+
+\begin{question}
+    What does this have to do with primitive subspaces and the Lefschetz decomposition?
+\end{question}
+
+Upshot: $Y$ (and likewise $X$) acts as a Lefschetz operator.
+
+\begin{corollary}\label{cor:sl2-lefschetz}
+    Let $V$ be a finite-dimensional $\mathfrak{sl}_2$-rep. For every $j \geq 1$, the maps $Y^j\colon V_j \to V_{-j}$ and $X^j\colon V_{-j} \to V_j$ are isomorphisms.
+\end{corollary}
+
+\begin{proof}
+    With notation as in the proof of \cref{prop:sl2-unimodal},
+    $$V_j = \bigoplus_{\substack{i \geq j \\ i \equiv j \pmod 2}} \big((V^{(i)})_j\big)^{\oplus k_i},$$
+    and similarly for $V_{-j}$, and $X$ and $Y$ preserve each summand $V^{(i)}$. So it suffices to show that $Y^j\colon (V^{(i)})_j \to (V^{(i)})_{-j}$ and $X^j\colon (V^{(i)})_{-j} \to (V^{(i)})_j$ are isomorphisms for $i \geq j$ with $i \equiv j \pmod 2$. These spaces are one-dimensional, spanned by $Y^{(i-j)/2}w$ and $Y^{(i+j)/2}w$, where $w$ is a highest weight vector as in the proof of \cref{cor:sl2-irreps}. The map $Y^j$ sends the first to the second, which is nonzero since $(i+j)/2 \leq i$. By \cref{lem:highest-weight-span}, $X^j$ sends the second to a nonzero multiple of the first, since the coefficients $m(i-m+1)$ for $1 \leq m \leq i$ are nonzero. \qed
+\end{proof}
+
+Think: each copy of $V^{(i)}$ is a string $V^{(i)}_{-i} \xrightarrow{X} V^{(i)}_{-i+2} \xrightarrow{X} \cdots \xrightarrow{X} V^{(i)}_i$, and we can have many copies of these, all centered at $0$:
+\begin{center}
+\begin{tikzpicture}[x=0.9cm, y=0.9cm]
+    \node at (0, 0) {$V^{(0)}_0$};
+    \node at (-1, -1) {$V^{(1)}_{-1}$};
+    \node at (1, -1) {$V^{(1)}_{1}$};
+    \node at (-2, -2) {$V^{(2)}_{-2}$};
+    \node at (0, -2) {$V^{(2)}_{0}$};
+    \node at (2, -2) {$V^{(2)}_{2}$};
+    \node at (-3, -3) {$V^{(3)}_{-3}$};
+    \node at (-1, -3) {$V^{(3)}_{-1}$};
+    \node at (1, -3) {$V^{(3)}_{1}$};
+    \node at (3, -3) {$V^{(3)}_{3}$};
+\end{tikzpicture}
+\end{center}

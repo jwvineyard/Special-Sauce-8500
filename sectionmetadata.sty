@@ -1,0 +1,225 @@
+%% sectionmetadata.sty -- Markdown outline for the mathnotes class (CC0)
+\NeedsTeXFormat{LaTeX2e}[2020/10/01]
+\ProvidesExplPackage{sectionmetadata}{2026/12/30}{1.0}{Section scores for mathnotes}
+% Insert \sectionmetadata{A3}{V2} after a numbered section and optional label.
+% Only the final hook writes to disk. No insertions, delayed writes, marks,
+% or auxiliary-file records are added to the document's vertical list.
+
+\seq_new:N \g__mnmd_lines_seq
+\iow_new:N \g__mnmd_file_iow
+\tl_new:N \g__mnmd_number_tl
+\tl_new:N \g__mnmd_title_tl
+\tl_new:N \g__mnmd_chapter_tl
+\bool_new:N \g__mnmd_pending_bool
+\bool_new:N \g__mnmd_scored_bool
+\tl_new:N \g__mnmd_a_tl
+\tl_new:N \g__mnmd_v_tl
+\tl_new:N \l__mnmd_source_tl
+\str_new:N \l__mnmd_title_str
+\str_new:N \l__mnmd_piece_str
+\seq_new:N \l__mnmd_parts_seq
+\bool_new:N \l__mnmd_math_bool
+\tl_const:Nx \c__mnmd_missing_tl { \tl_to_str:n {—} }
+
+% Take the typeset branch of top-level \texorpdfstring{TeX}{bookmark}.
+% Leave all other title commands unexpanded, in particular user math macros.
+\cs_new_protected:Npn \__mnmd_unwrap:w #1 \texorpdfstring #2#3#4 \q_stop
+  { \tl_set:Nn \l__mnmd_source_tl {#1#2#4} }
+\cs_generate_variant:Nn \str_replace_all:Nnn { Nxx }
+\cs_new_protected:Npn \__mnmd_replace:nn #1#2
+  { \str_replace_all:Nxx \l__mnmd_piece_str {#1} {#2} }
+\cs_generate_variant:Nn \seq_set_split_keep_spaces:Nnn { NVV }
+\cs_new_protected:Npn \__mnmd_unwrap:
+  {
+    \tl_if_in:NnT \l__mnmd_source_tl {\texorpdfstring}
+      {
+        \exp_after:wN \__mnmd_unwrap:w \l__mnmd_source_tl \q_stop
+        \__mnmd_unwrap:
+      }
+  }
+\cs_new_protected:Npn \__mnmd_title:n #1
+  {
+    \tl_set:Nn \l__mnmd_source_tl {#1}
+    \__mnmd_unwrap:
+    \str_set:Nx \l__mnmd_piece_str { \tl_to_str:V \l__mnmd_source_tl }
+    \__mnmd_replace:nn { \c_backslash_str ( } { \c_dollar_str }
+    \__mnmd_replace:nn { \c_backslash_str ) } { \c_dollar_str }
+    \__mnmd_replace:nn { \c_backslash_str \c_dollar_str } { \c_ampersand_str \c_hash_str 36; }
+    \__mnmd_replace:nn { \c_backslash_str \c_backslash_str } { ~ }
+    \regex_replace_all:nnN { \s+ } { \x20 } \l__mnmd_piece_str
+    \seq_set_split_keep_spaces:NVV \l__mnmd_parts_seq \c_dollar_str \l__mnmd_piece_str
+    \str_clear:N \l__mnmd_title_str
+    \bool_set_false:N \l__mnmd_math_bool
+    \seq_map_inline:Nn \l__mnmd_parts_seq
+      {
+        \str_set:Nn \l__mnmd_piece_str {##1}
+        \bool_if:NTF \l__mnmd_math_bool
+          {
+            \tl_trim_spaces:N \l__mnmd_piece_str
+            \regex_replace_all:nnN { ( \x{5C} [a-zA-Z]+ ) \s+ ( [^a-zA-Z] ) }
+              { \1\2 } \l__mnmd_piece_str
+            \__mnmd_replace:nn { \c_backslash_str | } { \c_backslash_str Vert~ }
+            \__mnmd_replace:nn { | } { \c_backslash_str vert~ }
+            \regex_replace_all:nnN { ( \x{5C} [vV]ert ) \s+ ( [^a-zA-Z] ) }
+              { \1\2 } \l__mnmd_piece_str
+            \tl_trim_spaces:N \l__mnmd_piece_str
+          }
+          {
+            \__mnmd_replace:nn { \c_backslash_str \c_ampersand_str } { \c_ampersand_str }
+            \__mnmd_replace:nn { \c_backslash_str \c_percent_str } { \c_percent_str }
+            \__mnmd_replace:nn
+              { \c_backslash_str textbar \c_space_tl \c_left_brace_str \c_right_brace_str } { | }
+            \__mnmd_replace:nn { \c_backslash_str textbar } { | }
+            \__mnmd_replace:nn { | } { \c_backslash_str | }
+            \__mnmd_replace:nn { < } { \c_ampersand_str lt; }
+            \__mnmd_replace:nn { > } { \c_ampersand_str gt; }
+            \__mnmd_replace:nn { * } { \c_backslash_str * }
+            \__mnmd_replace:nn { \char_generate:nn {96}{12} } { \c_backslash_str \char_generate:nn {96}{12} }
+          }
+        \str_put_right:Nx \l__mnmd_title_str { \l__mnmd_piece_str \c_dollar_str }
+        \bool_set_inverse:N \l__mnmd_math_bool
+      }
+    \str_set:Nx \l__mnmd_title_str { \str_range:Nnn \l__mnmd_title_str {1}{-2} }
+    \tl_trim_spaces:N \l__mnmd_title_str
+  }
+
+\cs_new_protected:Npn \__mnmd_warn:n #1
+  {
+    \PackageWarningNoLine{sectionmetadata}
+      {Section~\g__mnmd_number_tl\space(\g__mnmd_title_tl):~#1}
+  }
+\cs_new_protected:Npn \__mnmd_score:nnN #1#2#3
+  {
+    \tl_if_blank:nTF {#2}
+      { \__mnmd_warn:n {Missing~#1~score;~using~a~dash} }
+      {
+        \regex_match:nnTF { \A #1 [0-4] \Z } {#2}
+          { \tl_gset:Nn #3 {#2} }
+          { \__mnmd_warn:n
+              {Invalid~#1~score~'\tl_to_str:n{#2}';~expected~#10--#14.~Using~a~dash} }
+      }
+  }
+\NewDocumentCommand \sectionmetadata { m m }
+  {
+    \bool_if:NTF \g__mnmd_pending_bool
+      {
+        \bool_if:NTF \g__mnmd_scored_bool
+          { \__mnmd_warn:n {Duplicate~metadata;~keeping~the~first~pair} }
+          {
+            \__mnmd_score:nnN {A}{#1}\g__mnmd_a_tl
+            \__mnmd_score:nnN {V}{#2}\g__mnmd_v_tl
+            \bool_gset_true:N \g__mnmd_scored_bool
+          }
+      }
+      { \PackageWarningNoLine{sectionmetadata}
+          {No~numbered~section~awaiting~scores.~Metadata~ignored} }
+  }
+
+\cs_new_protected:Npn \__mnmd_finish:
+  {
+    \bool_if:NT \g__mnmd_pending_bool
+      {
+        \bool_if:NF \g__mnmd_scored_bool
+          { \__mnmd_warn:n {Missing~A~and~V~scores.~Add~\string\sectionmetadata
+              \c_left_brace_str A...\c_right_brace_str \c_left_brace_str V...\c_right_brace_str} }
+        \seq_gput_right:Nx \g__mnmd_lines_seq
+          { |~\g__mnmd_number_tl\c_space_tl |~\g__mnmd_title_tl\c_space_tl
+            |~\g__mnmd_a_tl\c_space_tl |~\g__mnmd_v_tl\c_space_tl | }
+        \bool_gset_false:N \g__mnmd_pending_bool
+      }
+  }
+\cs_new_protected:Npn \__mnmd_section:n #1
+  {
+    \tl_if_empty:NF \g__mnmd_chapter_tl
+      {
+        \seq_gput_right:Nn \g__mnmd_lines_seq {}
+        \seq_gput_right:Nx \g__mnmd_lines_seq
+          { \c_hash_str\c_hash_str\c_hash_str\c_space_tl \g__mnmd_chapter_tl }
+        \seq_gput_right:Nn \g__mnmd_lines_seq {}
+        \seq_gput_right:Nn \g__mnmd_lines_seq { |~Section~|~Title~|~Authorship~|~Verification~| }
+        \seq_gput_right:Nn \g__mnmd_lines_seq { |---|---|:---:|:---:| }
+        \tl_gclear:N \g__mnmd_chapter_tl
+      }
+    \__mnmd_title:n {#1}
+    \tl_gset:Nx \g__mnmd_number_tl { \thesection }
+    \tl_gset:Nx \g__mnmd_title_tl { \l__mnmd_title_str }
+    \tl_gset_eq:NN \g__mnmd_a_tl \c__mnmd_missing_tl
+    \tl_gset_eq:NN \g__mnmd_v_tl \c__mnmd_missing_tl
+    \bool_gset_false:N \g__mnmd_scored_bool
+    \bool_gset_true:N \g__mnmd_pending_bool
+  }
+
+% mathnotes uses titlesec. At this point both counters are current, the
+% numbering decision is known, and #4 holds the full (not the short) title.
+\tl_gset:Nn \g__mnmd_chapter_tl {Sections}
+\cs_new_protected:Npn \__mnmd_heading:nn #1#2
+  {
+    \group_begin:
+      \__mnmd_finish:
+      \str_case:nn {#1}
+        {
+          {chapter}{
+            \ifttl@label
+              \__mnmd_title:n {#2}
+              \tl_gset:Nx \g__mnmd_chapter_tl
+                { \@chapapp\c_space_tl \thechapter .~\l__mnmd_title_str }
+            \else
+              \tl_gset:Nn \g__mnmd_chapter_tl {Sections}
+            \fi
+          }
+          {section}{ \ifttl@label \__mnmd_section:n {#2} \fi }
+        }
+    \group_end:
+  }
+\cs_new_eq:NN \__mnmd_select:nnnn \ttl@select
+\cs_set_protected:Npn \ttl@select #1#2#3#4
+  {
+    \__mnmd_heading:nn {#1}{#4}
+    \__mnmd_select:nnnn {#1}{#2}{#3}{#4}
+  }
+
+\cs_new_protected:Npn \__mnmd_line:n #1 { \iow_now:Nn \g__mnmd_file_iow {#1} }
+\cs_new_protected:Npn \__mnmd_legend:
+  {
+    \iow_now:Nx \g__mnmd_file_iow { \c_hash_str\c_hash_str\c_space_tl Authorship~(A) }
+    \__mnmd_line:n {}
+    \__mnmd_line:n {I~use~AI~only~to~transcribe~my~professor's~handwritten~notes.~I~make~all~substantive~mathematical~changes~myself.}
+    \__mnmd_line:n {}
+    \__mnmd_line:n {|~Score~|~My~contribution~relative~to~the~original~notes~|}
+    \__mnmd_line:n {|:---:|---|}
+    \__mnmd_line:n {|~A0~|~AI~transcribed~the~notes.~I~made~at~most~minor~corrections.~|}
+    \__mnmd_line:n {|~A1~|~I~transcribed~the~notes~myself~or~substantially~edited~a~transcription.~The~exposition~and~arguments~closely~follow~the~original.~|}
+    \__mnmd_line:n {|~A2~|~I~moderately~rewrote~the~exposition,~supplied~details,~added~examples,~or~reorganized~material~locally.~The~original~mathematical~approach~is~largely~preserved.~|}
+    \__mnmd_line:n {|~A3~|~I~substantially~rewrote~the~section,~replaced~proofs,~introduced~alternative~approaches,~or~significantly~reorganized~the~material.~The~original~notes~remain~the~primary~framework.~|}
+    \__mnmd_line:n {|~A4~|~I~rewrote~the~section~almost~entirely~independently.~The~original~notes~primarily~determine~the~subject~matter~and~scope.~|}
+    \__mnmd_line:n {}
+    \iow_now:Nx \g__mnmd_file_iow { \c_hash_str\c_hash_str\c_space_tl Verification~(V) }
+    \__mnmd_line:n {}
+    \__mnmd_line:n {|~Score~|~Human~mathematical~review~|}
+    \__mnmd_line:n {|:---:|---|}
+    \__mnmd_line:n {|~V0~|~Unchecked.~|}
+    \__mnmd_line:n {|~V1~|~Read~for~general~plausibility~and~obvious~errors.~|}
+    \__mnmd_line:n {|~V2~|~Main~arguments~and~results~checked,~with~some~details~still~unverified.~|}
+    \__mnmd_line:n {|~V3~|~All~arguments~checked~in~detail,~including~omitted~steps,~hypotheses,~and~applications~of~previous~results.~|}
+    \__mnmd_line:n {|~V4~|~Checked~to~V3~standards~and~independently~reviewed~by~another~qualified~human.~|}
+    \__mnmd_line:n {}
+    \__mnmd_line:n {The~two~scores~are~independent.~An~em~dash~(—)~indicates~a~missing~or~invalid~score.}
+  }
+
+% Keep the most recent full outline intact even during a clean partial
+% build without chapter auxiliary files. Do not open it until the last page.
+\AddToHook{enddocument/afterlastpage}[sectionmetadata]{
+  \__mnmd_finish:
+  \if@filesw
+    \if@partsw
+      \PackageInfo{sectionmetadata}{Selective~build.~Full~outline~left~unchanged}
+    \else
+      \iow_open:Nn \g__mnmd_file_iow {\jobname-outline.md}
+      \__mnmd_legend:
+      \seq_map_function:NN \g__mnmd_lines_seq \__mnmd_line:n
+      \iow_close:N \g__mnmd_file_iow
+    \fi
+  \fi
+}
+\ExplSyntaxOff
+\endinput

@@ -1,0 +1,97 @@
+\section{Poincar\'e duality algebras}
+\label{sec:PDA}
+\sectionmetadata{A1}{V1}
+
+Recall \cref{def:PD}. We may write it in the following equivalent form, which is sometimes more convenient because it avoids choosing $\Vol$ up front.
+
+\begin{definition*}[Alternate form of \cref{def:PD}]
+    Let $A^*$ be a finite-dimensional graded $\Bbbk$-algebra. Then $A^*$ satisfies Poincar\'e duality of dimension $d$ if
+    \begin{enumerate}
+        \item[(1)] $\dim_\Bbbk A^d = 1$;
+        \item[(2)] $A^q = 0$ for every $q > d$;
+        \item[(3)] for every $0 \leq q \leq d$, the map
+        $$A^{d-q} \to \Hom_\Bbbk(A^q, A^d), \qquad x \mapsto [y \mapsto xy]$$
+        is an isomorphism.
+    \end{enumerate}
+\end{definition*}
+% The original version of (1) asked for an isomorphism \Vol\colon A^d \to \Bbbk, which contradicts "avoids choosing \Vol up front"; asking that A^d be one-dimensional is equivalent and avoids the choice.
+
+\begin{remark}\label{rem:PD-consequences}
+    After identifying $A^d$ with $\Bbbk$ via a choice of $\Vol$, condition (3) says that $A^{d-q} \cong \Hom_\Bbbk(A^q, \Bbbk)$ via $x \mapsto [y \mapsto \Vol(xy)]$, which is condition (3) of \cref{def:PD}. In particular, taking $q = d$,
+    $$A^0 \cong \Hom_\Bbbk(A^d, \Bbbk) \cong \Bbbk,$$
+    so the condition $A^0 \cong \Bbbk$ in \cref{def:PD} is automatic. Extending $\Vol$ by $0$ to $A^q$ for $q \neq d$, condition (3) also says exactly that the symmetric bilinear form
+    $$A^* \times A^* \to \Bbbk, \qquad (x, y) \mapsto \Vol(xy)$$
+    is nondegenerate. So in \cref{def:PD}, one may replace ``the pairing $A^i \times A^{d-i} \to \Bbbk$ is perfect'' by ``the pairing $A^* \times A^* \to \Bbbk$ is nondegenerate''. The two agree because the form pairs $A^i$ with $A^{d-i}$ and kills $A^i \times A^j$ for $i + j \neq d$.
+\end{remark}
+
+\begin{lemma}\label{lem:PD-working}
+    Let $A^*$ be a PDA of dimension $d$, and let $x \in A^i$ be nonzero. Then there exists $y \in A^{d-i}$ with $\Vol(xy) \neq 0$.
+\end{lemma}
+
+\begin{proof}
+    If $\Vol(xy) = 0$ for every $y \in A^{d-i}$, then $x$ maps to the zero functional under $A^i \to \Hom_\Bbbk(A^{d-i}, \Bbbk)$, contradicting the injectivity of that map. \qed
+\end{proof}
+
+\begin{example}\label{ex:truncated}
+    Let $A^* := \Bbbk[x]/(x^{d+1})$, graded so that $A^q = \Bbbk \cdot x^q$ for $0 \leq q \leq d$ and $A^q = 0$ otherwise, and set $\Vol\colon A^d \to \Bbbk$, $x^d \mapsto 1$. Then $A^*$ is a PDA of dimension $d$: conditions (1) and (2) of \cref{def:PD} are immediate, and for (3), the pairing $A^q \times A^{d-q} \to \Bbbk$ sends $(cx^q, c'x^{d-q}) \mapsto cc'$, which is perfect between two one-dimensional spaces.
+\end{example}
+
+\begin{lemma}\label{lem:tensor-PDA}
+    Let $A_1^*$ and $A_2^*$ be PDAs of dimensions $d_1$ and $d_2$, respectively. Then $A_1^* \otimes_\Bbbk A_2^*$ is a PDA of dimension $d_1 + d_2$, with volume map given by $\Vol_A(x \otimes y) := \Vol_{A_1}(x)\Vol_{A_2}(y)$ for $x \in A_1^{d_1}$ and $y \in A_2^{d_2}$.
+\end{lemma}
+
+\begin{proof}
+    Set $A^* := A_1^* \otimes_\Bbbk A_2^*$, graded by
+    $$A^p := \bigoplus_j A_1^j \otimes A_2^{p-j} = (A_1^p \otimes A_2^0) \oplus (A_1^{p-1} \otimes A_2^1) \oplus \cdots \oplus (A_1^0 \otimes A_2^p).$$
+    A summand $A_1^j \otimes A_2^{p-j}$ is nonzero only if $j \leq d_1$ and $p - j \leq d_2$, hence only if $p \leq d_1 + d_2$. So $A^p = 0$ for $p > d_1 + d_2$, which is condition (2).
+
+    In degree $p = d_1 + d_2$, the only surviving summand is $j = d_1$, so
+    $$A^{d_1+d_2} = A_1^{d_1} \otimes A_2^{d_2} \cong \Bbbk \otimes \Bbbk \cong \Bbbk,$$
+    and similarly $A^0 = A_1^0 \otimes A_2^0 \cong \Bbbk$. So $\Vol_A$ is an isomorphism $A^{d_1+d_2} \to \Bbbk$, which is condition (1). It remains to show condition (3), that the pairing is perfect.
+
+    Extend each volume map by $0$ outside the top degree. For $x_1 \in A_1^{p_1}$, $y_1 \in A_1^{q_1}$, $x_2 \in A_2^{p_2}$ and $y_2 \in A_2^{q_2}$,
+    $$\Vol_A((x_1 \otimes x_2)(y_1 \otimes y_2)) = \Vol_{A_1}(x_1y_1)\Vol_{A_2}(x_2y_2).$$
+    Suppose $p_1 + p_2 + q_1 + q_2 = d_1 + d_2$. Then this is nonzero only if $p_1 + q_1 = d_1$ and $p_2 + q_2 = d_2$. Indeed, if $p_1 + q_1 > d_1$, then $x_1y_1 \in A_1^{p_1+q_1} = 0$; and if $p_1 + q_1 < d_1$, then $p_2 + q_2 > d_2$, so $x_2y_2 = 0$.
+
+    Consequently, the pairing between $A^p$ and $A^{d_1+d_2-p}$ is block diagonal: the summand $A_1^{p_1} \otimes A_2^{p_2}$ (with $p_1 + p_2 = p$) pairs trivially with every summand of $A^{d_1+d_2-p}$ except $A_1^{d_1-p_1} \otimes A_2^{d_2-p_2}$, which is a summand of $A^{d_1+d_2-p}$ since $(d_1 - p_1) + (d_2 - p_2) = d_1 + d_2 - p$. On that block, the pairing is the tensor product of the perfect pairings for $A_1^*$ and $A_2^*$, hence perfect. A block-diagonal form whose blocks are perfect, and which matches the summands of $A^p$ bijectively with those of $A^{d_1+d_2-p}$, is itself perfect. \qed
+\end{proof}
+% The product on A^* is (x_1 \otimes x_2)(y_1 \otimes y_2) = x_1y_1 \otimes x_2y_2, without graded signs, matching the convention in \cref{sec:kahler-package}.
+
+\begin{proposition}\label{prop:surjection-iso}
+    Let $A_1^*$ and $A_2^*$ be PDAs of the same dimension $d$, and let $h\colon A_1^* \to A_2^*$ be a surjective homomorphism of graded rings. Then $h$ is an isomorphism.
+\end{proposition}
+
+\begin{proof}
+    The standard trick is to multiply up to the top degree. Since $h$ is graded and surjective, $h\colon A_1^d \to A_2^d$ is a surjection between one-dimensional vector spaces, hence an isomorphism. Replacing $\Vol_{A_2}$ by a nonzero scalar multiple, we may assume that
+    $$\Vol_{A_2} \circ \restr{h}{A_1^d} = \Vol_{A_1}.$$
+    Suppose $h$ is not injective. Since $h$ is graded, $\ker h$ is a graded ideal, so it contains a nonzero homogeneous element $x \in A_1^i$. By \cref{lem:PD-working}, there is $y \in A_1^{d-i}$ with $\Vol_{A_1}(xy) \neq 0$. But then
+    $$0 \neq \Vol_{A_1}(xy) = \Vol_{A_2}(h(xy)) = \Vol_{A_2}(h(x)h(y)) = \Vol_{A_2}(0) = 0,$$
+    a contradiction. Hence $h$ is injective, and since it is surjective, it is an isomorphism. \qed
+\end{proof}
+
+\begin{remark}\label{rem:ann-homogeneous}
+    For $x \in A^i$, the annihilator
+    $$\ann(x) := \{y \in A^* : xy = 0\}$$
+    is a homogeneous ideal. Indeed, it is clearly an ideal; and if $y = \sum_j y_j$ with $y_j \in A^j$ satisfies $xy = 0$, then $\sum_j xy_j = 0$, where the $xy_j \in A^{i+j}$ lie in distinct graded pieces, so each $xy_j = 0$.
+\end{remark}
+
+Consider multiplication by $x$,
+$$A^* \xrightarrow{x \cdot} A^*.$$
+Its image $xA^*$ is isomorphic to $A^*/\ann(x)$ as an $A^*$-module, with the grading shifted up by $i = \deg x$. The following proposition says that this quotient inherits Poincar\'e duality.
+
+\begin{proposition}\label{prop:quotient-PDA}
+    Let $A^*$ be a PDA of dimension $d$, let $0 \leq i \leq d$, and let $x \in A^i$ be nonzero. Then $B^* := A^*/\ann(x)$ is a PDA of dimension $d - i$, with volume map
+    $$\Vol_B\colon B^{d-i} \to \Bbbk, \qquad y \mapsto \Vol_A(xy).$$
+\end{proposition}
+
+\begin{proof}
+    By \cref{rem:ann-homogeneous}, the quotient $B^*$ is graded, with $B^p = A^p/\ann(x)^p$, and $\Vol_B$ is well defined because we have quotiented by $\ann(x)$. We use the same symbol for an element of $B^*$ and a representative of it in $A^*$.
+
+    We first show that $B^p = 0$ for $p > d - i$. If $y \in A^p$ with $p > d - i$, then $xy \in A^{p+i}$ and $p + i > d$, so $xy = 0$ and $y \in \ann(x)$.
+
+    We now show that $\Vol_B$ is an isomorphism $B^{d-i} \to \Bbbk$. For injectivity: if $y \in B^{d-i}$ is nonzero, then $xy$ is a nonzero element of $A^d$, and $\Vol_A$ is injective on $A^d$, so $\Vol_B(y) = \Vol_A(xy) \neq 0$. For surjectivity: since $x \neq 0$, \cref{lem:PD-working} provides $y \in A^{d-i}$ with $\Vol_A(xy) \neq 0$, so $\Vol_B$ is a nonzero linear map to the one-dimensional space $\Bbbk$, hence onto.
+
+    We finish by showing that the pairing is perfect. Let $y_1 \in B^p$ be nonzero, so that $xy_1 \neq 0$ in $A^{p+i}$. By \cref{lem:PD-working} applied to $xy_1$, there is $y_2 \in A^{d-p-i}$ with $\Vol_A(xy_1y_2) \neq 0$. The class of $y_2$ lies in $B^{d-i-p}$, and
+    $$\Vol_B(y_1y_2) = \Vol_A(xy_1y_2) \neq 0.$$
+    So each map $B^p \to \Hom_\Bbbk(B^{(d-i)-p}, \Bbbk)$ is injective. Since this holds for all $p$ and all the spaces are finite-dimensional, these maps are isomorphisms. Together with $B^0 \cong \Bbbk$ (since $x \neq 0$ implies $\ann(x)^0 = 0$), this is exactly \cref{def:PD} for $B^*$ in dimension $d - i$. \qed
+\end{proof}
